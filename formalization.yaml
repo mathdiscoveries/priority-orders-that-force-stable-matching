@@ -1,0 +1,369 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Which priority orders force stable matching: exact classification, with and without refusals'
+  description: p men and q women with strict rankings re-match by a fixed priority list of all pairs.
+    At each step the first pair on the list whose members accept each other and both prefer each other
+    to their current situation forms, and their old partners become single. The profile of the list gives,
+    for each man, the order in which it has his own pairs, as a word in his ranks. We determine which
+    profiles force every run to reach a stable matching, for all rankings and all interleavings of different
+    men's pairs. If partners may be refused and min(p,q)>=4, only the men's own preference orders do.
+    Without refusals and with min(p,q)>=4, exactly the profiles do in which every man's best min(p-1,q)
+    women come first, in his preference order. The cases min(p,q)=3 and min(p,q)<=2, and markets given
+    by the words on each man's acceptable women, are classified too. Lean proves 14 of 14 compared statements,
+    without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed
+    the proof. https://mathdiscoveries.org/results/priority-orders-that-force-stable-matching
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - econ.TH
+  - cs.GT
+  - math.CO
+  msc2020:
+  - 91B68
+  - 05C70
+sources:
+- title: 'Which priority orders force stable matching: exact classification, with and without refusals'
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25669849"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25669849"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "Companion paper with the written proof. The package formalizes its classification theorems and their consequences. One compared theorem, preference_order_settles, is an earlier result of Abeledo and Rothblum (1995), the next entry. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/priority-orders-that-force-stable-matching."
+- title: Paths to marriage stability
+  authors:
+  - Hernan Abeledo
+  - Uriel G. Rothblum
+  id: https://doi.org/10.1016/0166-218X(94)00026-A
+  type: paper
+  location: Theorem 4.2; Discrete Applied Mathematics 63 (1995), 1-12
+  relationship: adapts
+  author_endorsement: n/a
+  note: 'Source of the sufficient condition: if the blocking pairs are resolved in an order consistent
+    with the preferences of one side, a stable matching is reached from every matching. The compared theorem
+    preference_order_settles proves this for priority lists that have the acceptable pairs of each man
+    in the order of his preferences. The proof adapts their method, to study the last pair of the list
+    that is formed in a cycle: Lemma 4 of sources/proof.md (Cyc.last_pair in Lean) extends it to almost
+    increasing orders. The article has no other sufficient order and no converse. The full text was read.'
+- title: Gender consistent resolving rules in marriage problems
+  authors:
+  - Dinko Dimitrov
+  - Laura Kasper
+  - Yongjie Yang
+  id: https://doi.org/10.1016/j.dam.2018.03.056
+  type: paper
+  location: Abstract; Discrete Applied Mathematics 247 (2018), 147-151
+  relationship: background
+  author_endorsement: n/a
+  note: Derives gender consistent orders from two axioms on the rule that selects the blocking pair. The
+    full text was not available to us; only the abstract was read.
+- title: Uncoordinated Two-Sided Matching Markets
+  authors:
+  - Heiner Ackermann
+  - Paul W. Goldberg
+  - Vahab S. Mirrokni
+  - Heiko Röglin
+  - Berthold Vöcking
+  id: https://doi.org/10.1137/090753498
+  type: paper
+  location: SIAM Journal on Computing 40 (2011), 92-106
+  relationship: background
+  author_endorsement: n/a
+  note: 'Exponential lower bounds for random better-response and best-response dynamics, and a cycle of
+    best responses. Author copy: https://www.cs.ox.ac.uk/people/paul.goldberg/papers/2sided-jrnl.pdf.'
+- title: Improved Paths to Stability for the Stable Marriage Problem
+  authors:
+  - Vijay Kumar Garg
+  - Changyong Hu
+  id: https://arxiv.org/abs/2007.07121
+  type: paper
+  location: arXiv:2007.07121
+  relationship: background
+  author_endorsement: n/a
+  note: Constructs short paths of blocking pairs to a stable matching, and reports the cycle of Abeledo
+    and Rothblum for best blocking pairs.
+- title: Random paths to stability in two-sided matching
+  authors:
+  - Alvin E. Roth
+  - John H. Vande Vate
+  id: https://doi.org/10.2307/2938326
+  type: paper
+  location: Econometrica 58 (1990), 1475-1480
+  relationship: background
+  author_endorsement: n/a
+  note: Shows that some sequence of blocking pairs leads from every matching to a stable one, so random
+    choices settle with probability one.
+- title: Local search for stable marriage problems
+  authors:
+  - Mirco Gelain
+  - Maria Silvia Pini
+  - Francesca Rossi
+  - Kristen Brent Venable
+  - Toby Walsh
+  id: https://arxiv.org/abs/1007.0859
+  type: paper
+  location: arXiv:1007.0859
+  relationship: background
+  author_endorsement: n/a
+  note: Local search with steps in which the abandoned partners marry each other. The introduction and
+    Section 3 were read.
+- title: Paths to stable allocations
+  authors:
+  - Ágnes Cseh
+  - Martin Skutella
+  id: https://arxiv.org/abs/1211.2169
+  type: paper
+  location: arXiv:1211.2169
+  relationship: background
+  author_endorsement: n/a
+  note: Better-response and best-response paths in stable allocation problems with capacities.
+- title: Transformation from arbitrary matchings to stable matchings
+  authors:
+  - Akihisa Tamura
+  id: https://doi.org/10.1016/0097-3165(93)90051-9
+  type: paper
+  location: Abstract; Journal of Combinatorial Theory, Series A 62 (1993), 310-323
+  relationship: background
+  author_endorsement: n/a
+  note: A matching that cannot be transformed to a stable one when the abandoned partners marry each other,
+    a different step from the one here. The full text was not available to us; only the abstract was read.
+- title: Reaching Stable Marriage via Divorces is Hard
+  authors:
+  - Jiehua Chen
+  id: https://arxiv.org/abs/1906.12274
+  type: paper
+  location: arXiv:1906.12274
+  relationship: background
+  author_endorsement: n/a
+  note: Hardness of deciding whether a stable matching can be reached by divorces after which the abandoned
+    partners marry each other.
+- title: Fragile Stable Matchings
+  authors:
+  - Kirill Rudov
+  id: https://arxiv.org/abs/2403.12183
+  type: paper
+  location: arXiv:2403.12183
+  relationship: background
+  author_endorsement: n/a
+  note: Random blocking-pair dynamics.
+- title: Matching, Unanticipated Experiences, Divorce, Flirting, Rematching, Etc
+  authors:
+  - Burkhard C. Schipper
+  - Tina Danting Zhang
+  id: https://arxiv.org/abs/2504.01280
+  type: paper
+  location: arXiv:2504.01280
+  relationship: background
+  author_endorsement: n/a
+  note: Decentralized matching with unawareness, changing preferences and random steps. Gives a cycle with
+    four men and four women in which every new partner is the best one available for both.
+- title: 'Stable Matchings and Their Histories: Historical Reachability under Population Shocks'
+  authors:
+  - Yi-You Yang
+  id: https://arxiv.org/abs/2609.20176
+  type: paper
+  location: arXiv:2609.20176
+  relationship: background
+  author_endorsement: n/a
+  note: Stable matchings reached when agents enter and leave one after the other.
+- title: Bandit Learning in Decentralized Matching Markets
+  authors:
+  - Lydia T. Liu
+  - Feng Ruan
+  - Horia Mania
+  - Michael I. Jordan
+  id: https://www.jmlr.org/papers/volume22/20-1429/20-1429.pdf
+  type: paper
+  location: Journal of Machine Learning Research 22 (2021), no. 211, 1-34
+  relationship: background
+  author_endorsement: n/a
+  note: Uses the theorem of Abeledo and Rothblum (1995) on orders that follow one side for learning in
+    matching markets.
+- title: Competing Bandits in Matching Markets
+  authors:
+  - Lydia T. Liu
+  - Horia Mania
+  - Michael I. Jordan
+  id: https://proceedings.mlr.press/v108/liu20c/liu20c.pdf
+  type: paper
+  location: AISTATS 2020, Proceedings of Machine Learning Research 108
+  relationship: background
+  author_endorsement: n/a
+  note: Cites the theorem of Abeledo and Rothblum (1995) for the same purpose.
+- title: Mariages stables et leurs relations avec d'autres problèmes combinatoires
+  authors:
+  - Donald E. Knuth
+  type: book
+  location: Les Presses de l'Université de Montréal, 1976
+  relationship: background
+  author_endorsement: n/a
+  note: Early source for the fact that blocking-pair dynamics can cycle.
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: PriorityOrdersThatForceStableMatching
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: PriorityOrdersThatForceStableMatching/Verify.lean
+  sanity_file: PriorityOrdersThatForceStableMatching/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 14
+  exact_claims: 14
+  total_claims: 14
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations:
+- title: Stable Matching (Archive of Formal Proofs, Peter Gammie, 2016)
+  id: https://isa-afp.org/entries/Stable_Matching.html
+  relationship: independent
+  note: Isabelle/HOL. Results on matching with contracts and algorithms for optimal stable matches. Only
+    the abstract was read; it does not mention blocking-pair dynamics. No code is shared.
+- title: Gale-Shapley Algorithm (Archive of Formal Proofs, Tobias Nipkow, 2021)
+  id: https://isa-afp.org/entries/Gale_Shapley.html
+  relationship: independent
+  note: Isabelle/HOL. The deferred acceptance algorithm, which is a different procedure from the dynamics
+    here. No code is shared.
+status:
+  scope: All 14 compared statements, without external hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: Lean checks the proofs and reports the axioms of the compared statements.
+    prompting_notes: The statements and the proofs were written from the source statement and its written
+      proof; one model wrote the Lean.
+  - method: agent
+    models: []
+    framework: AI systems (mathematical discovery and checking)
+    tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+    prompting_notes: The written proof is sources/proof.md.
+  spend_usd: not tracked
+  notes: AI systems handled mathematical discovery, proof drafting, the search for counterexamples, the
+    literature search and the Lean 4 formalization. The human author built and operated the automated
+    workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported
+    the axioms. Challenge.lean contains sorry placeholders for the comparator.
+fidelity:
+  divergences: 'Men and women are numbered from 0, rankings are permutations with rank 0 best, and a matching
+    is a function from men to optional women. The theorems also cover markets with no men or no women.
+    The word of a man counts all women, also the unacceptable ones, except in the statements on short
+    lists, where it is read on his acceptable women. The proof follows the written one with some changes:
+    idle agents are not deleted in the normal form, Theorem 9 is proved without chains, and Theorem 13
+    without induction on the number of men. sources/lean-proof.md lists them.'
+review:
+  status: unchecked
+  reviewers: []
+  notes: No human mathematician has yet refereed the proof.
+alignment:
+  namespace: PriorityOrdersThatForceStableMatching
+  theorems:
+  - name: settlement_classification
+    informal: 'A profile gives each man a word of length q, the ranks of the women in the order of his
+      pairs on the list, and it settles if every run settles, for all rankings and all priority lists
+      with these words. For all p and q: (I) without refusals, settling from the empty matching and settling
+      from every matching are both equivalent to an explicit condition. If min(p,q) >= 4, every word begins
+      with 0, 1, ..., h-1, where h = min(p-1, q). If min(p,q) = 3, every word begins with 01 or 10, or
+      exactly one begins with 12 and all others with 01. If min(p,q) <= 2, every profile settles from
+      every matching. (II) With arbitrary sets of acceptable pairs the condition is that every word is
+      the identity if min(p,q) >= 4. If min(p,q) = 3, it is that the nonzero letters of every word increase,
+      and either every word has at most one letter before 0, or exactly one word has a letter before 0.
+      If min(p,q) <= 2, every profile settles from every matching. (III) For a nonempty set S of words
+      of length at least 1, consider the markets of any size with priority lists in which the word of
+      every man who has an acceptable woman, read on his acceptable women, is in S. Their runs all settle
+      from the empty matching, equivalently from every matching, if and only if every word in S is an
+      identity or every word in S has length at most 2.'
+  - name: settlement_without_refusals
+    informal: 'Part (I) of settlement_classification alone: all pairs are acceptable. A profile gives
+      each man a word of length q, the ranks of the women in the order of his pairs on the list, and it
+      settles if every run settles, for all rankings and all priority lists with these words. If min(p,q)
+      >= 4, settling from the empty matching, settling from every matching, and the condition that every
+      word begins with 0, 1, ..., h-1 with h = min(p-1, q) are equivalent. If min(p,q) = 3, both kinds
+      of settling are equivalent to: every word begins with 01 or 10, or exactly one word begins with
+      12 and all others with 01. If min(p,q) <= 2, every profile settles from every matching.'
+  - name: settlement_with_refusals
+    informal: 'Part (II) of settlement_classification alone: the set of acceptable pairs is arbitrary.
+      A profile gives each man a word of length q, the ranks of the women in the order of his pairs on
+      the list, and it settles if every run settles, for all rankings and all priority lists with these
+      words. If min(p,q) >= 4, settling from the empty matching, settling from every matching, and the
+      condition that every word is the identity are equivalent. If min(p,q) = 3, both kinds of settling
+      are equivalent to: the nonzero letters of every word are in increasing order, and either every word
+      has at most one letter before 0, or exactly one word has a letter before 0. If min(p,q) <= 2, every
+      profile settles from every matching.'
+  - name: settlement_short_lists
+    informal: 'Let S be a nonempty set of words of length at least 1. Consider all markets of any size
+      with priority lists such that, for every man who has an acceptable woman, the ranks of his acceptable
+      women among themselves, in the order of the list, form a word in S. Three statements are equivalent:
+      every such run from the empty matching settles; every such run from every matching settles; every
+      word in S is an identity or every word in S has length at most 2.'
+  - name: short_lists_cycle
+    informal: For every word s of length at least 3 and every word t that is not an identity (s = t is
+      allowed) there are a market and a priority list such that the word of every man on his acceptable
+      women is s or t and the run from the empty matching cycles forever.
+  - name: run_settles_or_cycles
+    informal: 'For every market and every priority list: a matching that is not stable has exactly one
+      next matching, a step from a matching leads to a matching, and the run from a matching settles if
+      and only if it does not cycle forever.'
+  - name: unsettled_profile_cycles
+    informal: 'For all p and q, every kind R of markets with p men and q women, and every profile: the
+      profile fails to settle from the empty matching for markets of kind R if and only if some market
+      of kind R and some priority list with this profile have a run from the empty matching that cycles
+      forever.'
+  - name: refusals_matter
+    informal: If p >= q or min(p,q) <= 2, the same profiles settle with and without refusals, both from
+      the empty matching and from every matching. If 3 <= p < q, every profile that settles from the empty
+      matching with refusals allowed also does so without refusals, and some profile does so only without
+      refusals. For p = 4 and q = 5, every profile made of the words 01234 and 01243 settles from every
+      matching without refusals, and with refusals allowed no profile that contains 01243 settles from
+      the empty matching. For p = 3 and q = 4 there are, up to permuting the men, 26 profiles that settle
+      from the empty matching without refusals and 6 with refusals allowed.
+  - name: square_markets
+    informal: For n men and n women without refusals. If n >= 4, settling from the empty matching, settling
+      from every matching, and the condition that every word is the identity are equivalent. If n = 3,
+      both kinds of settling are equivalent to the profile being, up to permuting the men, one of (012,012,012),
+      (012,012,102), (012,102,102), (102,102,102), (012,012,120). If n <= 2, every profile settles from
+      every matching.
+  - name: settling_profile_counts
+    informal: The number of profiles that settle from the empty matching. Without refusals it is ((q-h)!)^p
+      with h = min(p-1, q) if min(p,q) >= 4, it is 11*((q-2)!)^3 if p = 3 and q >= 3, and it is 2^p +
+      p if q = 3 and p >= 3. With refusals allowed it is 1 if min(p,q) >= 4 and 2^p + p(q-2) if min(p,q)
+      = 3; in the last case there are p + q - 1 such profiles up to permuting the men.
+  - name: list_length_two_limit
+    informal: If every man has at most two acceptable women, every run from every matching settles, for
+      every priority list. There are also a market and a priority list in which one man has exactly three
+      acceptable women, every other man has exactly two, the list has the three pairs of that one man
+      in his own preference order, and the run from the empty matching cycles forever.
+  - name: preference_order_settles
+    informal: If the priority list has the pairs of each man with his acceptable women in his own preference
+      order, the run from every matching settles, for every set of acceptable pairs. This sufficient condition
+      is due to Abeledo and Rothblum (1995).
+  - name: common_ranking_settles
+    informal: If all women rank the men in the same way, the run from every matching settles, for every
+      priority list and every set of acceptable pairs.
+  - name: concrete_cycles
+    informal: 'Five markets with prescribed rankings and priority lists exist whose runs from the empty
+      matching enter cycles of lengths 7, 12, 6, 6 and 9. The first three have no refusals: 3 men and
+      4 women with words 0123, 0123, 1302; 4 men and 4 women with words 1023, 0123, 0123, 0123; 4 men
+      and 5 women with words 01324, 01234, 01234, 01234. In the fourth, with 3 men, 4 women and words
+      0123, 0123, 0132, one woman refuses all men, and this profile settles from the empty matching without
+      refusals. In the fifth, with 4 men and 4 women, the words of the men on their acceptable women are
+      012, 10, 10, 10.'

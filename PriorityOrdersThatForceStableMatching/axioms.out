@@ -1,0 +1,522 @@
+'PriorityOrdersThatForceStableMatching.AlmostIncreasing.symm_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.AI.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.first' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.mono_of_no_switch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.not_mt' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.of_lt' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Acc.pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.false_of_incr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Core.outer_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Fav.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Fav.not_move' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Good.ai' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Good.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Id.good' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.Id.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.IsLast.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Mild.ai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Mild.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Mild.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Normal.exists_isLast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Normal.false_of_short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Normal.false_of_three_men' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.Normal.false_of_three_women' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.acc_formed' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.card_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.card_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_better_of_not_acc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.exists_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_common_ranking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_three_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_three_men' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_three_women' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_two_men' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.false_of_two_women' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.first_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.formed' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.free_formed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.leave_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.mt_formed' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Cyc.mt_of_not_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.normal_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.ok_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.per_a'' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.Cyc.per_b'' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.Cyc.per_mt'' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.Cyc.recur' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.restrict_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Cyc.two_women_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.CyclesForever.exists_cyc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.CyclesForever.not_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Embeds.blocks_iff' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Embeds.not_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Embeds.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.HasType.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.HasWord.lt_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.HasWord.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Head.symm_eq' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.run_settles_or_cycles_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.unsettled_profile_cycles_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.abandoned_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.almostIncreasing_1023' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.better_blocks' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.common_ranking_settles_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.delayLeOne_1023' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.delayPos_1023' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.empty_not_isStable' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_cycle_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_menLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exC_menLists_ne_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exD_not_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exD_not_settles_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exists_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.exists_priority' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.favourite_isStable' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.head_1302' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.lonely_isWordMarket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.market_not_unique' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.Sanity.matched_not_blocks' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.not_almostIncreasing_1302' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.not_delayLeOne_1302' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.not_delayPos_identity' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.not_head_1302' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_every' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.partial_isMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.preference_order_settles_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.priority_no_ties' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.refused_not_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.refused_not_isMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.refusing_woman_not_blocks' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_application' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_nonvacuous' does not depend on any axioms
+'PriorityOrdersThatForceStableMatching.Sanity.shared_not_isMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.short_lists_cycle_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.single_blocks' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.three_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.three_cyclesForever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.three_not_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_every' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_isWordMarket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_cyclesForever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_entersCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_isWordMarket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_type_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_not_word_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_run_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.wait_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.worse_not_blocks' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Settles.of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.SettlesFromEvery.fromEmpty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.SettlesFromEvery.of_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Step.isMatching' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.Step.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.agree_follows_preferences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.blocked_women' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.card_filter_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert34_00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert34_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert34_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert34_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert44_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_004' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_011' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_012' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_013' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_014' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_015' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_023' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_025' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_033' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_034' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_035' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_044' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_045' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_055' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_234' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_244' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_255' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_335' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_344' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_345' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_355' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_444' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_455' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cert_555' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.common_ranking_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.concrete_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.count_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.count_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cycleRange_almostIncreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.cycleRange_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cycleRange_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.cycleRange_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.delayVector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.entersCycle_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exA_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exA_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exB_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exB_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exC_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exC_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exD_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exD_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exD_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exE_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exE_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_cycleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_eq_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_first_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_men' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_perm_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_priority_of_key' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.exists_word4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.extra_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.extra_couple_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.goodWord_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.hasType_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.hasWord_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.hasWord_of_table_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.headClass_eq' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.head_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.head_zero_one_iff' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.heads_iff_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.heads_of_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.heads_word3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.isMatching_empty' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.isMatching_none' depends on axioms: [propext]
+'PriorityOrdersThatForceStableMatching.isValid_castLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.key_lt_iff' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.listKey_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.list_length_two_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.map_oneDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.mild_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_delay_multisets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_delays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_settles_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.ncard_settles_three_men' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.ne_one_of_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_isStable_of_step' depends on axioms: [Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settlesFromEmpty_of_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_of_three_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_rows33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_rows44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.not_settles_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.one_of_prefix' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.one_of_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.one_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.one_one_settlesFromEvery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.preference_order_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.prefix_of_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.reach_isMatching' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.refusals_irrelevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.refusals_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.restrict_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.restrict_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.restrict_refusals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.rows44_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.run_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.run_isMatching' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.run_settles_or_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.run_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlement_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlement_short_lists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlement_with_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlement_without_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_of_condA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_of_condB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_of_heads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_of_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_of_words' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settlesFromEvery_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_iff_delays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_of_isWordMarket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_of_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_of_min_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_of_no_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settles_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.settling_profile_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_lists_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_lists_not_settle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.short_market_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.square_markets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.square_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.swapLast_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.symm_lt_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.tfae_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.three_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.three_entersCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.three_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.unlisted33_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.unsettled_profile_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.valid_sets_1302' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.wait_hasType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.wait_hasWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.wait_isStable' depends on axioms: [propext, Quot.sound]
+'PriorityOrdersThatForceStableMatching.wait_not_hasWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.wait_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.word3_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.word_0123_or_0132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.word_1302' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.words_of_settles' depends on axioms: [propext, Classical.choice, Quot.sound]

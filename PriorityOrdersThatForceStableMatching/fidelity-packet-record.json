@@ -1,0 +1,94 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "58838af1bea649530191d64538f15d9842694d6b203d37720d6c5c66c9fc19bc",
+    "lake-manifest.json": "e37f188ab94c9b0fb9da700d93e09f239c8070c5c3f8c0c53c4b77e7642206ff",
+    "lakefile.toml": "e1fae7c01aeb3adc26174884eb49a265e2ed2bd783d9086ab4e2a4fddb3500e6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "fdf80d858dd99f2f577457633fcecece7fa8f3a13d0c28ba56dcd2ffd0dba5cb",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.countUpToMen",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.list_length_two_limit",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.settlement_classification",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "PriorityOrdersThatForceStableMatching.common_ranking_settles": "∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q) (_ : ∀ (w w' : Fin q), M.wrank w = M.wrank w') (μ₀ : Fin p → Option (Fin q)) (_ : PriorityOrdersThatForceStableMatching.IsMatching M μ₀), True",
+      "PriorityOrdersThatForceStableMatching.concrete_cycles": "True",
+      "PriorityOrdersThatForceStableMatching.list_length_two_limit": "True",
+      "PriorityOrdersThatForceStableMatching.preference_order_settles": "∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q) (_ : ∀ (m : Fin p) (w w' : Fin q), M.ok m w → M.ok m w' → (M.mrank m) w < (M.mrank m) w' → P (m, w) < P (m, w')) (μ₀ : Fin p → Option (Fin q)) (_ : PriorityOrdersThatForceStableMatching.IsMatching M μ₀), True",
+      "PriorityOrdersThatForceStableMatching.refusals_matter": "True",
+      "PriorityOrdersThatForceStableMatching.run_settles_or_cycles": "∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), True",
+      "PriorityOrdersThatForceStableMatching.settlement_classification": "True",
+      "PriorityOrdersThatForceStableMatching.settlement_short_lists": "∃ (S : Set ((L : ℕ) × Equiv.Perm (Fin L))) (_ : S.Nonempty) (_ : ∀ s ∈ S, 1 ≤ s.fst), True",
+      "PriorityOrdersThatForceStableMatching.settlement_with_refusals": "∃ (p : ℕ) (q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), True",
+      "PriorityOrdersThatForceStableMatching.settlement_without_refusals": "∃ (p : ℕ) (q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), True",
+      "PriorityOrdersThatForceStableMatching.settling_profile_counts": "True",
+      "PriorityOrdersThatForceStableMatching.short_lists_cycle": "∃ (s : (L : ℕ) × Equiv.Perm (Fin L)) (t : (L : ℕ) × Equiv.Perm (Fin L)) (_ : 3 ≤ s.fst) (_ : t.snd ≠ 1), True",
+      "PriorityOrdersThatForceStableMatching.square_markets": "True",
+      "PriorityOrdersThatForceStableMatching.unsettled_profile_cycles": "∃ (p : ℕ) (q : ℕ) (R : PriorityOrdersThatForceStableMatching.Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PriorityOrdersThatForceStableMatching.common_ranking_settles": "09d51405c8f4b4259ff050ad5f929903c523ea631183809ef89c38cfefbf1103",
+      "PriorityOrdersThatForceStableMatching.concrete_cycles": "c928db9e6433263e9075a104426ab5a2299f9e894fcb4a1f686f099c84064c18",
+      "PriorityOrdersThatForceStableMatching.list_length_two_limit": "e1b23d17aa6a14038adefd3d0891cc9e1cf07a219949ba86b52a3b26a1646978",
+      "PriorityOrdersThatForceStableMatching.preference_order_settles": "5c1ff32680eb0bdee1d8d83a3be559645724b64b98b80b918ecc49f443c7d381",
+      "PriorityOrdersThatForceStableMatching.refusals_matter": "bd506c150370021b7e9326f8923e613bfb508e8fd6cd3bf422d074b1214720b1",
+      "PriorityOrdersThatForceStableMatching.run_settles_or_cycles": "5d3d9e43da02326f84535d3103b257fd15b576e0cb441c0d5fa24e29dde01b4c",
+      "PriorityOrdersThatForceStableMatching.settlement_classification": "8c6b5e434a0f3bba694d9774d23fd267b18243dc7b37fc93886e4c9f41549cf5",
+      "PriorityOrdersThatForceStableMatching.settlement_short_lists": "bab587c5ad34073063ae2d5aa6c9480221c398cd143d4bebf885e02eb4c36d59",
+      "PriorityOrdersThatForceStableMatching.settlement_with_refusals": "8c2d1df46576a9068f1d1b84e3276693bfa442321be6c4d9f10a5d1f7a3fb66a",
+      "PriorityOrdersThatForceStableMatching.settlement_without_refusals": "050ed351355f8d399cf2900db756f94331d63cc93b4c97655a13c57da580c76c",
+      "PriorityOrdersThatForceStableMatching.settling_profile_counts": "160fa7bfb3f7c95835481f673b1b06ecd672e4808deec1d9ab35e8ed98f8c7b8",
+      "PriorityOrdersThatForceStableMatching.short_lists_cycle": "619b2a41e65642517760d4ec2a18f3f84693b66ae97b4bd8273b21651a6efdc6",
+      "PriorityOrdersThatForceStableMatching.square_markets": "15bcc60fbec1717715be751e790c80f5e6d5a57524dd49bc05541f9c2dec0df1",
+      "PriorityOrdersThatForceStableMatching.unsettled_profile_cycles": "b601cd6021092736346a17361cebd7066a3d93894b8c99a5559aff0b7bd83f23"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PriorityOrdersThatForceStableMatching"
+}

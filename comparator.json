@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PriorityOrdersThatForceStableMatching.settlement_classification",
+    "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
+    "PriorityOrdersThatForceStableMatching.settlement_with_refusals",
+    "PriorityOrdersThatForceStableMatching.settlement_short_lists",
+    "PriorityOrdersThatForceStableMatching.short_lists_cycle",
+    "PriorityOrdersThatForceStableMatching.run_settles_or_cycles",
+    "PriorityOrdersThatForceStableMatching.unsettled_profile_cycles",
+    "PriorityOrdersThatForceStableMatching.refusals_matter",
+    "PriorityOrdersThatForceStableMatching.square_markets",
+    "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+    "PriorityOrdersThatForceStableMatching.list_length_two_limit",
+    "PriorityOrdersThatForceStableMatching.preference_order_settles",
+    "PriorityOrdersThatForceStableMatching.common_ranking_settles",
+    "PriorityOrdersThatForceStableMatching.concrete_cycles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

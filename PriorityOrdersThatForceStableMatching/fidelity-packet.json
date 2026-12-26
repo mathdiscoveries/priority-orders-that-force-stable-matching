@@ -1,0 +1,333 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.AlmostIncreasing",
+      "type": "{q : ℕ} → Equiv.Perm (Fin q) → Prop",
+      "value": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => ∀ (i j : Fin q), i < j → ↑(s i) ≠ 0 → ↑(s j) ≠ 0 → s i < s j",
+      "value_typed": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) =>\n  ∀ (i j : Fin q),\n    i < j →\n      (↑((s : Fin q → Fin q) i) : ℕ) ≠ 0 →\n        (↑((s : Fin q → Fin q) j) : ℕ) ≠ 0 → (s : Fin q → Fin q) i < (s : Fin q → Fin q) j"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Blocks",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → (Fin p → Option (Fin q)) → Fin p → Fin q → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) (μ : Fin p → Option (Fin q)) (m : Fin p)\n    (w : Fin q) =>\n  M.ok m w ∧\n    (∀ (w' : Fin q), μ m = some w' → (M.mrank m) w < (M.mrank m) w') ∧\n      ∀ (m' : Fin p), μ m' = some w → (M.wrank w) m < (M.wrank w) m'",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) (μ : Fin p → Option (Fin q)) (m : Fin p)\n    (w : Fin q) =>\n  M.ok m w ∧\n    (∀ (w' : Fin q), μ m = some w' → (M.mrank m : Fin q → Fin q) w < (M.mrank m : Fin q → Fin q) w') ∧\n      ∀ (m' : Fin p), μ m' = some w → (M.wrank w : Fin p → Fin p) m < (M.wrank w : Fin p → Fin p) m'"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Complete",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) => ∀ (m : Fin p) (w : Fin q), M.ok m w"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.CyclesForever",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → (Fin p → Option (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (μ₀ : Fin p → Option (Fin q)) =>\n  ∃ (T : ℕ), PriorityOrdersThatForceStableMatching.EntersCycle M P μ₀ T"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.DelayLeOne",
+      "type": "{q : ℕ} → Equiv.Perm (Fin q) → Prop",
+      "value": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => ∀ (i : Fin q), ↑(s i) = 0 → ↑i ≤ 1",
+      "value_typed": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => ∀ (i : Fin q), (↑((s : Fin q → Fin q) i) : ℕ) = 0 → (↑i : ℕ) ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.DelayPos",
+      "type": "{q : ℕ} → Equiv.Perm (Fin q) → Prop",
+      "value": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => ∃ (i : Fin q), ↑(s i) = 0 ∧ 0 < ↑i",
+      "value_typed": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => ∃ (i : Fin q), (↑((s : Fin q → Fin q) i) : ℕ) = 0 ∧ 0 < (↑i : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.EntersCycle",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → (Fin p → Option (Fin q)) → ℕ → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (μ₀ : Fin p → Option (Fin q)) (T : ℕ) =>\n  ∃ (run : ℕ → Fin p → Option (Fin q)) (N : ℕ),\n    run 0 = μ₀ ∧\n      (∀ (n : ℕ), PriorityOrdersThatForceStableMatching.Step M P (run n) (run (n + 1))) ∧\n        0 < T ∧ (∀ (n : ℕ), N ≤ n → run (n + T) = run n) ∧ ∀ (i j : ℕ), i < j → j < T → run (N + i) ≠ run (N + j)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.HasType",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → (Fin p → Equiv.Perm (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (σ : Fin p → Equiv.Perm (Fin q)) =>\n  ∀ (m : Fin p), StrictMono fun (i : Fin q) => P (m, (Equiv.symm (M.mrank m)) ((σ m) i))",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (σ : Fin p → Equiv.Perm (Fin q)) =>\n  ∀ (m : Fin p),\n    StrictMono fun (i : Fin q) =>\n      (P : Fin p × Fin q → Fin (p * q)) (m, (Equiv.symm (M.mrank m) : Fin q → Fin q) ((σ m : Fin q → Fin q) i))"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.HasWord",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → Fin p → (L : ℕ) × Equiv.Perm (Fin L) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (m : Fin p) (s : (L : ℕ) × Equiv.Perm (Fin L)) =>\n  ∃ (f : Fin s.fst ↪ Fin q),\n    (∀ (w : Fin q), M.ok m w ↔ w ∈ Set.range ⇑f) ∧\n      (StrictMono fun (i : Fin s.fst) => P (m, f i)) ∧\n        ∀ (i j : Fin s.fst), s.snd i < s.snd j ↔ (M.mrank m) (f i) < (M.mrank m) (f j)",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (m : Fin p) (s : (L : ℕ) × Equiv.Perm (Fin L)) =>\n  ∃ (f : Fin s.fst ↪ Fin q),\n    (∀ (w : Fin q), M.ok m w ↔ w ∈ Set.range (⇑f : Fin s.fst → Fin q)) ∧\n      (StrictMono fun (i : Fin s.fst) => (P : Fin p × Fin q → Fin (p * q)) (m, (f : Fin s.fst → Fin q) i)) ∧\n        ∀ (i j : Fin s.fst),\n          (s.snd : Fin s.fst → Fin s.fst) i < (s.snd : Fin s.fst → Fin s.fst) j ↔\n            (M.mrank m : Fin q → Fin q) ((f : Fin s.fst → Fin q) i) <\n              (M.mrank m : Fin q → Fin q) ((f : Fin s.fst → Fin q) j)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Head",
+      "type": "{q : ℕ} → Equiv.Perm (Fin q) → ℕ → ℕ → Prop",
+      "value": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) (a b : ℕ) => ∀ (i : Fin q), (↑i = 0 → ↑(s i) = a) ∧ (↑i = 1 → ↑(s i) = b)",
+      "value_typed": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) (a b : ℕ) =>\n  ∀ (i : Fin q),\n    ((↑i : ℕ) = 0 → (↑((s : Fin q → Fin q) i) : ℕ) = a) ∧ ((↑i : ℕ) = 1 → (↑((s : Fin q → Fin q) i) : ℕ) = b)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.IsMatching",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → (Fin p → Option (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) (μ : Fin p → Option (Fin q)) =>\n  (∀ (m : Fin p) (w : Fin q), μ m = some w → M.ok m w) ∧\n    ∀ (m m' : Fin p) (w : Fin q), μ m = some w → μ m' = some w → m = m'"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.IsStable",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → (Fin p → Option (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) (μ : Fin p → Option (Fin q)) =>\n  PriorityOrdersThatForceStableMatching.IsMatching M μ ∧\n    ∀ (m : Fin p) (w : Fin q), ¬PriorityOrdersThatForceStableMatching.Blocks M μ m w"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.IsWordMarket",
+      "type": "{p q : ℕ} →\n  Set ((L : ℕ) × Equiv.Perm (Fin L)) →\n    PriorityOrdersThatForceStableMatching.Market p q → PriorityOrdersThatForceStableMatching.Priority p q → Prop",
+      "value": "fun {p q : ℕ} (S : Set ((L : ℕ) × Equiv.Perm (Fin L))) (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) =>\n  ∀ (m : Fin p), (∃ (w : Fin q), M.ok m w) → ∃ s ∈ S, PriorityOrdersThatForceStableMatching.HasWord M P m s"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "mrank",
+              "type": "Fin p → Equiv.Perm (Fin q)"
+            },
+            {
+              "binder": "explicit",
+              "name": "wrank",
+              "type": "Fin q → Equiv.Perm (Fin p)"
+            },
+            {
+              "binder": "explicit",
+              "name": "ok",
+              "type": "Fin p → Fin q → Prop"
+            }
+          ],
+          "name": "PriorityOrdersThatForceStableMatching.Market.mk",
+          "type": "{p q : ℕ} →\n  (Fin p → Equiv.Perm (Fin q)) →\n    (Fin q → Equiv.Perm (Fin p)) → (Fin p → Fin q → Prop) → PriorityOrdersThatForceStableMatching.Market p q"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "mrank",
+          "projection": "PriorityOrdersThatForceStableMatching.Market.mrank",
+          "type": "Fin p → Equiv.Perm (Fin q)"
+        },
+        {
+          "binder": "explicit",
+          "name": "wrank",
+          "projection": "PriorityOrdersThatForceStableMatching.Market.wrank",
+          "type": "Fin q → Equiv.Perm (Fin p)"
+        },
+        {
+          "binder": "explicit",
+          "name": "ok",
+          "projection": "PriorityOrdersThatForceStableMatching.Market.ok",
+          "type": "Fin p → Fin q → Prop"
+        }
+      ],
+      "kind": "structure",
+      "name": "PriorityOrdersThatForceStableMatching.Market",
+      "type": "ℕ → ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Priority",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (p q : ℕ) => Fin p × Fin q ≃ Fin (p * q)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Settles",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → (Fin p → Option (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (μ₀ : Fin p → Option (Fin q)) =>\n  ∃ (ν : Fin p → Option (Fin q)),\n    Relation.ReflTransGen (PriorityOrdersThatForceStableMatching.Step M P) μ₀ ν ∧\n      PriorityOrdersThatForceStableMatching.IsStable M ν"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.SettlesFromEmpty",
+      "type": "{p q : ℕ} → (PriorityOrdersThatForceStableMatching.Market p q → Prop) → (Fin p → Equiv.Perm (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (R : PriorityOrdersThatForceStableMatching.Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) =>\n  ∀ (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q),\n    R M →\n      PriorityOrdersThatForceStableMatching.HasType M P σ →\n        PriorityOrdersThatForceStableMatching.Settles M P fun (x : Fin p) => none"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.SettlesFromEvery",
+      "type": "{p q : ℕ} → (PriorityOrdersThatForceStableMatching.Market p q → Prop) → (Fin p → Equiv.Perm (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (R : PriorityOrdersThatForceStableMatching.Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) =>\n  ∀ (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q),\n    R M →\n      PriorityOrdersThatForceStableMatching.HasType M P σ →\n        ∀ (μ₀ : Fin p → Option (Fin q)),\n          PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.Step",
+      "type": "{p q : ℕ} →\n  PriorityOrdersThatForceStableMatching.Market p q →\n    PriorityOrdersThatForceStableMatching.Priority p q → (Fin p → Option (Fin q)) → (Fin p → Option (Fin q)) → Prop",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (μ ν : Fin p → Option (Fin q)) =>\n  ∃ (m : Fin p) (w : Fin q),\n    PriorityOrdersThatForceStableMatching.Blocks M μ m w ∧\n      (∀ (m' : Fin p) (w' : Fin q), PriorityOrdersThatForceStableMatching.Blocks M μ m' w' → P (m, w) ≤ P (m', w')) ∧\n        ν = fun (k : Fin p) => if k = m then some w else if μ k = some w then none else μ k",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q)\n    (P : PriorityOrdersThatForceStableMatching.Priority p q) (μ ν : Fin p → Option (Fin q)) =>\n  ∃ (m : Fin p) (w : Fin q),\n    PriorityOrdersThatForceStableMatching.Blocks M μ m w ∧\n      (∀ (m' : Fin p) (w' : Fin q),\n          PriorityOrdersThatForceStableMatching.Blocks M μ m' w' →\n            (P : Fin p × Fin q → Fin (p * q)) (m, w) ≤ (P : Fin p × Fin q → Fin (p * q)) (m', w')) ∧\n        ν = fun (k : Fin p) => if k = m then some w else if μ k = some w then none else μ k"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.countUpToMen",
+      "type": "{p q : ℕ} → Set (Fin p → Equiv.Perm (Fin q)) → ℕ",
+      "value": "fun {p q : ℕ} (A : Set (Fin p → Equiv.Perm (Fin q))) =>\n  ((fun (σ : Fin p → Equiv.Perm (Fin q)) => Multiset.map σ Finset.univ.val) '' A).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.letters",
+      "type": "{q : ℕ} → Equiv.Perm (Fin q) → List ℕ",
+      "value": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => List.ofFn fun (i : Fin q) => ↑(s i)",
+      "value_typed": "fun {q : ℕ} (s : Equiv.Perm (Fin q)) => List.ofFn fun (i : Fin q) => (↑((s : Fin q → Fin q) i) : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.menLists",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → List (List ℕ)",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) =>\n  List.ofFn fun (m : Fin p) => List.ofFn fun (i : Fin q) => ↑((Equiv.symm (M.mrank m)) i)",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) =>\n  List.ofFn fun (m : Fin p) => List.ofFn fun (i : Fin q) => (↑((Equiv.symm (M.mrank m) : Fin q → Fin q) i) : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.menSequence",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Priority p q → List ℕ",
+      "value": "fun {p q : ℕ} (P : PriorityOrdersThatForceStableMatching.Priority p q) =>\n  List.ofFn fun (n : Fin (p * q)) => ↑((Equiv.symm P) n).1",
+      "value_typed": "fun {p q : ℕ} (P : PriorityOrdersThatForceStableMatching.Priority p q) =>\n  List.ofFn fun (n : Fin (p * q)) => (↑((Equiv.symm P : Fin (p * q) → Fin p × Fin q) n).1 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.profileWords",
+      "type": "{p q : ℕ} → (Fin p → Equiv.Perm (Fin q)) → List (List ℕ)",
+      "value": "fun {p q : ℕ} (σ : Fin p → Equiv.Perm (Fin q)) =>\n  List.ofFn fun (m : Fin p) => PriorityOrdersThatForceStableMatching.letters (σ m)"
+    },
+    {
+      "kind": "def",
+      "name": "PriorityOrdersThatForceStableMatching.womenVectors",
+      "type": "{p q : ℕ} → PriorityOrdersThatForceStableMatching.Market p q → List (List ℕ)",
+      "value": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) =>\n  List.ofFn fun (w : Fin q) => List.ofFn fun (m : Fin p) => ↑((M.wrank w) m)",
+      "value_typed": "fun {p q : ℕ} (M : PriorityOrdersThatForceStableMatching.Market p q) =>\n  List.ofFn fun (w : Fin q) => List.ofFn fun (m : Fin p) => (↑((M.wrank w : Fin p → Fin p) m) : ℕ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.countUpToMen",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.list_length_two_limit",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.settlement_classification",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PriorityOrdersThatForceStableMatching.common_ranking_settles",
+      "statement": "∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (w w' : Fin q), M.wrank w = M.wrank w') → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀",
+      "statement_sha256": "09d51405c8f4b4259ff050ad5f929903c523ea631183809ef89c38cfefbf1103"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.concrete_cycles",
+      "statement": "(∃ (M : PriorityOrdersThatForceStableMatching.Market 3 4) (P : PriorityOrdersThatForceStableMatching.Priority 3 4) (σ : Fin 3 → Equiv.Perm (Fin 4)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 2, 3], [0, 1, 2, 3], [1, 3, 0, 2]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[1, 0, 2, 3], [2, 1, 0, 3], [0, 1, 3, 2]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [1, 1, 1, 1, 2, 0, 0, 0, 0, 2, 2, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 3) => none) 7) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 4 4) (P : PriorityOrdersThatForceStableMatching.Priority 4 4) (σ : Fin 4 → Equiv.Perm (Fin 4)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[1, 0, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[3, 2, 1, 0], [0, 1, 3, 2], [1, 2, 0, 3], [0, 3, 1, 2]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[0, 3, 1, 2], [1, 2, 3, 0], [2, 0, 3, 1], [2, 1, 0, 3]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [2, 1, 3, 1, 1, 3, 3, 2, 3, 2, 0, 0, 0, 0, 1, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 12) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 4 5) (P : PriorityOrdersThatForceStableMatching.Priority 4 5) (σ : Fin 4 → Equiv.Perm (Fin 5)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 3, 2, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[0, 3, 1, 2, 4], [3, 1, 2, 0, 4], [0, 2, 1, 3, 4], [2, 0, 1, 3, 4]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[3, 2, 1, 0], [1, 3, 0, 2], [0, 3, 1, 2], [3, 0, 1, 2], [1, 3, 2, 0]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [1, 1, 1, 1, 0, 3, 0, 0, 3, 2, 2, 0, 3, 2, 2, 3, 1, 3, 0, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 6) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 3 4) (P : PriorityOrdersThatForceStableMatching.Priority 3 4) (σ : Fin 3 → Equiv.Perm (Fin 4)), (∀ (m : Fin 3) (w : Fin 4), M.ok m w ↔ w ≠ 3) ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 3, 2]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[0, 2, 1, 3], [2, 0, 1, 3], [0, 3, 1, 2]] ∧ List.take 3 (PriorityOrdersThatForceStableMatching.womenVectors M) = [[1, 0, 2], [0, 2, 1], [1, 2, 0]] ∧ List.Pairwise (fun (a b : Fin 3 × Fin 4) => P a < P b) [(2, 0), (1, 2), (2, 2), (1, 0), (0, 0), (0, 2), (2, 1), (1, 1), (0, 1)] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 3) => none) 6) ∧ ∃ (M : PriorityOrdersThatForceStableMatching.Market 4 4) (P : PriorityOrdersThatForceStableMatching.Priority 4 4) (lists : Fin 4 → List (Fin 4)), lists = ![[2, 1, 3], [3, 1], [0, 2], [1, 0]] ∧ (∀ (m w : Fin 4), M.ok m w ↔ w ∈ lists m) ∧ (∀ (m : Fin 4), List.Pairwise (fun (w w' : Fin 4) => (M.mrank m) w < (M.mrank m) w') (lists m)) ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[1, 2, 3, 0], [3, 0, 1, 2], [1, 2, 0, 3], [0, 1, 2, 3]] ∧ List.Pairwise (fun (a b : Fin 4 × Fin 4) => P a < P b) [(1, 1), (0, 2), (0, 1), (0, 3), (2, 2), (2, 0), (1, 3), (3, 0), (3, 1)] ∧ (∃ (s : Equiv.Perm (Fin 3)), PriorityOrdersThatForceStableMatching.letters s = [0, 1, 2] ∧ PriorityOrdersThatForceStableMatching.HasWord M P 0 ⟨3, s⟩) ∧ (∀ (m : Fin 4), m ≠ 0 → ∃ (s : Equiv.Perm (Fin 2)), PriorityOrdersThatForceStableMatching.letters s = [1, 0] ∧ PriorityOrdersThatForceStableMatching.HasWord M P m ⟨2, s⟩) ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 9",
+      "statement_sha256": "c928db9e6433263e9075a104426ab5a2299f9e894fcb4a1f686f099c84064c18",
+      "statement_typed": "(∃ (M : PriorityOrdersThatForceStableMatching.Market 3 4) (P : PriorityOrdersThatForceStableMatching.Priority 3 4) (σ : Fin 3 → Equiv.Perm (Fin 4)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 2, 3], [0, 1, 2, 3], [1, 3, 0, 2]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[1, 0, 2, 3], [2, 1, 0, 3], [0, 1, 3, 2]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [1, 1, 1, 1, 2, 0, 0, 0, 0, 2, 2, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 3) => none) 7) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 4 4) (P : PriorityOrdersThatForceStableMatching.Priority 4 4) (σ : Fin 4 → Equiv.Perm (Fin 4)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[1, 0, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[3, 2, 1, 0], [0, 1, 3, 2], [1, 2, 0, 3], [0, 3, 1, 2]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[0, 3, 1, 2], [1, 2, 3, 0], [2, 0, 3, 1], [2, 1, 0, 3]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [2, 1, 3, 1, 1, 3, 3, 2, 3, 2, 0, 0, 0, 0, 1, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 12) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 4 5) (P : PriorityOrdersThatForceStableMatching.Priority 4 5) (σ : Fin 4 → Equiv.Perm (Fin 5)), PriorityOrdersThatForceStableMatching.Complete M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 3, 2, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[0, 3, 1, 2, 4], [3, 1, 2, 0, 4], [0, 2, 1, 3, 4], [2, 0, 1, 3, 4]] ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[3, 2, 1, 0], [1, 3, 0, 2], [0, 3, 1, 2], [3, 0, 1, 2], [1, 3, 2, 0]] ∧ PriorityOrdersThatForceStableMatching.menSequence P = [1, 1, 1, 1, 0, 3, 0, 0, 3, 2, 2, 0, 3, 2, 2, 3, 1, 3, 0, 2] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 6) ∧ (∃ (M : PriorityOrdersThatForceStableMatching.Market 3 4) (P : PriorityOrdersThatForceStableMatching.Priority 3 4) (σ : Fin 3 → Equiv.Perm (Fin 4)), (∀ (m : Fin 3) (w : Fin 4), M.ok m w ↔ w ≠ 3) ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ ∧ PriorityOrdersThatForceStableMatching.profileWords σ = [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 3, 2]] ∧ PriorityOrdersThatForceStableMatching.menLists M = [[0, 2, 1, 3], [2, 0, 1, 3], [0, 3, 1, 2]] ∧ List.take 3 (PriorityOrdersThatForceStableMatching.womenVectors M) = [[1, 0, 2], [0, 2, 1], [1, 2, 0]] ∧ List.Pairwise (fun (a b : Fin 3 × Fin 4) => (P : Fin 3 × Fin 4 → Fin (3 * 4)) a < (P : Fin 3 × Fin 4 → Fin (3 * 4)) b) [(2, 0), (1, 2), (2, 2), (1, 0), (0, 0), (0, 2), (2, 1), (1, 1), (0, 1)] ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 3) => none) 6) ∧ ∃ (M : PriorityOrdersThatForceStableMatching.Market 4 4) (P : PriorityOrdersThatForceStableMatching.Priority 4 4) (lists : Fin 4 → List (Fin 4)), lists = ![[2, 1, 3], [3, 1], [0, 2], [1, 0]] ∧ (∀ (m w : Fin 4), M.ok m w ↔ w ∈ lists m) ∧ (∀ (m : Fin 4), List.Pairwise (fun (w w' : Fin 4) => (M.mrank m : Fin 4 → Fin 4) w < (M.mrank m : Fin 4 → Fin 4) w') (lists m)) ∧ PriorityOrdersThatForceStableMatching.womenVectors M = [[1, 2, 3, 0], [3, 0, 1, 2], [1, 2, 0, 3], [0, 1, 2, 3]] ∧ List.Pairwise (fun (a b : Fin 4 × Fin 4) => (P : Fin 4 × Fin 4 → Fin (4 * 4)) a < (P : Fin 4 × Fin 4 → Fin (4 * 4)) b) [(1, 1), (0, 2), (0, 1), (0, 3), (2, 2), (2, 0), (1, 3), (3, 0), (3, 1)] ∧ (∃ (s : Equiv.Perm (Fin 3)), PriorityOrdersThatForceStableMatching.letters s = [0, 1, 2] ∧ PriorityOrdersThatForceStableMatching.HasWord M P 0 ⟨3, s⟩) ∧ (∀ (m : Fin 4), m ≠ 0 → ∃ (s : Equiv.Perm (Fin 2)), PriorityOrdersThatForceStableMatching.letters s = [1, 0] ∧ PriorityOrdersThatForceStableMatching.HasWord M P m ⟨2, s⟩) ∧ PriorityOrdersThatForceStableMatching.EntersCycle M P (fun (x : Fin 4) => none) 9"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.list_length_two_limit",
+      "statement": "(∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (m : Fin p), {w : Fin q | M.ok m w}.ncard ≤ 2) → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀) ∧ ∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q) (a : Fin p), {w : Fin q | M.ok a w}.ncard = 3 ∧ (∀ (m : Fin p), m ≠ a → {w : Fin q | M.ok m w}.ncard = 2) ∧ (∀ (w w' : Fin q), M.ok a w → M.ok a w' → (M.mrank a) w < (M.mrank a) w' → P (a, w) < P (a, w')) ∧ PriorityOrdersThatForceStableMatching.CyclesForever M P fun (x : Fin p) => none",
+      "statement_sha256": "e1b23d17aa6a14038adefd3d0891cc9e1cf07a219949ba86b52a3b26a1646978",
+      "statement_typed": "(∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (m : Fin p), {w : Fin q | M.ok m w}.ncard ≤ 2) → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀) ∧ ∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q) (a : Fin p), {w : Fin q | M.ok a w}.ncard = 3 ∧ (∀ (m : Fin p), m ≠ a → {w : Fin q | M.ok m w}.ncard = 2) ∧ (∀ (w w' : Fin q), M.ok a w → M.ok a w' → (M.mrank a : Fin q → Fin q) w < (M.mrank a : Fin q → Fin q) w' → (P : Fin p × Fin q → Fin (p * q)) (a, w) < (P : Fin p × Fin q → Fin (p * q)) (a, w')) ∧ PriorityOrdersThatForceStableMatching.CyclesForever M P fun (x : Fin p) => none"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.preference_order_settles",
+      "statement": "∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (m : Fin p) (w w' : Fin q), M.ok m w → M.ok m w' → (M.mrank m) w < (M.mrank m) w' → P (m, w) < P (m, w')) → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀",
+      "statement_sha256": "5c1ff32680eb0bdee1d8d83a3be559645724b64b98b80b918ecc49f443c7d381",
+      "statement_typed": "∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (m : Fin p) (w w' : Fin q), M.ok m w → M.ok m w' → (M.mrank m : Fin q → Fin q) w < (M.mrank m : Fin q → Fin q) w' → (P : Fin p × Fin q → Fin (p * q)) (m, w) < (P : Fin p × Fin q → Fin (p * q)) (m, w')) → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.refusals_matter",
+      "statement": "(∀ (p q : ℕ), q ≤ p ∨ min p q ≤ 2 → ∀ (σ : Fin p → Equiv.Perm (Fin q)), (PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ ↔ PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ) ∧ (PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ ↔ PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ)) ∧ (∀ (p q : ℕ), 3 ≤ p → p < q → (∀ (σ : Fin p → Equiv.Perm (Fin q)), PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ → PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ) ∧ ∃ (σ : Fin p → Equiv.Perm (Fin q)), PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ ∧ ¬PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ) ∧ (∀ (σ : Fin 4 → Equiv.Perm (Fin 5)), (∀ (m : Fin 4), PriorityOrdersThatForceStableMatching.letters (σ m) = [0, 1, 2, 3, 4] ∨ PriorityOrdersThatForceStableMatching.letters (σ m) = [0, 1, 2, 4, 3]) → PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ) ∧ (∀ (σ : Fin 4 → Equiv.Perm (Fin 5)), (∃ (m : Fin 4), PriorityOrdersThatForceStableMatching.letters (σ m) = [0, 1, 2, 4, 3]) → ¬PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market 4 5) => True) σ) ∧ PriorityOrdersThatForceStableMatching.countUpToMen {σ : Fin 3 → Equiv.Perm (Fin 4) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ} = 26 ∧ PriorityOrdersThatForceStableMatching.countUpToMen {σ : Fin 3 → Equiv.Perm (Fin 4) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market 3 4) => True) σ} = 6",
+      "statement_sha256": "bd506c150370021b7e9326f8923e613bfb508e8fd6cd3bf422d074b1214720b1"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.run_settles_or_cycles",
+      "statement": "∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (μ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ → ¬PriorityOrdersThatForceStableMatching.IsStable M μ → ∃! ν : Fin p → Option (Fin q), PriorityOrdersThatForceStableMatching.Step M P μ ν) ∧ (∀ (μ ν : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ → PriorityOrdersThatForceStableMatching.Step M P μ ν → PriorityOrdersThatForceStableMatching.IsMatching M ν) ∧ ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → (PriorityOrdersThatForceStableMatching.Settles M P μ₀ ↔ ¬PriorityOrdersThatForceStableMatching.CyclesForever M P μ₀)",
+      "statement_sha256": "5d3d9e43da02326f84535d3103b257fd15b576e0cb441c0d5fa24e29dde01b4c"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.settlement_classification",
+      "statement": "(∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin p) (i : Fin q), ↑i < min (p - 1) q → ↑((σ m) i) = ↑i].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 0 1 ∨ PriorityOrdersThatForceStableMatching.Head (σ m) 1 0) ∨ ∃ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 1 2 ∧ ∀ (m' : Fin p), m' ≠ m → PriorityOrdersThatForceStableMatching.Head (σ m') 0 1].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ)) ∧ (∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, ∀ (m : Fin p), σ m = 1].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.AlmostIncreasing (σ m)) ∧ ((∀ (m : Fin p), PriorityOrdersThatForceStableMatching.DelayLeOne (σ m)) ∨ ∃! m : Fin p, PriorityOrdersThatForceStableMatching.DelayPos (σ m))].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ)) ∧ ∀ (S : Set ((L : ℕ) × Equiv.Perm (Fin L))), S.Nonempty → (∀ s ∈ S, 1 ≤ s.fst) → [∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → PriorityOrdersThatForceStableMatching.Settles M P fun (x : Fin p) => none, ∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀, (∀ s ∈ S, s.snd = 1) ∨ ∀ s ∈ S, s.fst ≤ 2].TFAE",
+      "statement_sha256": "8c6b5e434a0f3bba694d9774d23fd267b18243dc7b37fc93886e4c9f41549cf5",
+      "statement_typed": "(∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin p) (i : Fin q), (↑i : ℕ) < min (p - 1) q → (↑((σ m : Fin q → Fin q) i) : ℕ) = (↑i : ℕ)].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 0 1 ∨ PriorityOrdersThatForceStableMatching.Head (σ m) 1 0) ∨ ∃ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 1 2 ∧ ∀ (m' : Fin p), m' ≠ m → PriorityOrdersThatForceStableMatching.Head (σ m') 0 1].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ)) ∧ (∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, ∀ (m : Fin p), σ m = 1].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.AlmostIncreasing (σ m)) ∧ ((∀ (m : Fin p), PriorityOrdersThatForceStableMatching.DelayLeOne (σ m)) ∨ ∃! m : Fin p, PriorityOrdersThatForceStableMatching.DelayPos (σ m))].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ)) ∧ ∀ (S : Set ((L : ℕ) × Equiv.Perm (Fin L))), S.Nonempty → (∀ s ∈ S, 1 ≤ s.fst) → [∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → PriorityOrdersThatForceStableMatching.Settles M P fun (x : Fin p) => none, ∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀, (∀ s ∈ S, s.snd = 1) ∨ ∀ s ∈ S, s.fst ≤ 2].TFAE"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.settlement_short_lists",
+      "statement": "∀ (S : Set ((L : ℕ) × Equiv.Perm (Fin L))), S.Nonempty → (∀ s ∈ S, 1 ≤ s.fst) → [∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → PriorityOrdersThatForceStableMatching.Settles M P fun (x : Fin p) => none, ∀ (p q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), PriorityOrdersThatForceStableMatching.IsWordMarket S M P → ∀ (μ₀ : Fin p → Option (Fin q)), PriorityOrdersThatForceStableMatching.IsMatching M μ₀ → PriorityOrdersThatForceStableMatching.Settles M P μ₀, (∀ s ∈ S, s.snd = 1) ∨ ∀ s ∈ S, s.fst ≤ 2].TFAE",
+      "statement_sha256": "bab587c5ad34073063ae2d5aa6c9480221c398cd143d4bebf885e02eb4c36d59"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.settlement_with_refusals",
+      "statement": "∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, ∀ (m : Fin p), σ m = 1].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.AlmostIncreasing (σ m)) ∧ ((∀ (m : Fin p), PriorityOrdersThatForceStableMatching.DelayLeOne (σ m)) ∨ ∃! m : Fin p, PriorityOrdersThatForceStableMatching.DelayPos (σ m))].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ)",
+      "statement_sha256": "8c2d1df46576a9068f1d1b84e3276693bfa442321be6c4d9f10a5d1f7a3fb66a"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
+      "statement": "∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin p) (i : Fin q), ↑i < min (p - 1) q → ↑((σ m) i) = ↑i].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 0 1 ∨ PriorityOrdersThatForceStableMatching.Head (σ m) 1 0) ∨ ∃ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 1 2 ∧ ∀ (m' : Fin p), m' ≠ m → PriorityOrdersThatForceStableMatching.Head (σ m') 0 1].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ)",
+      "statement_sha256": "050ed351355f8d399cf2900db756f94331d63cc93b4c97655a13c57da580c76c",
+      "statement_typed": "∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)), (4 ≤ min p q → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin p) (i : Fin q), (↑i : ℕ) < min (p - 1) q → (↑((σ m : Fin q → Fin q) i) : ℕ) = (↑i : ℕ)].TFAE) ∧ (min p q = 3 → [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 0 1 ∨ PriorityOrdersThatForceStableMatching.Head (σ m) 1 0) ∨ ∃ (m : Fin p), PriorityOrdersThatForceStableMatching.Head (σ m) 1 2 ∧ ∀ (m' : Fin p), m' ≠ m → PriorityOrdersThatForceStableMatching.Head (σ m') 0 1].TFAE) ∧ (min p q ≤ 2 → PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ)"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
+      "statement": "(∀ (p q : ℕ), 4 ≤ min p q → {σ : Fin p → Equiv.Perm (Fin q) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ}.ncard = (q - min (p - 1) q).factorial ^ p) ∧ (∀ (q : ℕ), 3 ≤ q → {σ : Fin 3 → Equiv.Perm (Fin q) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ}.ncard = 11 * (q - 2).factorial ^ 3) ∧ (∀ (p : ℕ), 3 ≤ p → {σ : Fin p → Equiv.Perm (Fin 3) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ}.ncard = 2 ^ p + p) ∧ (∀ (p q : ℕ), 4 ≤ min p q → {σ : Fin p → Equiv.Perm (Fin q) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ}.ncard = 1) ∧ ∀ (p q : ℕ), min p q = 3 → {σ : Fin p → Equiv.Perm (Fin q) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ}.ncard = 2 ^ p + p * (q - 2) ∧ PriorityOrdersThatForceStableMatching.countUpToMen {σ : Fin p → Equiv.Perm (Fin q) | PriorityOrdersThatForceStableMatching.SettlesFromEmpty (fun (x : PriorityOrdersThatForceStableMatching.Market p q) => True) σ} = p + q - 1",
+      "statement_sha256": "160fa7bfb3f7c95835481f673b1b06ecd672e4808deec1d9ab35e8ed98f8c7b8"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.short_lists_cycle",
+      "statement": "∀ (s t : (L : ℕ) × Equiv.Perm (Fin L)), 3 ≤ s.fst → t.snd ≠ 1 → ∃ (p : ℕ) (q : ℕ) (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), (∀ (m : Fin p), PriorityOrdersThatForceStableMatching.HasWord M P m s ∨ PriorityOrdersThatForceStableMatching.HasWord M P m t) ∧ PriorityOrdersThatForceStableMatching.CyclesForever M P fun (x : Fin p) => none",
+      "statement_sha256": "619b2a41e65642517760d4ec2a18f3f84693b66ae97b4bd8273b21651a6efdc6"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.square_markets",
+      "statement": "(∀ (n : ℕ), 4 ≤ n → ∀ (σ : Fin n → Equiv.Perm (Fin n)), [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin n), σ m = 1].TFAE) ∧ (∀ (σ : Fin 3 → Equiv.Perm (Fin 3)), [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∃ (π : Equiv.Perm (Fin 3)), (PriorityOrdersThatForceStableMatching.profileWords fun (m : Fin 3) => σ (π m)) ∈ [[[0, 1, 2], [0, 1, 2], [0, 1, 2]], [[0, 1, 2], [0, 1, 2], [1, 0, 2]], [[0, 1, 2], [1, 0, 2], [1, 0, 2]], [[1, 0, 2], [1, 0, 2], [1, 0, 2]], [[0, 1, 2], [0, 1, 2], [1, 2, 0]]]].TFAE) ∧ ∀ n ≤ 2, ∀ (σ : Fin n → Equiv.Perm (Fin n)), PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ",
+      "statement_sha256": "15bcc60fbec1717715be751e790c80f5e6d5a57524dd49bc05541f9c2dec0df1",
+      "statement_typed": "(∀ (n : ℕ), 4 ≤ n → ∀ (σ : Fin n → Equiv.Perm (Fin n)), [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∀ (m : Fin n), σ m = 1].TFAE) ∧ (∀ (σ : Fin 3 → Equiv.Perm (Fin 3)), [PriorityOrdersThatForceStableMatching.SettlesFromEmpty PriorityOrdersThatForceStableMatching.Complete σ, PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ, ∃ (π : Equiv.Perm (Fin 3)), (PriorityOrdersThatForceStableMatching.profileWords fun (m : Fin 3) => σ ((π : Fin 3 → Fin 3) m)) ∈ [[[0, 1, 2], [0, 1, 2], [0, 1, 2]], [[0, 1, 2], [0, 1, 2], [1, 0, 2]], [[0, 1, 2], [1, 0, 2], [1, 0, 2]], [[1, 0, 2], [1, 0, 2], [1, 0, 2]], [[0, 1, 2], [0, 1, 2], [1, 2, 0]]]].TFAE) ∧ ∀ n ≤ 2, ∀ (σ : Fin n → Equiv.Perm (Fin n)), PriorityOrdersThatForceStableMatching.SettlesFromEvery PriorityOrdersThatForceStableMatching.Complete σ"
+    },
+    {
+      "name": "PriorityOrdersThatForceStableMatching.unsettled_profile_cycles",
+      "statement": "∀ (p q : ℕ) (R : PriorityOrdersThatForceStableMatching.Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)), ¬PriorityOrdersThatForceStableMatching.SettlesFromEmpty R σ ↔ ∃ (M : PriorityOrdersThatForceStableMatching.Market p q) (P : PriorityOrdersThatForceStableMatching.Priority p q), R M ∧ PriorityOrdersThatForceStableMatching.HasType M P σ ∧ PriorityOrdersThatForceStableMatching.CyclesForever M P fun (x : Fin p) => none",
+      "statement_sha256": "b601cd6021092736346a17361cebd7066a3d93894b8c99a5559aff0b7bd83f23"
+    }
+  ]
+}

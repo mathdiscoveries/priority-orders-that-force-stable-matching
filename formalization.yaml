@@ -86,8 +86,9 @@ sources:
   location: arXiv:2007.07121
   relationship: background
   author_endorsement: n/a
-  note: Constructs short paths of blocking pairs to a stable matching, and reports the cycle of Abeledo
-    and Rothblum for best blocking pairs.
+  note: Constructs short proposal-vector paths to a stable matching using a broader class of moves (not
+    only blocking-pair steps, e.g. allowing a man to move to a worse partner), and reports the cycle of
+    Abeledo and Rothblum for best blocking pairs.
 - title: Random paths to stability in two-sided matching
   authors:
   - Alvin E. Roth
@@ -97,8 +98,9 @@ sources:
   location: Econometrica 58 (1990), 1475-1480
   relationship: background
   author_endorsement: n/a
-  note: Shows that some sequence of blocking pairs leads from every matching to a stable one, so random
-    choices settle with probability one.
+  note: Shows that some sequence of blocking pairs leads from every matching to a stable one, so uniform
+    random choice at each step (or any rule giving every blocking pair a uniform positive conditional
+    lower bound) settles with probability one.
 - title: Local search for stable marriage problems
   authors:
   - Mirco Gelain

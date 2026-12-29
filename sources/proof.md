@@ -580,8 +580,10 @@ The theorems rest on the written proof. Its only computational input is Lemmas 1
 
 The external script replays all tabulated runs and the examples. For necessity it carries out the reductions of Sections 9, 10 and 11 explicitly. It builds the resulting instance, confirms its order types and follows its run to a repeated matching. It does this
 - for Theorem I, for every unlisted profile at 3×3, 3×4, 4×3 and 4×4 (up to permuting the men) and for random ones at larger sizes;
-- for Theorem II, for every violating profile at 3×3, 3×4 and 4×3, and for random ones at 4×4 and larger sizes;
+- for Theorem II, for every violating profile at 3×3, 3×4 and 4×3 (up to permuting the men) and for random ones at 4×4 and larger sizes;
 - for Theorem III, for random words s and t of length at most 6.
+
+Here "up to permuting the men" means that the program takes one profile from each class of profiles that differ only by a renaming of the men. For Theorem II these are 51, 2594 and 120 profiles at 3×3, 3×4 and 4×3, and they stand for all 216 − 11 = 205, 13824 − 14 = 13810 and 1296 − 20 = 1276 violating profiles. For example, (012,012,021) stands also for (021,012,012). This loses nothing. Let π be a permutation of the men, and give the ranking and the type of each man g to the man π(g), the rank of g for each woman to π(g), and replace each pair (g,w) in E and in P by (π(g),w). Then a pair blocks a matching if and only if the renamed pair blocks the renamed matching, and P lists the renamed pairs in the same order. So the run from the empty matching is the renamed run, and it cycles if and only if the old one does. The conditions of Theorems I and II do not depend on the names of the men either.
 
 It also makes the runs of the remark in Section 9.1, which give the cycles for (3,3) and (4,4) a second time.
 

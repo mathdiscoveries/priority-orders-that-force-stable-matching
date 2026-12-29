@@ -2,7 +2,7 @@
 
 ## The main claim in plain words
 
-Men and women re-match repeatedly: the first pair on a fixed priority list who prefer each other to their current situation forms, leaving old partners single. Abeledo and Rothblum (1995) showed this always stops if the list follows every man's preferences. We determine exactly which orders of each man's pairs guarantee stopping, for all market sizes. If people may refuse partners and each side has at least 4 members, only preference order works.
+Men and women re-match repeatedly: the first acceptable pair on a fixed priority list who prefer each other to their current situation forms, leaving old partners single. Abeledo and Rothblum (1995) showed this always stops if the list follows every man's preferences. We determine exactly which orders of each man's pairs guarantee stopping, for all market sizes. If people may refuse partners and each side has at least 4 members, only preference order works.
 
 For every number of men and women we determine exactly which orderings of each man's own pairs guarantee that priority-driven blocking-pair dynamics reach a stable matching, both when all pairs are acceptable and when partners may be refused; with refusals and at least four agents per side, only full preference order works.
 

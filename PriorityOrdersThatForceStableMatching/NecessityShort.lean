@@ -15,9 +15,9 @@ public import Mathlib.Data.Fin.Basic
 # Necessity for short lists
 
 `blocked_women` is Lemma 18 of the written proof: a market whose run from the empty matching does not settle
-is extended by couples, so that the short types of its men become longer words that contain the old ones as
-patterns, and every new man has a prescribed short type of length at least `1`. `short_lists_not_settle` applies this to the markets
-of Lemma 23, for a word of length at least `3` and a word that is not an identity (Section 11).
+is extended by couples, so that the short types of its men become words of at least the original lengths
+that contain the old ones as patterns, and every new man has a prescribed short type of length at least `1`.
+`short_lists_not_settle` applies this to the markets of Lemma 23, for a word of length at least `3` and a word that is not an identity (Section 11).
 -/
 
 @[expose] public section
@@ -47,7 +47,8 @@ theorem exists_ranking {L q : ℕ} (hL : L ≤ q) (v : Equiv.Perm (Fin L)) {W : 
     rw [h1, h1]
     simp
 
-/-- Lemma 18. The words `u g` are the short types in the small market, `s g` the longer words. -/
+/-- Lemma 18. The words `u g` are the short types in the small market, `s g` the prescribed words, possibly of the
+same lengths. -/
 theorem blocked_women {p₀ q₀ : ℕ} {M₀ : Market p₀ q₀} {P₀ : Priority p₀ q₀}
     (h₀ : ¬ Settles M₀ P₀ fun _ => none) {u s : Fin p₀ → Σ L : ℕ, Equiv.Perm (Fin L)}
     (hu : ∀ g, HasWord M₀ P₀ g (u g)) (e : ∀ g, Fin (u g).1 ↪o Fin (s g).1)
@@ -155,7 +156,8 @@ theorem blocked_women {p₀ q₀ : ℕ} {M₀ : Market p₀ q₀} {P₀ : Priori
   choose wr₁ hwr₁ using hwr₁
   let M : Market (p₀ + N) (q₀ + N) :=
     ⟨Fin.addCases mr₁ mr₂, Fin.addCases wr₁ fun k => Equiv.swap (Fin.natAdd p₀ k) ⟨0, by have := k.2; omega⟩,
-      Fin.addCases ok₁ ok₂⟩
+      Fin.addCases ok₁ ok₂, M₀.men_pos.trans (Nat.le_add_right _ _),
+      M₀.women_pos.trans (Nat.le_add_right _ _)⟩
   obtain ⟨P, hP, hS⟩ := not_settles_of_parts M (Fin.addCases pos₁ pos₂) h₀
     (Fin.castAdd_injective p₀ N) (Fin.castAdd_injective q₀ N) (Fin.natAdd_injective N p₀)
     (Fin.natAdd_injective N q₀)

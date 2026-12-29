@@ -99,7 +99,8 @@ def Acc (n : ℕ) (g : A) (v : B) : Prop := C.ok g v ∧ ∀ h, C.mt n h v → C
 /-- The step at time `n` is a switch: the man who forms the pair was matched before. -/
 def Sw (n : ℕ) : Prop := ∃ y, C.mt n (C.a n) y
 
-/-- `v` is the best acceptable woman of `g`. -/
+/-- `g` ranks `v` at least as high as every acceptable woman. The definition does not ask that `v` herself is
+acceptable. -/
 def Fav (g : A) (v : B) : Prop := ∀ w, C.ok g w → C.pm g v ≤ C.pm g w
 
 variable {C}

@@ -21,11 +21,11 @@ type is `10`. The run from the empty matching does not settle. `short_market` co
 namespace PriorityOrdersThatForceStableMatching
 
 /-- The market with the given rankings in which the acceptable women of the man `m` are those in `lists m`. -/
-def listMarket {p q : ℕ} (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p))
+def listMarket {p q : ℕ} [NeZero p] [NeZero q] (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p))
     (lists : Fin p → List (Fin q)) : Market p q :=
-  ⟨mr, wr, fun m w => w ∈ lists m⟩
+  ⟨mr, wr, fun m w => w ∈ lists m, Nat.pos_of_ne_zero (NeZero.ne p), Nat.pos_of_ne_zero (NeZero.ne q)⟩
 
-instance {p q : ℕ} (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p))
+instance {p q : ℕ} [NeZero p] [NeZero q] (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p))
     (lists : Fin p → List (Fin q)) (m : Fin p) (w : Fin q) :
     Decidable ((listMarket mr wr lists).ok m w) := inferInstanceAs (Decidable (w ∈ lists m))
 

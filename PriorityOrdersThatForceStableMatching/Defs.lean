@@ -28,7 +28,7 @@ namespace PriorityOrdersThatForceStableMatching
 
 /-! ## 1. Markets, matchings and the dynamics -/
 
-/-- A market with `p` men and `q` women. `mrank m w` is the rank that man `m` gives to woman `w`, and
+/-- A market with `p ≥ 1` men and `q ≥ 1` women. `mrank m w` is the rank that man `m` gives to woman `w`, and
 `wrank w m` is the rank that woman `w` gives to man `m`; rank `0` is the best. Rankings are strict and
 cover the whole opposite side. `ok m w` says that the pair `(m, w)` is acceptable: neither of the two
 refuses the other. -/
@@ -36,6 +36,8 @@ structure Market (p q : ℕ) where
   mrank : Fin p → Equiv.Perm (Fin q)
   wrank : Fin q → Equiv.Perm (Fin p)
   ok : Fin p → Fin q → Prop
+  men_pos : 1 ≤ p
+  women_pos : 1 ≤ q
 
 /-- A strict total order on all pairs of a man and a woman, the priority list. `P (m, w)` is the position
 of the pair `(m, w)` in the list, and a smaller position comes first. -/

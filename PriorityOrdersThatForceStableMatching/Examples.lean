@@ -22,6 +22,8 @@ namespace PriorityOrdersThatForceStableMatching
 
 /-- One man and two women, no refusals. He prefers woman `0`. -/
 def waitMarket : Market 1 2 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := fun _ => 1
   wrank := fun _ => 1
   ok := fun _ _ => True
@@ -70,6 +72,8 @@ theorem wait_not_hasWord : ¬ HasWord waitMarket waitOrder 0 ⟨2, 1⟩ := by
 
 /-- Two men and two women, no refusals; everybody prefers partner `0`. -/
 def agreeMarket : Market 2 2 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := fun _ => 1
   wrank := fun _ => 1
   ok := fun _ _ => True

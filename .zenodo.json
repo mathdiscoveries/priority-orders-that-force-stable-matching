@@ -6,7 +6,7 @@
     }
   ],
   "title": "Which priority orders force stable matching: exact classification, with and without refusals",
-  "description": "p men and q women with strict rankings re-match by a fixed priority list of all pairs. At each step the first pair on the list whose members accept each other and both prefer each other to their current situation forms, and their old partners become single. The profile of the list gives, for each man, the order in which it has his own pairs, as a word in his ranks. We determine which profiles force every run to reach a stable matching, for all rankings and all interleavings of different men's pairs. If partners may be refused and min(p,q)>=4, only the men's own preference orders do. Without refusals and with min(p,q)>=4, exactly the profiles do in which every man's best min(p-1,q) women come first, in his preference order. The cases min(p,q)=3 and min(p,q)<=2, and markets given by the words on each man's acceptable women, are classified too. Lean proves 14 of 14 compared statements, without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/priority-orders-that-force-stable-matching",
+  "description": "p >= 1 men and q >= 1 women with strict rankings re-match by a fixed priority list of all pairs. At each step the first pair on the list whose members accept each other and both prefer each other to their current situation forms, and their old partners become single. The profile of the list gives, for each man, the order in which it has his own pairs, as a word in his ranks. We determine which profiles force every run to reach a stable matching, for all rankings and all interleavings of different men's pairs. If partners may be refused and min(p,q)>=4, only the men's own preference orders do. Without refusals and with min(p,q)>=4, exactly the profiles do in which every man's best min(p-1,q) women come first, in his preference order. The cases min(p,q)=3 and min(p,q)<=2, and markets given by the words on each man's acceptable women, are classified too. Lean proves 14 of 14 compared statements, without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/priority-orders-that-force-stable-matching",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -59,6 +59,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.2307/2938326",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://arxiv.org/abs/1211.2169",
       "relation": "references",
       "resource_type": "publication-article"
@@ -95,11 +100,6 @@
     },
     {
       "identifier": "https://proceedings.mlr.press/v108/liu20c/liu20c.pdf",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.2307/2938326",
       "relation": "references",
       "resource_type": "publication-article"
     }

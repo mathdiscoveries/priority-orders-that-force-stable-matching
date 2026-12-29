@@ -46,13 +46,13 @@ theorem not_settles_of_table {M : Market p q} {P : Priority p q} (r : ℕ → Fi
   exact not_isStable_of_step (hs k hk) hst
 
 /-- The market without refusals with the given rankings. -/
-def fullMarket (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p)) : Market p q :=
-  ⟨mr, wr, fun _ _ => True⟩
+def fullMarket [NeZero p] [NeZero q] (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p)) : Market p q :=
+  ⟨mr, wr, fun _ _ => True, Nat.pos_of_ne_zero (NeZero.ne p), Nat.pos_of_ne_zero (NeZero.ne q)⟩
 
-instance (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p)) (m : Fin p) (w : Fin q) :
+instance [NeZero p] [NeZero q] (mr : Fin p → Equiv.Perm (Fin q)) (wr : Fin q → Equiv.Perm (Fin p)) (m : Fin p) (w : Fin q) :
     Decidable ((fullMarket mr wr).ok m w) := inferInstanceAs (Decidable True)
 
-theorem not_settlesFromEmpty_of_table {σ : Fin p → Equiv.Perm (Fin q)} (mr : Fin p → Equiv.Perm (Fin q))
+theorem not_settlesFromEmpty_of_table [NeZero p] [NeZero q] {σ : Fin p → Equiv.Perm (Fin q)} (mr : Fin p → Equiv.Perm (Fin q))
     (wr : Fin q → Equiv.Perm (Fin p)) (P : Priority p q) (r : ℕ → Fin p → Option (Fin q)) (N T : ℕ)
     (ht : ∀ m i j, i < j → P (m, (mr m).symm (σ m i)) < P (m, (mr m).symm (σ m j)))
     (h0 : r 0 = fun _ => none) (hT : 0 < T)

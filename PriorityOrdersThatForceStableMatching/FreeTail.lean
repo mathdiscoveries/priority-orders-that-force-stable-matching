@@ -206,7 +206,7 @@ theorem Core.last_pair (hC : C.Core core) (hact : ∀ g, ∃ i, C.a i = g) :
     obtain ⟨s, hks, hs, hfirst⟩ := exists_first (N := k)
       (Q := fun n => C.Sw n ∨ C.b n ∉ core (C.a n))
       (by obtain ⟨n, h1, h2⟩ := C.exists_switch k; exact ⟨n, h1, .inl h2⟩)
-    -- a man who is not at his favourite just before `s` is with a core woman
+    -- a matched man who is not at his favourite just before `s` is with a core woman
     have hcore : ∀ g y, C.mt s g y → (∃ w, C.pm g w < C.pm g y) → y ∈ core g := by
       rintro g y hy ⟨w, hw⟩
       by_cases h1 : C.mt k g y

@@ -129,7 +129,7 @@ settling from the empty matching, settling from every start and the displayed co
 * `min p q ≥ 4`: every word begins with `0, 1, …, h - 1` in this order, where `h = min (p - 1) q`.
 * `min p q = 3`: every head is `01` or `10`, or exactly one head is `12` and all other heads are `01`.
 * `min p q ≤ 2`: every profile settles from every start. -/
-theorem settlement_without_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem General.settlement_without_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
     (4 ≤ min p q →
       List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
         ∀ m i, i.val < min (p - 1) q → (σ m i).val = i.val]) ∧
@@ -149,7 +149,7 @@ equivalent.
 * `min p q = 3`: every word is almost increasing, and either all delays are at most `1` or exactly one man
   has a positive delay.
 * `min p q ≤ 2`: every profile settles from every start. -/
-theorem settlement_with_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem General.settlement_with_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
     (4 ≤ min p q →
       List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
         ∀ m, σ m = 1]) ∧
@@ -191,7 +191,7 @@ settle, for all numbers of men and women: Theorem I without refusals, Theorem II
 Theorem III for sets of short types. All rankings, all interleavings of different men's pairs and, in the
 last two parts, all sets of acceptable pairs of the kind described are quantified over. With refusals and
 at least four agents on each side, only the men's own preference orders force settling. -/
-theorem settlement_classification :
+theorem General.settlement_classification :
     (∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)),
       (4 ≤ min p q →
         List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
@@ -217,7 +217,7 @@ theorem settlement_classification :
           ∀ (p q : ℕ) (M : Market p q) (P : Priority p q), IsWordMarket S M P →
             ∀ μ₀, IsMatching M μ₀ → Settles M P μ₀,
           (∀ s ∈ S, s.2 = 1) ∨ ∀ s ∈ S, s.1 ≤ 2]) :=
-  ⟨settlement_without_refusals, settlement_with_refusals, settlement_short_lists⟩
+  ⟨General.settlement_without_refusals, General.settlement_with_refusals, settlement_short_lists⟩
 
 /-- For every word `s` of length at least `3` and every word `t` that is not an identity, `s = t` allowed,
 there is a market in which every man's short type is `s` or `t` and whose run from the empty matching
@@ -332,5 +332,74 @@ theorem concrete_cycles :
     have h3 : ∀ m, m ≠ 0 → Function.Injective (f m) := by decide +kernel
     have h4 : ∀ m, m ≠ 0 → ∀ i j, swapWord i < swapWord j ↔ exEMarket.mrank m (f m i) < exEMarket.mrank m (f m j) := by decide +kernel
     exact fun m hm => ⟨swapWord, by decide, ⟨f m, h3 m hm⟩, h1 m hm, fun i j h => h2 m hm i j h, h4 m hm⟩
+
+/-- **Theorem I, no refusals.** Let `σ` be a profile for `p ≥ 1` men and `q ≥ 1` women. In the first two cases,
+settling from the empty matching, settling from every start and the displayed condition are equivalent.
+* `min p q ≥ 4`: every word begins with `0, 1, …, h - 1` in this order, where `h = min (p - 1) q`.
+* `min p q = 3`: every head is `01` or `10`, or exactly one head is `12` and all other heads are `01`.
+* `min p q ≤ 2`: every profile settles from every start. -/
+theorem settlement_without_refusals (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (σ : Fin p → Equiv.Perm (Fin q)) :
+    (4 ≤ min p q →
+      List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
+        ∀ m i, i.val < min (p - 1) q → (σ m i).val = i.val]) ∧
+    (min p q = 3 →
+      List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
+        (∀ m, Head (σ m) 0 1 ∨ Head (σ m) 1 0) ∨
+          ∃ m, Head (σ m) 1 2 ∧ ∀ m', m' ≠ m → Head (σ m') 0 1]) ∧
+    (min p q ≤ 2 → SettlesFromEvery Complete σ) :=
+  General.settlement_without_refusals p q σ
+
+/-- **Theorem II, refusals allowed.** Let `σ` be a profile for `p ≥ 1` men and `q ≥ 1` women. In the first two
+cases, settling from the empty matching, settling from every start and the displayed condition are
+equivalent.
+* `min p q ≥ 4`: every word is the identity.
+* `min p q = 3`: every word is almost increasing, and either all delays are at most `1` or exactly one man
+  has a positive delay.
+* `min p q ≤ 2`: every profile settles from every start. -/
+theorem settlement_with_refusals (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (σ : Fin p → Equiv.Perm (Fin q)) :
+    (4 ≤ min p q →
+      List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
+        ∀ m, σ m = 1]) ∧
+    (min p q = 3 →
+      List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
+        (∀ m, AlmostIncreasing (σ m)) ∧
+          ((∀ m, DelayLeOne (σ m)) ∨ ∃! m, DelayPos (σ m))]) ∧
+    (min p q ≤ 2 → SettlesFromEvery (fun _ => True) σ) :=
+  General.settlement_with_refusals p q σ
+
+/-- **The classification.** Which within-man orders of a priority list force the blocking-pair dynamics to
+settle, for all positive numbers of men and women: Theorem I without refusals, Theorem II with refusals allowed, and
+Theorem III for sets of short types. All rankings, all interleavings of different men's pairs and, in the
+last two parts, all sets of acceptable pairs of the kind described are quantified over. With refusals and
+at least four agents on each side, only the men's own preference orders force settling. -/
+theorem settlement_classification :
+    (∀ (p q : ℕ), 1 ≤ p → 1 ≤ q → ∀ (σ : Fin p → Equiv.Perm (Fin q)),
+      (4 ≤ min p q →
+        List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
+          ∀ m i, i.val < min (p - 1) q → (σ m i).val = i.val]) ∧
+      (min p q = 3 →
+        List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
+          (∀ m, Head (σ m) 0 1 ∨ Head (σ m) 1 0) ∨
+            ∃ m, Head (σ m) 1 2 ∧ ∀ m', m' ≠ m → Head (σ m') 0 1]) ∧
+      (min p q ≤ 2 → SettlesFromEvery Complete σ)) ∧
+    (∀ (p q : ℕ), 1 ≤ p → 1 ≤ q → ∀ (σ : Fin p → Equiv.Perm (Fin q)),
+      (4 ≤ min p q →
+        List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
+          ∀ m, σ m = 1]) ∧
+      (min p q = 3 →
+        List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
+          (∀ m, AlmostIncreasing (σ m)) ∧
+            ((∀ m, DelayLeOne (σ m)) ∨ ∃! m, DelayPos (σ m))]) ∧
+      (min p q ≤ 2 → SettlesFromEvery (fun _ => True) σ)) ∧
+    (∀ S : Set (Σ L : ℕ, Equiv.Perm (Fin L)), S.Nonempty → (∀ s ∈ S, 1 ≤ s.1) →
+      List.TFAE
+        [∀ (p q : ℕ) (M : Market p q) (P : Priority p q), IsWordMarket S M P →
+            Settles M P fun _ => none,
+          ∀ (p q : ℕ) (M : Market p q) (P : Priority p q), IsWordMarket S M P →
+            ∀ μ₀, IsMatching M μ₀ → Settles M P μ₀,
+          (∀ s ∈ S, s.2 = 1) ∨ ∀ s ∈ S, s.1 ≤ 2]) :=
+  ⟨settlement_without_refusals, settlement_with_refusals, settlement_short_lists⟩
 
 end PriorityOrdersThatForceStableMatching

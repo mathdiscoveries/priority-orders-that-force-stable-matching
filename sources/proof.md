@@ -4,11 +4,15 @@
 
 Notation and statements are those of `target.md`. "(A3)", "(B3)", "(A′3)" and "(B′3)" are the conditions on order types there. A profile is *listed* if it satisfies the condition of Theorem I for its size, and *II-listed* if it satisfies the condition of Theorem II. For min(p,q) ≤ 2 every profile is both.
 
-**Plan.** Section 1 fixes conventions and passes to a normal form in which only the pairs formed in the cycle are acceptable. This is possible because refusals are allowed, and it makes the later arguments short. Section 2 treats min(p,q) ≤ 2. Section 3 shows that the P-last pair of a cycle is formed by a man who leaves his second-best or worse woman for his favourite. Sections 4 to 6 prove sufficiency for three men, for three women, and for lists of length two. Section 7 proves sufficiency in Theorem I for 3 ≤ p < q, where the free tail appears; there the normal form is not available. Sections 8 to 11 prove necessity. Section 12 explains the threshold p − 1. Section 13 concludes, and Section 14 separates what is proved from what is computed.
+**Plan.** Section 1 fixes conventions and passes to a normal form in which only the pairs formed in the cycle are acceptable. This is possible because refusals are allowed, and it makes the later arguments short. Section 2 treats min(p,q) ≤ 2. Section 3 shows that in normal form, when all short types are almost increasing, the P-last pair of the cycle is formed by a man leaving a worse partner for his favourite, both taken among the women with whom he forms pairs in the cycle. Sections 4 to 6 prove sufficiency for three men, for three women, and for lists of length two. Section 7 proves sufficiency in Theorem I for 3 ≤ p < q, where the free tail appears; there the normal form is not available. Sections 8 to 11 prove necessity. Section 12 explains the threshold p − 1. Section 13 concludes, and Section 14 separates what is proved from what is computed.
 
 **Credit.** Sufficiency of preference order (every σ_m the identity; Corollary 5 below) is due to Abeledo and Rothblum (Paths to marriage stability, Discrete Appl. Math. 63 (1995), 1–12); it is reproved here in a few lines. That blocking-pair dynamics can cycle is also known (Knuth 1976; Abeledo and Rothblum, as reported by Garg and Hu, arXiv:2007.07121; Ackermann et al., SIAM J. Comput. 40 (2011), for best responses in a 3 × 3 market). Dimitrov, Kasper and Yang (Discrete Appl. Math. 247 (2018), 147–151) derive such orders from axioms on the rule that selects the blocking pair. Lemma 4 adapts a method of Abeledo and Rothblum, to study the last pair of the list that is formed in a cycle. The first comparison with these two papers was based on the abstracts, the zbMATH review of the first (Zbl 0836.05060) and later papers that quote its results. The full text of Abeledo and Rothblum has since been read. Its Theorem 4.2 is the sufficient condition, and it has no converse and no other sufficient order. Of Dimitrov, Kasper and Yang only the abstract was read.
 
 ## 1. Conventions and the normal form
+
+**Sizes.** As in `target.md`, every market has p ≥ 1 men and q ≥ 1 women, and numbers of men and women are always positive. So every type σ_g is a word of length q ≥ 1, and it contains the letter 0. In a market of any size a man without acceptable women is in no blocking pair and is always single, and Theorem III imposes no condition on him.
+
+**Heads and delays.** The head of a type of length q ≥ 2 is the ordered pair of its first two letters. The letters keep their values. So the head of 120 is 12, although 12 is not a permutation of 0, 1. The delay is defined for almost increasing words of length at least 1. Such a word contains the letter 0, and its delay is the number of letters before 0.
 
 Write π < π′ when P lists π before π′. For an agent u, "g ≻_u h" means that u prefers g to h. At a given time a woman v *accepts* a man g if (g,v) ∈ E, she does not hold g, and she prefers g to her situation at that time. Otherwise she *refuses* him. So (g,v) blocks if and only if v accepts g and g prefers v to his own situation. A single woman accepts every man g with (g,v) ∈ E.
 
@@ -31,6 +35,8 @@ If a run does not settle, it is eventually periodic. We look only at the periodi
 *Proof.* A man who never changes his situation is in no pair of C, and neither is his partner, since taking her would make him single. If a remaining man is matched to v at some time, he changes his situation later, so the pair is dissolved, and as the matching recurs the pair is formed again. So it is in C, and the deleted women of the second kind are never matched. Hence every matching of the cycle, restricted to the remaining agents, consists of pairs of C. A pair of C blocks in the smaller market exactly when it blocks in the original one. The pair chosen by the original dynamics is in C and is P-first among all blocking pairs of the original market, so it is P-first among those in C. Thus the smaller market makes the same steps. (N2) and (N3) are clear, since men's rankings and P are only restricted. ∎
 
 A pattern of an identity is an identity. A pattern of an almost increasing word is almost increasing: if the letter 0 is kept, the delay does not increase, and if 0 is deleted, the pattern is an identity. So the conditions (A′3), (B′3) and condition 3 of Theorem III pass to the short types in the normal form.
+
+**Ranks and favourites in the normal form.** In the normal form the *list* of a man g is the set of all women v with (g,v) ∈ C. It is not empty, by (N1), so his short type has length at least 1. The normal form changes the set of acceptable pairs, but it does not change what g thinks of the women outside his list, and he may prefer such a woman to women on his list. She refuses him at all times, because their pair is not in C. *Whenever a cycle in normal form is considered, here and in Sections 3 to 6, all ranks that a man gives, and the words favourite, best, second choice and worst for his women, refer to his list in C:* the women v with (g,v) ∈ C get the ranks 0, 1, 2, … by his preferences, as in the definition of the short type, his favourite is the one of rank 0, and his worst woman is the one of the largest rank. For example, a man who ranks all women in the order 0, 1, 2 and has the list {1,2} has the favourite 1, and woman 2 has rank 1 for him.
 
 **Conventions for a cycle in normal form.** Let K = (m,x) be the P-last pair of C. A step that forms K is a *K-step*. Fix one, and let μ be the matching just before it. K is the P-first pair that blocks μ, all blocking pairs lie in C, and all pairs of C other than K are < K. Hence:
 
@@ -58,29 +64,29 @@ Exchanging the roles of (a,x) and (b,y) gives (b,y) < (b,x) and (b,x) < (a,x). T
 
 ## 3. The P-last pair
 
-Call a short type *almost increasing* as in `target.md`: its nonzero letters appear in increasing order. Every word of length at most 2 is almost increasing.
+Call a short type *almost increasing* as in `target.md`: its nonzero letters appear in increasing order. Every word of length at most 2 is almost increasing. Ranks and favourites are those of the lists in C, as fixed in Section 1.
 
-**Lemma 4.** Consider a cycle in normal form in which all short types are almost increasing. Then in μ the man m is matched to a woman z, the woman x is the favourite of m, and (m,z) < (m,x). In particular the short type of m is not an identity, and the K-step is a switch.
+**Lemma 4.** Consider a cycle in normal form in which all short types are almost increasing. Then in μ the man m is matched to a woman z, the woman x is the favourite of m on his list in C, and (m,z) < (m,x). In particular the short type of m is not an identity, and the K-step is a switch.
 
-*Proof.* Suppose first that m is single in μ. Then the K-step is not a switch. Let s be the first switch after it (Lemma 1), made by a man g who goes from y to x′. By (Mon) all women weakly improve from μ until just before s. Since x′ accepts g just before s, she accepts him at all times from μ until then. We have (g,x′) ≠ K, because after the K-step x holds m and does not get worse until just before s, so she does not accept m. By (∗), g is matched in μ to a woman v he prefers to x′, and hence to y. (In particular g ≠ m.) So the pair (g,y) was formed after μ and before s, by a step that is not a switch, that is, when g was single. At that time x′ accepted g, so (g,x′) blocked, and therefore (g,y) < (g,x′). But g prefers v to x′ and x′ to y, so x′ and y have nonzero ranks for g, and x′ has the smaller one. As the type is almost increasing, (g,x′) < (g,y). This is a contradiction.
+*Proof.* Suppose first that m is single in μ. Then the K-step is not a switch. Let s be the first switch after it (Lemma 1), made by a man g who goes from y to x′. By (Mon) all women weakly improve from μ until just before s. Since x′ accepts g just before s, she accepts him at all times from μ until then. We have (g,x′) ≠ K, because after the K-step x holds m and does not get worse until just before s, so she does not accept m. By (∗), g is matched in μ to a woman v he prefers to x′, and hence to y. (In particular g ≠ m.) So the pair (g,y) was formed after μ and before s, by a step that is not a switch, that is, when g was single. At that time x′ accepted g, so (g,x′) blocked, and therefore (g,y) < (g,x′). But g prefers v to x′ and x′ to y, and all three women are on his list in C. So x′ and y have nonzero ranks for g, and x′ has the smaller one. As the type is almost increasing, (g,x′) < (g,y). This is a contradiction.
 
-So m is matched in μ to some z, and he prefers x to z. By (N1) (m,z) ∈ C, so (m,z) < (m,x) = K. If x had nonzero rank for m, then z would have a larger nonzero rank, and (m,x) < (m,z), a contradiction. So x has rank 0. ∎
+So m is matched in μ to some z, and he prefers x to z. By (N1) (m,z) ∈ C, so (m,z) < (m,x) = K. If x had nonzero rank for m, then z would have a larger nonzero rank, and (m,x) < (m,z), a contradiction. So x has rank 0 on the list of m, that is, she is his favourite there. ∎
 
 **Corollary 5 (Abeledo–Rothblum).** If all short types are identities, every run settles from every start, with or without refusals. ∎
 
 ## 4. Three men
 
-**Theorem 6.** Let p = 3, and let σ be almost increasing for every man, with all delays at most 1 or with exactly one positive delay. Then every run settles, for all rankings, all E, all P with types σ and all starts.
+**Theorem 6.** Let p = 3 and q ≥ 1, and let σ be almost increasing for every man, with all delays at most 1 or with exactly one positive delay. Then every run settles, for all rankings, all E, all P with types σ and all starts.
 
-*Proof.* Suppose there is a cycle and pass to the normal form. By Proposition 3 three men remain. The hypothesis passes to the short types. By Lemma 4 the type of m has positive delay, and m is at z in μ, x is his favourite, and (m,z) < (m,x). In both cases of the hypothesis:
+*Proof.* Suppose there is a cycle and pass to the normal form. By Proposition 3 three men remain. The hypothesis passes to the short types. All ranks and favourites below refer to the lists in C. By Lemma 4 the short type of m has positive delay, and m is at z in μ, x is his favourite, and (m,z) < (m,x). In both cases of the hypothesis:
 
-(1) *the types of the two men other than m are almost increasing with delay 0 or 1.*
+(1) *the short types of the two men other than m are almost increasing with delay 0 or 1.*
 
 After the K-step m is at his favourite x. K is formed again later, so m must leave x, and he can do this only by being dumped. Let t* be the first step after the K-step at which he is dumped, let a be the man who takes x at t*, and let b be the third man. So a ≻_x m, and m is at x from the K-step until t*.
 
 *Step 1: in μ the man a is at a woman y whom he prefers to x.* The woman x accepts m in μ, so she accepts a in μ, because a ≻_x m. Now use (∗). Clearly y ≠ x, and y ≠ z because z holds m.
 
-*Step 2: y has rank 0 and x has rank 1 for a.* Let c be a woman whom a prefers to x and with (a,c) < (a,x). Just before t* the pair (a,c) does not block, although a prefers x, and hence c, to his situation. So c refuses a. She does not hold a, so she holds another man, who must be b, since m is at x. So there is at most one such woman c. If x had rank at least 2 for a, then by (1) the women of rank 0 and 1 would both precede x in P, a contradiction. Since a prefers y to x, the claim follows.
+*Step 2: y has rank 0 and x has rank 1 on the list of a.* Let c be a woman on this list, that is (a,c) ∈ C, whom a prefers to x and with (a,c) < (a,x). Just before t* the pair (a,c) does not block, although a prefers x, and hence c, to his situation. So c refuses a. She does not hold a. She is not single either, because a single woman accepts every man with whom she has a pair in C. So she holds another man, who must be b, since m is at x. So there is at most one such woman c. If x had rank at least 2 on the list of a, then the two women of rank 0 and 1 on this list would both be better than x for a, and by (1) their pairs with a would both precede (a,x) in P, a contradiction. Since a prefers y to x, the claim follows.
 
 *Step 3: b takes y from a before t*, and b is at x in μ.* The man a is at his favourite y in μ and does not leave her voluntarily. At t* he goes to x, so he was dumped before, at a first step r between the K-step and t*. Since m is at x at that time, the robber is b. So b ≻_y a. In μ the woman y holds a, so she accepts b, and by (∗) b is in μ at a woman u whom he prefers to y. From the K-step until r the man m stays at x and a stays at y. So b can be dumped only by the K-step itself in this period. If he is not dumped by it, his situation only improves from u, and he does not take y at r. So he is dumped by the K-step, that is, u = x.
 
@@ -88,17 +94,17 @@ Hence, in μ, m is at z, a at y and b at x, all other women are single, and
 
  a ≻_x m ≻_x b,  b ≻_y a,  x ≻_b y.
 
-*Step 4: x has rank 0 and y has rank 1 for b.* Suppose that some woman c ∉ {x,y} on b's list is better for b than y. Just before r the man m is at x and a is at y, and b is not at c, since he goes to y. So c is single and accepts b, and (b,c) blocks. Hence (b,y) < (b,c). As x and c are both better than y for b, y has rank at least 2 for b. If c has nonzero rank, this contradicts that the type of b is almost increasing. If c has rank 0, then 0 is listed after a letter ≥ 2, hence after 1 as well, so the delay is at least 2, which contradicts (1).
+*Step 4: x has rank 0 and y has rank 1 on the list of b.* Suppose that some woman c ∉ {x,y} on b's list is better for b than y. Just before r the man m is at x and a is at y, and b is not at c, since he goes to y. So c is single and accepts b, and (b,c) blocks. Hence (b,y) < (b,c). As x and c are both better than y for b, y has rank at least 2 for b. If c has nonzero rank, this contradicts that the type of b is almost increasing. If c has rank 0, then 0 is listed after a letter ≥ 2, hence after 1 as well, so the delay is at least 2, which contradicts (1).
 
-*Step 5: the run after r.* Right after r, m is at x, b is at y, a is single, and all women other than x and y are single. The man m is at his favourite. The man b prefers only x to y, and x refuses him because m ≻_x b. So every blocking pair contains a. The woman y refuses a, because b ≻_y a, and x accepts him. All other women have rank at least 2 for a, so their pairs with a come after (a,x) in P by (1). So (a,x) is formed next (this is the step t*).
+*Step 5: the run after r.* Right after r, m is at x, b is at y, a is single, and all women other than x and y are single. All blocking pairs lie in C, by (N2), so only the women on a man's list matter. The man m is at his favourite. On his list the man b prefers only x to y, and x refuses him because m ≻_x b. So every blocking pair contains a. The woman y refuses a, because b ≻_y a, and x accepts him. By Step 2 all other women on the list of a have rank at least 2 there, so their pairs with a come after (a,x) in P by (1). A woman who is not on the list of a is in no blocking pair with him, wherever P lists their pair. So (a,x) is formed next (this is the step t*).
 
-Now a is at x, b is at y, m is single, and all other women are single. We claim that from now on only m moves. As long as this is so, a is at his second choice, b is at his second choice, y refuses a and x refuses b (a ≻_x m ≻_x b), so every blocking pair contains m. The woman x refuses m. Suppose that m takes y at some step. Then m ≻_y b ≻_y a, so y accepts m in μ, and by (∗) m prefers z to y. Both have nonzero rank for m, as x has rank 0, so (m,z) < (m,y). Just before this step m is not at z, since he goes to y, and a and b are at x and y. So z is single and accepts m, and m prefers z to y and to his situation. So (m,z) blocks and precedes (m,y), a contradiction. So m never takes x or y, and indeed only m moves. Then he improves at every step, which is impossible in a cycle. ∎
+Now a is at x, b is at y, m is single, and all other women are single. We claim that from now on only m moves. As long as this is so, a is at his second choice, b is at his second choice, y refuses a and x refuses b (a ≻_x m ≻_x b), so every blocking pair contains m. The woman x refuses m. Suppose that m takes y at some step. Then m ≻_y b ≻_y a, so y accepts m in μ, and by (∗) m prefers z to y. Both are on the list of m and have nonzero rank there, as x has rank 0, so (m,z) < (m,y). Just before this step m is not at z, since he goes to y, and a and b are at x and y. So z is single and accepts m, and m prefers z to y and to his situation. So (m,z) blocks and precedes (m,y), a contradiction. So m never takes x or y, and indeed only m moves. Then he improves at every step, which is impossible in a cycle. ∎
 
 ## 5. Three women
 
 **Lemma 7 (the first switch after the K-step).** Consider a cycle in normal form in which all short types are almost increasing and the type of every man other than m has delay at most 1. Let z be as in Lemma 4. The first switch after the K-step is made by a man d ≠ m who goes to z from the woman y′ whom he held in μ; here y′ ∉ {x,z}, and z ≻_d y′ and m ≻_z d.
 
-*Proof.* The K-step is a switch and recurs, so there is a first switch after it, at a time t₁. Let d go from y′ to x′ at t₁. From the K-step until just before t₁ all women weakly improve. The only woman abandoned at the K-step is z. So:
+*Proof.* All ranks and favourites refer to the lists in C. The K-step is a switch and recurs, so there is a first switch after it, at a time t₁. Let d go from y′ to x′ at t₁. From the K-step until just before t₁ all women weakly improve. The only woman abandoned at the K-step is z. So:
 
 (2) *if a woman v ≠ z accepts a man g ≠ m just before a step after the K-step, up to and including t₁, then she accepts him in μ.*
 
@@ -113,10 +119,10 @@ So d is at y′ right after the K-step. Since m is then at his favourite, d ≠ 
 
 **Theorem 8.** Let q = 3, p ≥ 3. If every type is 012 or 102, or if one type is 120 and all others are 012, then every run settles, for all rankings, all E, all P with these types and all starts.
 
-*Proof.* Suppose there is a cycle and pass to the normal form. By Proposition 3 exactly three women and at least three men remain. All short types are almost increasing. By Lemma 4 the type of m has positive delay, and m is at z in μ, x is his favourite, and (m,z) < (m,x). If the original type of m is 120, all other men have identity types; otherwise all original types are 012 or 102. So:
+*Proof.* Suppose there is a cycle and pass to the normal form. By Proposition 3 exactly three women and at least three men remain. All short types are almost increasing. All ranks, favourites and worst women below refer to the lists in C. By Lemma 4 the short type of m has positive delay, and m is at z in μ, x is his favourite, and (m,z) < (m,x). If the original type of m is 120, all other men have identity types; otherwise all original types are 012 or 102. So:
 
-- (T1) Every man other than m has delay at most 1. If he has three acceptable women, his type is 012 or 102, so P lists his worst woman last.
-- (T2) P lists m's woman of rank 1 before his woman of rank 2, if there is one.
+- (T1) Every man other than m has delay at most 1. If he has three acceptable women in the normal form, his short type is 012 or 102, so P lists his worst woman last.
+- (T2) P lists m's woman of rank 1 before his woman of rank 2, if his list has three women.
 
 Let y be the third woman.
 
@@ -164,7 +170,7 @@ So there is no switch after t*, contradicting Lemma 1. ∎
 
 **Theorem 9.** If every man has at most two acceptable women, then every run settles, for all p, q, all rankings, all P and all starts.
 
-*Proof.* Suppose there is a cycle and pass to the normal form. Words of length at most 2 are almost increasing, so Lemma 4 applies: in μ the man m is at z, and his list is {x,z} with favourite x. By (∗):
+*Proof.* Suppose there is a cycle and pass to the normal form. Words of length at most 2 are almost increasing, so Lemma 4 applies: in μ the man m is at z, and his list in C is {x,z} with favourite x. Favourites and second choices of all men refer to their lists in C, which have at most two women. By (∗):
 
 (3) *if (g,v) ∈ C, (g,v) ≠ K and v accepts g in μ, then g has two acceptable women, v is the second, and in μ he is at his favourite.*
 
@@ -391,7 +397,7 @@ So P = (1,2),(1,1),(1,0),(1,3),(2,1),(0,1),(0,0),(0,2),(0,3),(2,2),(2,0),(2,3). 
 | 9 | (2,1) | 0 | 2 | 1 |
 | 10 | (0,1) | 1 | 2 | – |
 
-The matching after step 10 is the one after step 3, so the run cycles. In this run man 0 and man 1 are always single or at one of their two best women. So the order in which man 0 ranks his two worst women is never used, and neither is that of man 1: when he is single both women are acceptable to him, and otherwise neither is. Exchange these two women in the ranking of man 0, or of man 1, or of both, and keep P as an order on pairs. The run stays the same, and the type of the man concerned becomes 0132. ∎
+The matching after step 10 is the one after step 3, so the run cycles. In this run man 0 and man 1 are always single or at one of their two best women. All pairs are acceptable throughout. The two worst women are 2 and 3 for man 0, and 0 and 3 for man 1. When one of these two men is single, he prefers both of his two worst women to his situation. When he is at one of his two best women, both of his two worst women are still acceptable to him, but neither would improve his situation. After step 3, for example, man 0 is at woman 1 and would not move to woman 2 or 3. In both cases the answer does not depend on the order in which he ranks his two worst women. So this order never decides whether a pair blocks a matching of the run. Exchange these two women in the ranking of man 0, or of man 1, or of both, and keep P as an order on pairs. Then the same pairs block at every step, the run stays the same, and the type of the man concerned becomes 0132. ∎
 
 **Lemma 21.** Each of the following six profiles for (4,4) cycles.
 
@@ -543,9 +549,9 @@ The matching after step 9 is the one after step 3. In step 5 man 0 takes his cho
 
 ## 13. Conclusion
 
-**Theorem II.** (C′) is Proposition 3. In (A′) and (B′), condition 3 implies condition 2: for (A′) by Corollary 5, for (B′) by Theorem 6 if p = 3 and by Theorem 8 if q = 3 (for q = 3 the almost increasing words are 012, 102, 120, with delays 0, 1, 2). Condition 2 implies condition 1 trivially, and condition 1 implies condition 3 by Section 10.
+**Theorem II.** The theorem is about p ≥ 1 and q ≥ 1. So (C′) concerns the sizes with min(p,q) equal to 1 or 2, and it is Proposition 3. In (A′) and (B′), condition 3 implies condition 2: for (A′) by Corollary 5, for (B′) by Theorem 6 if p = 3 and by Theorem 8 if q = 3 (for q = 3 the almost increasing words are 012, 102, 120, with delays 0, 1, 2). Condition 2 implies condition 1 trivially, and condition 1 implies condition 3 by Section 10.
 
-**Theorem I.** (C) is a special case of (C′). Condition 3 implies condition 2:
+**Theorem I.** Here too p ≥ 1 and q ≥ 1. So (C) concerns the same sizes as (C′), and it is the special case of (C′) with E = M × W. Condition 3 implies condition 2:
 
 - *min(p,q) ≥ 4, p ≥ q.* Then h = q if p > q, and h = q − 1 if p = q. A permutation of 0,…,q−1 that begins with 0,…,q−2 is the identity. So all types are identities, and Corollary 5 applies.
 - *4 ≤ p < q.* Theorem 13.
@@ -556,10 +562,16 @@ Condition 2 implies condition 1 trivially, and condition 1 implies condition 3 b
 
 **Theorem III.** Condition 3 implies condition 2 by Corollary 5 and Theorem 9 (men with empty lists never move and can be ignored). Condition 2 implies condition 1 trivially, and condition 1 implies condition 3 by Section 11, which also proves the last statement. ∎
 
+**What the failure of a condition means.** Fix p, q, a class R of markets with p men and q women, and a profile σ. Consider the guarantee that for every market in R and every P with within-man order types σ the run from the empty matching settles. If it fails, then for some market in R and some such P this run never reaches a stable matching. The run is deterministic and there are only finitely many matchings, so it repeats a matching and cycles forever. Conversely, a run that cycles forever never reaches a stable matching, because a run stops there. So one such cycle disproves the guarantee. Nothing is said about the other markets in R.
+
+Let min(p,q) ≥ 3. If R is the class of all markets of this size without refusals, the guarantee is condition 1 of Theorem I, (A) or (B), so it fails if and only if σ violates condition 3 there. If R is the class of all markets of this size, the guarantee is condition 1 of Theorem II, (A′) or (B′), and it fails if and only if σ violates condition 3 there.
+
+In Theorem III no profile is fixed, since the short types depend on the market and on P together. Suppose that Σ violates condition 3. Then some word t in Σ is not an identity, and some word s in Σ has length at least 3, where s = t is possible. By Section 11 there are a market and an order P in which every short type is s or t and the run from the empty matching cycles. This is a Σ-market with the cycle that is claimed.
+
 **The consequences in `target.md`.**
 1. If p ≥ q ≥ 4, both conditions say that all types are identities. If q = 3 ≤ p, both say that all types are 012 or 102, or one is 120 and all others are 012. If 3 ≤ p < q, every II-listed profile is listed, because settling with refusals implies settling without. The converse fails: the profile in which every man has type 0 1 … (q−3) (q−1) (q−2) is listed (for p = 3 the head is 01, and for p ≥ 4 the first p − 1 ≤ q − 2 letters are in order), but it is not almost increasing. The same holds if only one man has this type and the others have identity types. For p = 4, q = 5 this type is 01243.
 2. This is the case p = q of Theorem I.
-3. In (A) each man has (q−h)! admissible types, independently. In (B) with p = 3 there are 2³ choices of heads in {01,10}³ and 3 choices with one head 12 and two heads 01, and each head has (q−2)! continuations. In (B) with q = 3 ≤ p there are 2^p profiles in {012,102}^p and p with exactly one 120. In (B′) there are 2^p profiles with all delays at most 1, and p(q−2) with one delay in {2,…,q−1} and all others 0. Up to permuting the men these are p + 1 and q − 2, together p + q − 1. For (p,q) = (3,4) Theorem I gives C(2t+2,3) + t·C(t+1,2) = 20 + 6 = 26 profiles up to permuting the men, with t = (q−2)! = 2, and Theorem II gives 6.
+3. In (A) each man has (q−h)! types beginning with 0 through h−1 in order, independently. In (B) with p = 3 there are 2³ choices of heads in {01,10}³ and 3 choices with one head 12 and two heads 01, and each head has (q−2)! continuations. In (B) with q = 3 ≤ p there are 2^p profiles in {012,102}^p and p with exactly one 120. In (B′) there are 2^p profiles with all delays at most 1, and p(q−2) with one delay in {2,…,q−1} and all others 0. Up to permuting the men these are p + 1 and q − 2, together p + q − 1. For (p,q) = (3,4) Theorem I gives C(2t+2,3) + t·C(t+1,2) = 20 + 6 = 26 profiles up to permuting the men, with t = (q−2)! = 2, and Theorem II gives 6.
 4. The first statement is Theorem 9. The second is Lemma 23 with w = 012.
 
 ## 14. What is proved and what is computed
@@ -576,5 +588,6 @@ It also makes the runs of the remark in Section 9.1, which give the cycles for (
 For sufficiency the evidence depends on the size.
 - *Theorem I at (3,3), (4,3) and (3,4): exhaustive.* The external program, run by the external script, decides for all rankings (up to renaming women, and men of equal type), all P and all starts whether a cycle exists. It found none for all 5, 6 and 26 listed profiles, and it does find cycles on four unlisted controls. The output is `exact_results.txt`.
 - *Theorem II at (3,3), (4,3) and (3,4): exhaustive.* The external program, run by the external script, searches in the normal form of Lemma 2 for a cycle, over all rankings, all E, all P and all starts, branching on acceptability, on the women's comparisons and on P only when a step depends on them. It decided all 56 + 126 + 2600 profiles (up to permuting the men). Exactly 5 + 6 + 6 have no cycle, and these are the II-listed ones. The output is `exact_refusals_results.txt`.
+- *Theorem I (C), that is, Proposition 3 without refusals.* For 1 ≤ n ≤ 2 the external script follows the runs of all n × n markets without refusals, for all rankings, all P and all starts. At 2×3, 3×2, 2×4, 4×2, 2×5 and 5×2 it takes random types and random rankings, again without refusals, and decides over all P and all starts. No cycle was found. For Proposition 3 with refusals it makes no separate computation.
 - *Theorem III.* The external script decides all markets at 3 × 3 in which every list has length 2 (up to symmetry) and random ones up to 5 × 5, over all P and all starts, and follows random runs up to 9 × 9. No cycle was found.
 - *Other sizes: samples only.* In particular no exhaustive search was made for min(p,q) ≥ 4. There sufficiency rests on Corollary 5 and Theorem 13.

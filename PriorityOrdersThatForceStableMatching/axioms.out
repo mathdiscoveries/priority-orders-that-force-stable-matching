@@ -520,3 +520,30 @@
 'PriorityOrdersThatForceStableMatching.word_0123_or_0132' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorityOrdersThatForceStableMatching.word_1302' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorityOrdersThatForceStableMatching.words_of_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.settlement_without_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.settlement_with_refusals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.settlement_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.unsettled_profile_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.refusals_matter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.General.square_markets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.acceptable_order_settles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.settlement_without_refusals_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PriorityOrdersThatForceStableMatching.Sanity.settlement_with_refusals_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

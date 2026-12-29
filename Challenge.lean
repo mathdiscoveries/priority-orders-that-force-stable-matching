@@ -40,7 +40,7 @@ namespace PriorityOrdersThatForceStableMatching
 
 /-! ## 1. Markets, matchings and the dynamics -/
 
-/-- A market with `p` men and `q` women. `mrank m w` is the rank that man `m` gives to woman `w`, and
+/-- A market with `p ≥ 1` men and `q ≥ 1` women. `mrank m w` is the rank that man `m` gives to woman `w`, and
 `wrank w m` is the rank that woman `w` gives to man `m`; rank `0` is the best. Rankings are strict and
 cover the whole opposite side. `ok m w` says that the pair `(m, w)` is acceptable: neither of the two
 refuses the other. -/
@@ -48,6 +48,8 @@ structure Market (p q : ℕ) where
   mrank : Fin p → Equiv.Perm (Fin q)
   wrank : Fin q → Equiv.Perm (Fin p)
   ok : Fin p → Fin q → Prop
+  men_pos : 1 ≤ p
+  women_pos : 1 ≤ q
 
 /-- A strict total order on all pairs of a man and a woman, the priority list. `P (m, w)` is the position
 of the pair `(m, w)` in the list, and a smaller position comes first. -/
@@ -173,12 +175,13 @@ def menSequence {p q : ℕ} (P : Priority p q) : List ℕ := List.ofFn fun n => 
 
 /-! ## 5. The classification -/
 
-/-- **Theorem I, no refusals.** Let `σ` be a profile for `p` men and `q` women. In the first two cases,
+/-- **Theorem I, no refusals.** Let `σ` be a profile for `p ≥ 1` men and `q ≥ 1` women. In the first two cases,
 settling from the empty matching, settling from every start and the displayed condition are equivalent.
 * `min p q ≥ 4`: every word begins with `0, 1, …, h - 1` in this order, where `h = min (p - 1) q`.
 * `min p q = 3`: every head is `01` or `10`, or exactly one head is `12` and all other heads are `01`.
 * `min p q ≤ 2`: every profile settles from every start. -/
-theorem settlement_without_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem settlement_without_refusals (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (σ : Fin p → Equiv.Perm (Fin q)) :
     (4 ≤ min p q →
       List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
         ∀ m i, i.val < min (p - 1) q → (σ m i).val = i.val]) ∧
@@ -189,14 +192,15 @@ theorem settlement_without_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin 
     (min p q ≤ 2 → SettlesFromEvery Complete σ) := by
   sorry
 
-/-- **Theorem II, refusals allowed.** Let `σ` be a profile for `p` men and `q` women. In the first two
+/-- **Theorem II, refusals allowed.** Let `σ` be a profile for `p ≥ 1` men and `q ≥ 1` women. In the first two
 cases, settling from the empty matching, settling from every start and the displayed condition are
 equivalent.
 * `min p q ≥ 4`: every word is the identity.
 * `min p q = 3`: every word is almost increasing, and either all delays are at most `1` or exactly one man
   has a positive delay.
 * `min p q ≤ 2`: every profile settles from every start. -/
-theorem settlement_with_refusals (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem settlement_with_refusals (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (σ : Fin p → Equiv.Perm (Fin q)) :
     (4 ≤ min p q →
       List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
         ∀ m, σ m = 1]) ∧
@@ -222,12 +226,12 @@ theorem settlement_short_lists (S : Set (Σ L : ℕ, Equiv.Perm (Fin L))) (hS : 
   sorry
 
 /-- **The classification.** Which within-man orders of a priority list force the blocking-pair dynamics to
-settle, for all numbers of men and women: Theorem I without refusals, Theorem II with refusals allowed, and
+settle, for all positive numbers of men and women: Theorem I without refusals, Theorem II with refusals allowed, and
 Theorem III for sets of short types. All rankings, all interleavings of different men's pairs and, in the
 last two parts, all sets of acceptable pairs of the kind described are quantified over. With refusals and
 at least four agents on each side, only the men's own preference orders force settling. -/
 theorem settlement_classification :
-    (∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)),
+    (∀ (p q : ℕ), 1 ≤ p → 1 ≤ q → ∀ (σ : Fin p → Equiv.Perm (Fin q)),
       (4 ≤ min p q →
         List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
           ∀ m i, i.val < min (p - 1) q → (σ m i).val = i.val]) ∧
@@ -236,7 +240,7 @@ theorem settlement_classification :
           (∀ m, Head (σ m) 0 1 ∨ Head (σ m) 1 0) ∨
             ∃ m, Head (σ m) 1 2 ∧ ∀ m', m' ≠ m → Head (σ m') 0 1]) ∧
       (min p q ≤ 2 → SettlesFromEvery Complete σ)) ∧
-    (∀ (p q : ℕ) (σ : Fin p → Equiv.Perm (Fin q)),
+    (∀ (p q : ℕ), 1 ≤ p → 1 ≤ q → ∀ (σ : Fin p → Equiv.Perm (Fin q)),
       (4 ≤ min p q →
         List.TFAE [SettlesFromEmpty (fun _ => True) σ, SettlesFromEvery (fun _ => True) σ,
           ∀ m, σ m = 1]) ∧
@@ -273,10 +277,11 @@ theorem run_settles_or_cycles (p q : ℕ) (M : Market p q) (P : Priority p q) :
     ∀ μ₀, IsMatching M μ₀ → (Settles M P μ₀ ↔ ¬ CyclesForever M P μ₀) := by
   sorry
 
-/-- A profile fails to settle from the empty matching, for the kind of markets given by `R`, exactly when
+/-- For `p, q ≥ 1`, a profile fails to settle from the empty matching, for the kind of markets given by `R`, exactly when
 some market of this kind and some priority list with these order types have a run from the empty matching
 that cycles forever. It is not claimed that all such markets cycle. -/
-theorem unsettled_profile_cycles (p q : ℕ) (R : Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem unsettled_profile_cycles (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (R : Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) :
     ¬ SettlesFromEmpty R σ ↔
       ∃ (M : Market p q) (P : Priority p q),
         R M ∧ HasType M P σ ∧ CyclesForever M P fun _ => none := by
@@ -284,14 +289,14 @@ theorem unsettled_profile_cycles (p q : ℕ) (R : Market p q → Prop) (σ : Fin
 
 /-! ## 7. Consequences -/
 
-/-- **When refusals matter.** If `p ≥ q` or `min p q ≤ 2`, the same profiles settle with and without
+/-- **When refusals matter.** For positive `p` and `q`, if `p ≥ q` or `min p q ≤ 2`, the same profiles settle with and without
 refusals. If `3 ≤ p < q`, every profile that settles with refusals settles without them, but not
 conversely. For four men and five women, profiles made of the words `01234` and `01243` settle from every
 start without refusals, but with refusals allowed no profile in which some man has the word `01243` settles
 from the empty matching. For three men and four women there are, up to permuting the men, `26` settling
 profiles without refusals and `6` with refusals. -/
 theorem refusals_matter :
-    (∀ p q : ℕ, q ≤ p ∨ min p q ≤ 2 → ∀ σ : Fin p → Equiv.Perm (Fin q),
+    (∀ p q : ℕ, 1 ≤ p → 1 ≤ q → q ≤ p ∨ min p q ≤ 2 → ∀ σ : Fin p → Equiv.Perm (Fin q),
       (SettlesFromEmpty (fun _ => True) σ ↔ SettlesFromEmpty Complete σ) ∧
       (SettlesFromEvery (fun _ => True) σ ↔ SettlesFromEvery Complete σ)) ∧
     (∀ p q : ℕ, 3 ≤ p → p < q →
@@ -310,7 +315,7 @@ theorem refusals_matter :
 
 /-- **Square markets without refusals**, with `n` men and `n` women. For `n ≥ 4` a profile settles, from the
 empty matching or equivalently from every start, exactly when every word is the identity. For `n = 3` the
-settling profiles are, up to permuting the men, the five listed ones. For `n ≤ 2` every profile settles
+settling profiles are, up to permuting the men, the five listed ones. For `1 ≤ n ≤ 2` every profile settles
 from every start. -/
 theorem square_markets :
     (∀ n : ℕ, 4 ≤ n → ∀ σ : Fin n → Equiv.Perm (Fin n),
@@ -321,7 +326,7 @@ theorem square_markets :
           [[[0, 1, 2], [0, 1, 2], [0, 1, 2]], [[0, 1, 2], [0, 1, 2], [1, 0, 2]],
             [[0, 1, 2], [1, 0, 2], [1, 0, 2]], [[1, 0, 2], [1, 0, 2], [1, 0, 2]],
             [[0, 1, 2], [0, 1, 2], [1, 2, 0]]]]) ∧
-    ∀ n : ℕ, n ≤ 2 → ∀ σ : Fin n → Equiv.Perm (Fin n), SettlesFromEvery Complete σ := by
+    ∀ n : ℕ, 1 ≤ n → n ≤ 2 → ∀ σ : Fin n → Equiv.Perm (Fin n), SettlesFromEvery Complete σ := by
   sorry
 
 /-- **The number of settling profiles** for `p` men and `q` women. Without refusals it is
@@ -361,10 +366,10 @@ theorem list_length_two_limit :
 
 /-! ## 8. Two sufficient conditions for a single market -/
 
-/-- If the priority list has the acceptable pairs of each man in his own preference order, every run from
+/-- If the priority list has all pairs of each man in his own preference order, every run from
 every matching settles, with or without refusals. -/
 theorem preference_order_settles (p q : ℕ) (M : Market p q) (P : Priority p q)
-    (h : ∀ m w w', M.ok m w → M.ok m w' → M.mrank m w < M.mrank m w' → P (m, w) < P (m, w'))
+    (h : HasType M P (fun _ => 1))
     (μ₀ : Fin p → Option (Fin q)) (hμ₀ : IsMatching M μ₀) : Settles M P μ₀ := by
   sorry
 

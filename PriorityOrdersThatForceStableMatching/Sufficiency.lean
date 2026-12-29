@@ -45,7 +45,7 @@ theorem AlmostIncreasing.symm_lt {s : Equiv.Perm (Fin q)} (h : AlmostIncreasing 
 
 /-- If the priority list has the acceptable pairs of each man in his own preference order, every run from
 every matching settles, with or without refusals. -/
-theorem preference_order_settles (p q : ℕ) (M : Market p q) (P : Priority p q)
+theorem acceptable_order_settles (p q : ℕ) (M : Market p q) (P : Priority p q)
     (h : ∀ m w w', M.ok m w → M.ok m w' → M.mrank m w < M.mrank m w' → P (m, w) < P (m, w'))
     (μ₀ : Fin p → Option (Fin q)) (hμ₀ : IsMatching M μ₀) : Settles M P μ₀ := by
   refine settles_of_no_cyc hμ₀ fun C h1 _ h3 h4 => C.false_of_id fun g v w hv hw hlt => ?_
@@ -146,7 +146,7 @@ theorem settlesFromEvery_of_words (hpq : min p q = 3) {σ : Fin p → Equiv.Perm
 /-- Sufficiency in Theorem II, (A'). -/
 theorem settlesFromEvery_one {σ : Fin p → Equiv.Perm (Fin q)} (h : ∀ m, σ m = 1) :
     SettlesFromEvery (fun _ => True) σ := fun M P _ hσ μ₀ hμ₀ =>
-  preference_order_settles p q M P (fun m w w' _ _ hlt => (hσ.lt_iff m w w').2 (by
+  acceptable_order_settles p q M P (fun m w w' _ _ hlt => (hσ.lt_iff m w w').2 (by
     rw [h m]
     exact hlt)) μ₀ hμ₀
 
@@ -322,11 +322,18 @@ theorem settles_of_isWordMarket {S : Set (Σ L : ℕ, Equiv.Perm (Fin L))}
     (hS : (∀ s ∈ S, s.2 = 1) ∨ ∀ s ∈ S, s.1 ≤ 2) (h : IsWordMarket S M P)
     {μ₀ : Fin p → Option (Fin q)} (hμ₀ : IsMatching M μ₀) : Settles M P μ₀ := by
   rcases hS with hS | hS
-  · refine preference_order_settles p q M P (fun m w w' hw hw' hlt => ?_) μ₀ hμ₀
+  · refine acceptable_order_settles p q M P (fun m w w' hw hw' hlt => ?_) μ₀ hμ₀
     obtain ⟨s, hs, hsw⟩ := h m ⟨w, hw⟩
     exact hsw.lt_of_one (hS s hs) hw hw' hlt
   · refine settles_of_short (fun m u v w hu hv hw => ?_) hμ₀
     obtain ⟨s, hs, hsw⟩ := h m ⟨u, hu⟩
     exact hsw.short (hS s hs) hu hv hw
+
+/-- If the priority list has all pairs of each man in his own preference order, every run from
+every matching settles, with or without refusals. -/
+theorem preference_order_settles (p q : ℕ) (M : Market p q) (P : Priority p q)
+    (h : HasType M P (fun _ => 1))
+    (μ₀ : Fin p → Option (Fin q)) (hμ₀ : IsMatching M μ₀) : Settles M P μ₀ :=
+  settlesFromEvery_one (σ := fun _ : Fin p => (1 : Equiv.Perm (Fin q))) (fun _ => rfl) M P trivial h μ₀ hμ₀
 
 end PriorityOrdersThatForceStableMatching

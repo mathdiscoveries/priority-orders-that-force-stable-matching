@@ -126,7 +126,7 @@ theorem run_settles_or_cycles (p q : ℕ) (M : Market p q) (P : Priority p q) :
 /-- A profile fails to settle from the empty matching, for the kind of markets given by `R`, exactly when
 some market of this kind and some priority list with these order types have a run from the empty matching
 that cycles forever. It is not claimed that all such markets cycle. -/
-theorem unsettled_profile_cycles (p q : ℕ) (R : Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) :
+theorem General.unsettled_profile_cycles (p q : ℕ) (R : Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) :
     ¬ SettlesFromEmpty R σ ↔
       ∃ (M : Market p q) (P : Priority p q),
         R M ∧ HasType M P σ ∧ CyclesForever M P fun _ => none := by
@@ -198,5 +198,15 @@ theorem settles_of_no_cyc {μ₀ : Fin p → Option (Fin q)} (hμ₀ : IsMatchin
   obtain ⟨C, h1, h2, h3, h4⟩ := ((not_settles_iff hμ₀).1 hc).exists_cyc hμ₀
   exact h C (fun m w => by rw [h1]) (fun w m => by rw [h2]) (fun m w => by rw [h3])
     fun m w => by rw [h4]
+
+/-- For `p, q ≥ 1`, a profile fails to settle from the empty matching, for the kind of markets given by `R`, exactly when
+some market of this kind and some priority list with these order types have a run from the empty matching
+that cycles forever. It is not claimed that all such markets cycle. -/
+theorem unsettled_profile_cycles (p q : ℕ) (_hp : 1 ≤ p) (_hq : 1 ≤ q)
+    (R : Market p q → Prop) (σ : Fin p → Equiv.Perm (Fin q)) :
+    ¬ SettlesFromEmpty R σ ↔
+      ∃ (M : Market p q) (P : Priority p q),
+        R M ∧ HasType M P σ ∧ CyclesForever M P fun _ => none :=
+  General.unsettled_profile_cycles p q R σ
 
 end PriorityOrdersThatForceStableMatching

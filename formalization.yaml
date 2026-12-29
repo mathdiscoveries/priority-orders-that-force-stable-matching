@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: 'Which priority orders force stable matching: exact classification, with and without refusals'
-  description: p men and q women with strict rankings re-match by a fixed priority list of all pairs.
+  description: p >= 1 men and q >= 1 women with strict rankings re-match by a fixed priority list of all pairs.
     At each step the first pair on the list whose members accept each other and both prefer each other
     to their current situation forms, and their old partners become single. The profile of the list gives,
     for each man, the order in which it has his own pairs, as a word in his ranks. We determine which
@@ -27,7 +27,7 @@ classification:
   - 91B68
   - 05C70
 sources:
-- title: 'Which priority orders force stable matching: exact classification, with and without refusals'
+- title: 'Which priority orders force stable matching'
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25669849"
@@ -47,7 +47,7 @@ sources:
   author_endorsement: n/a
   note: 'Source of the sufficient condition: if the blocking pairs are resolved in an order consistent
     with the preferences of one side, a stable matching is reached from every matching. The compared theorem
-    preference_order_settles proves this for priority lists that have the acceptable pairs of each man
+    preference_order_settles proves this for priority lists that have all pairs of each man
     in the order of his preferences. The proof adapts their method, to study the last pair of the list
     that is formed in a cycle: Lemma 4 of sources/proof.md (Cyc.last_pair in Lean) extends it to almost
     increasing orders. The article has no other sufficient order and no converse. The full text was read.'
@@ -267,7 +267,7 @@ automation:
     the axioms. Challenge.lean contains sorry placeholders for the comparator.
 fidelity:
   divergences: 'Men and women are numbered from 0, rankings are permutations with rank 0 best, and a matching
-    is a function from men to optional women. The theorems also cover markets with no men or no women.
+    is a function from men to optional women. Every market has at least one man and at least one woman.
     The word of a man counts all women, also the unacceptable ones, except in the statements on short
     lists, where it is read on his acceptable women. The proof follows the written one with some changes:
     idle agents are not deleted in the normal form, Theorem 9 is proved without chains, and Theorem 13
@@ -282,7 +282,7 @@ alignment:
   - name: settlement_classification
     informal: 'A profile gives each man a word of length q, the ranks of the women in the order of his
       pairs on the list, and it settles if every run settles, for all rankings and all priority lists
-      with these words. For all p and q: (I) without refusals, settling from the empty matching and settling
+      with these words. For all positive p and q: (I) without refusals, settling from the empty matching and settling
       from every matching are both equivalent to an explicit condition. If min(p,q) >= 4, every word begins
       with 0, 1, ..., h-1, where h = min(p-1, q). If min(p,q) = 3, every word begins with 01 or 10, or
       exactly one begins with 12 and all others with 01. If min(p,q) <= 2, every profile settles from
@@ -290,12 +290,12 @@ alignment:
       the identity if min(p,q) >= 4. If min(p,q) = 3, it is that the nonzero letters of every word increase,
       and either every word has at most one letter before 0, or exactly one word has a letter before 0.
       If min(p,q) <= 2, every profile settles from every matching. (III) For a nonempty set S of words
-      of length at least 1, consider the markets of any size with priority lists in which the word of
+      of length at least 1, consider the markets of any positive sizes with priority lists in which the word of
       every man who has an acceptable woman, read on his acceptable women, is in S. Their runs all settle
       from the empty matching, equivalently from every matching, if and only if every word in S is an
       identity or every word in S has length at most 2.'
   - name: settlement_without_refusals
-    informal: 'Part (I) of settlement_classification alone: all pairs are acceptable. A profile gives
+    informal: 'Part (I) of settlement_classification for positive p and q with all pairs acceptable. A profile gives
       each man a word of length q, the ranks of the women in the order of his pairs on the list, and it
       settles if every run settles, for all rankings and all priority lists with these words. If min(p,q)
       >= 4, settling from the empty matching, settling from every matching, and the condition that every
@@ -303,7 +303,7 @@ alignment:
       of settling are equivalent to: every word begins with 01 or 10, or exactly one word begins with
       12 and all others with 01. If min(p,q) <= 2, every profile settles from every matching.'
   - name: settlement_with_refusals
-    informal: 'Part (II) of settlement_classification alone: the set of acceptable pairs is arbitrary.
+    informal: 'Part (II) of settlement_classification for positive p and q with arbitrary sets of acceptable pairs.
       A profile gives each man a word of length q, the ranks of the women in the order of his pairs on
       the list, and it settles if every run settles, for all rankings and all priority lists with these
       words. If min(p,q) >= 4, settling from the empty matching, settling from every matching, and the
@@ -312,7 +312,7 @@ alignment:
       has at most one letter before 0, or exactly one word has a letter before 0. If min(p,q) <= 2, every
       profile settles from every matching.'
   - name: settlement_short_lists
-    informal: 'Let S be a nonempty set of words of length at least 1. Consider all markets of any size
+    informal: 'Let S be a nonempty set of words of length at least 1. Consider all markets of any positive sizes
       with priority lists such that, for every man who has an acceptable woman, the ranks of his acceptable
       women among themselves, in the order of the list, form a word in S. Three statements are equivalent:
       every such run from the empty matching settles; every such run from every matching settles; every
@@ -326,12 +326,12 @@ alignment:
       next matching, a step from a matching leads to a matching, and the run from a matching settles if
       and only if it does not cycle forever.'
   - name: unsettled_profile_cycles
-    informal: 'For all p and q, every kind R of markets with p men and q women, and every profile: the
+    informal: 'For all positive p and q, every kind R of markets with p men and q women, and every profile: the
       profile fails to settle from the empty matching for markets of kind R if and only if some market
       of kind R and some priority list with this profile have a run from the empty matching that cycles
       forever.'
   - name: refusals_matter
-    informal: If p >= q or min(p,q) <= 2, the same profiles settle with and without refusals, both from
+    informal: For positive p and q, if p >= q or min(p,q) <= 2, the same profiles settle with and without refusals, both from
       the empty matching and from every matching. If 3 <= p < q, every profile that settles from the empty
       matching with refusals allowed also does so without refusals, and some profile does so only without
       refusals. For p = 4 and q = 5, every profile made of the words 01234 and 01243 settles from every
@@ -342,7 +342,7 @@ alignment:
     informal: For n men and n women without refusals. If n >= 4, settling from the empty matching, settling
       from every matching, and the condition that every word is the identity are equivalent. If n = 3,
       both kinds of settling are equivalent to the profile being, up to permuting the men, one of (012,012,012),
-      (012,012,102), (012,102,102), (102,102,102), (012,012,120). If n <= 2, every profile settles from
+      (012,012,102), (012,102,102), (102,102,102), (012,012,120). If 1 <= n <= 2, every profile settles from
       every matching.
   - name: settling_profile_counts
     informal: The number of profiles that settle from the empty matching. Without refusals it is ((q-h)!)^p
@@ -355,7 +355,7 @@ alignment:
       acceptable women, every other man has exactly two, the list has the three pairs of that one man
       in his own preference order, and the run from the empty matching cycles forever.
   - name: preference_order_settles
-    informal: If the priority list has the pairs of each man with his acceptable women in his own preference
+    informal: If the priority list has all pairs of each man in his own preference
       order, the run from every matching settles, for every set of acceptable pairs. This sufficient condition
       is due to Abeledo and Rothblum (1995).
   - name: common_ranking_settles

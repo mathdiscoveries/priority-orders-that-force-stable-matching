@@ -12,10 +12,11 @@ public import PriorityOrdersThatForceStableMatching.Dynamics
 # Simulating a small market inside a larger one
 
 `Embeds` says that a market `M` with priority list `P` contains a smaller market `M₀` with list `P₀`: its men
-are placed by `i`, its women by `j`, and rankings, acceptability and priorities agree. Some pairs of new
+are placed by `i`, its women by `j`. Acceptability and the women's relative rankings of these men agree, and the
+men's relative rankings and the priorities agree on the acceptable pairs. Some pairs of new
 people may be frozen: each of the two is the favourite of the other. Every acceptable pair that contains a new
-person and nobody from a frozen pair either comes later on the list than all pairs of the small market, or consists of an old man and a
-new woman who is worse for him than all women of the small market whom he accepts.
+person and nobody from a frozen pair either comes later on the list than all acceptable pairs of the small
+market, or consists of an old man and a new woman who is worse for him than all women of the small market whom he accepts.
 
 `Embeds.not_settles`: if the small market does not settle from the empty matching, the large one does not
 settle from the matching that consists of the frozen pairs. `exists_frozen` says when that matching is
@@ -49,9 +50,9 @@ structure Embeds (M : Market p q) (P : Priority p q) (M₀ : Market p₀ q₀) (
 variable {M : Market p q} {P : Priority p q} {M₀ : Market p₀ q₀} {P₀ : Priority p₀ q₀}
   {i : Fin p₀ → Fin p} {j : Fin q₀ → Fin q} {fz : Fin p → Fin q → Prop}
 
-/-- What holds along the run of the large market: the frozen pairs are matched, old women are held by old
-men, an old man who holds a new woman prefers all old ones, and the matched old pairs form a matching `ν`
-on the run of the small market. -/
+/-- What holds along the run of the large market: the frozen pairs are matched, any matched old women
+are held by old men, an old man who holds a new woman prefers all his acceptable old ones, and the
+matched old pairs form a matching `ν` on the run of the small market. -/
 structure Follows (M : Market p q) (M₀ : Market p₀ q₀) (P₀ : Priority p₀ q₀) (i : Fin p₀ → Fin p)
     (j : Fin q₀ → Fin q) (fz : Fin p → Fin q → Prop) (μ : Fin p → Option (Fin q))
     (ν : Fin p₀ → Option (Fin q₀)) : Prop where

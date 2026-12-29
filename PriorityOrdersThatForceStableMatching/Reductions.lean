@@ -60,7 +60,7 @@ theorem restrict_aux (R : Market p q → Prop) (hq : q₀ ≤ q) {i : Fin p₀ �
     (pat : ∀ g, IsPattern (σ (i g)) (τ g) (e g)) (ok : Fin p → Fin q → Prop)
     (hok : ∀ g v, ok (i g) (Fin.castLE hq v))
     (new : ∀ g w, ok (i g) w → (∀ v, Fin.castLE hq v ≠ w) → IsValid (σ (i g)) (e g))
-    (hR : ∀ mr wr, R ⟨mr, wr, ok⟩) (h : ¬ SettlesFromEmpty Complete τ) : ¬ SettlesFromEmpty R σ := by
+    (hR : ∀ mr wr hp₁ hq₁, R ⟨mr, wr, ok, hp₁, hq₁⟩) (h : ¬ SettlesFromEmpty Complete τ) : ¬ SettlesFromEmpty R σ := by
   classical
   unfold SettlesFromEmpty at h
   push Not at h
@@ -88,7 +88,8 @@ theorem restrict_aux (R : Market p q → Prop) (hq : q₀ ≤ q) {i : Fin p₀ �
       exact hπ
     · exact ⟨1, fun v hv => absurd ⟨v, hv⟩ hw⟩
   choose wr hwr using h2
-  obtain ⟨P, hP, hS⟩ := not_settles_of_parts (N := 0) ⟨mr, wr, ok⟩ (fun m => (mr m).trans (σ m).symm) h₀ hi hj
+  obtain ⟨P, hP, hS⟩ := not_settles_of_parts (N := 0)
+    ⟨mr, wr, ok, M₀.men_pos.trans hp, M₀.women_pos.trans hq⟩ (fun m => (mr m).trans (σ m).symm) h₀ hi hj
     (c := Fin.elim0) (β := Fin.elim0) (fun a => a.elim0) (fun a => a.elim0) (fun a => a.elim0)
     (fun a => a.elim0) (fun g v w _ _ => by simp [hmr _ g rfl])
     (fun v g h => by simp [hwr _ v rfl]) (fun g v => ⟨fun _ => hC g v, fun _ => hok g v⟩)
@@ -117,20 +118,20 @@ theorem restrict_aux (R : Market p q → Prop) (hq : q₀ ≤ q) {i : Fin p₀ �
         change mr (i g) (Fin.castLE hq u) < mr (i g) w
         rw [hmr _ g rfl u]
         exact h6 _)
-  exact fun hset => hS (hset _ P (hR mr wr) (hasType_of_pos hP))
+  exact fun hset => hS (hset _ P (hR mr wr (M₀.men_pos.trans hp) (M₀.women_pos.trans hq)) (hasType_of_pos hP))
 
 theorem restrict_complete (hq : q₀ ≤ q) {i : Fin p₀ → Fin p} (hi : Function.Injective i)
     (e : Fin p₀ → Fin q₀ ↪o Fin q) (pat : ∀ g, IsPattern (σ (i g)) (τ g) (e g))
     (val : ∀ g, IsValid (σ (i g)) (e g)) (h : ¬ SettlesFromEmpty Complete τ) :
     ¬ SettlesFromEmpty Complete σ :=
   restrict_aux _ hq hi e pat (fun _ _ => True) (fun _ _ => trivial) (fun g _ _ _ => val g)
-    (fun _ _ _ _ => trivial) h
+    (fun _ _ _ _ _ _ => trivial) h
 
 theorem restrict_refusals (hq : q₀ ≤ q) {i : Fin p₀ → Fin p} (hi : Function.Injective i)
     (e : Fin p₀ → Fin q₀ ↪o Fin q) (pat : ∀ g, IsPattern (σ (i g)) (τ g) (e g))
     (h : ¬ SettlesFromEmpty Complete τ) : ¬ SettlesFromEmpty (fun _ => True) σ :=
   restrict_aux _ hq hi e pat (fun _ w => ∃ v, Fin.castLE hq v = w) (fun _ v => ⟨v, rfl⟩)
-    (fun _ _ hw hn => absurd hw (by push Not; exact hn)) (fun _ _ => trivial) h
+    (fun _ _ hw hn => absurd hw (by push Not; exact hn)) (fun _ _ _ _ => trivial) h
 
 end
 
@@ -169,7 +170,7 @@ theorem extra_couple {n : ℕ} {σ : Fin (n + 1) → Equiv.Perm (Fin (n + 1))} (
       exact hπ
     · exact ⟨Equiv.swap m 0, fun v hv => absurd ⟨v, hv⟩ hw, fun _ => Equiv.swap_apply_left _ _⟩
   choose wr hwr hwr0 using h2
-  obtain ⟨P, hP, hS⟩ := not_settles_of_parts (N := 1) ⟨mr, wr, fun _ _ => True⟩
+  obtain ⟨P, hP, hS⟩ := not_settles_of_parts (N := 1) ⟨mr, wr, fun _ _ => True, Nat.succ_pos _, Nat.succ_pos _⟩
     (fun k => (mr k).trans (σ k).symm) h₀ hi hj
     (c := fun _ => m) (β := fun _ => 0) (Function.injective_of_subsingleton _)
     (Function.injective_of_subsingleton _) (fun _ g => (Fin.succAbove_ne m g).symm)

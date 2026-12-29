@@ -106,7 +106,7 @@ theorem settles_iff_delays {p n : ℕ} (h : min p (n + 1) = 3) (σ : Fin p → E
     SettlesFromEmpty (fun _ => True) σ ↔ ∃ d, DelayVector d ∧ (fun m => (d m).cycleRange) = σ := by
   have h0 : SettlesFromEmpty (fun _ => True) σ ↔ (∀ m, AlmostIncreasing (σ m)) ∧
       ((∀ m, DelayLeOne (σ m)) ∨ ∃! m, DelayPos (σ m)) :=
-    ((settlement_with_refusals p (n + 1) σ).2.1 h).out 1 3
+    ((General.settlement_with_refusals p (n + 1) σ).2.1 h).out 1 3
   rw [h0]
   constructor
   · rintro ⟨h1, h2⟩

@@ -26,12 +26,20 @@ namespace Sanity
 
 /-! ## Hypotheses of the compared theorems -/
 
+theorem settlement_without_refusals_nonvacuous :
+    ∃ (p q : ℕ) (_ : 1 ≤ p) (_ : 1 ≤ q) (_ : Fin p → Equiv.Perm (Fin q)), True :=
+  ⟨3, 4, by decide, by decide, exATypes, trivial⟩
+
+theorem settlement_with_refusals_nonvacuous :
+    ∃ (p q : ℕ) (_ : 1 ≤ p) (_ : 1 ≤ q) (_ : Fin p → Equiv.Perm (Fin q)), True :=
+  settlement_without_refusals_nonvacuous
+
 theorem run_settles_or_cycles_nonvacuous : ∃ (p q : ℕ) (_ : Market p q) (_ : Priority p q), True :=
   ⟨2, 2, agreeMarket, agreeOrder, trivial⟩
 
 theorem unsettled_profile_cycles_nonvacuous :
-    ∃ (p q : ℕ) (_ : Market p q → Prop) (_ : Fin p → Equiv.Perm (Fin q)), True :=
-  ⟨3, 4, Complete, exATypes, trivial⟩
+    ∃ (p q : ℕ) (_ : 1 ≤ p) (_ : 1 ≤ q) (_ : Market p q → Prop) (_ : Fin p → Equiv.Perm (Fin q)), True :=
+  ⟨3, 4, by decide, by decide, Complete, exATypes, trivial⟩
 
 /-- The set that contains only the word `0`. -/
 theorem settlement_short_lists_nonvacuous :
@@ -55,9 +63,9 @@ theorem short_lists_cycle_nonvacuous :
 
 theorem preference_order_settles_nonvacuous :
     ∃ (p q : ℕ) (M : Market p q) (P : Priority p q)
-      (_ : ∀ m w w', M.ok m w → M.ok m w' → M.mrank m w < M.mrank m w' → P (m, w) < P (m, w'))
+      (_ : HasType M P (fun _ => 1))
       (μ₀ : Fin p → Option (Fin q)) (_ : IsMatching M μ₀), True :=
-  ⟨2, 2, agreeMarket, agreeOrder, fun m w w' _ _ => agree_follows_preferences m w w', _,
+  ⟨2, 2, agreeMarket, agreeOrder, fun m _ _ hij => agree_follows_preferences m _ _ hij, _,
     isMatching_empty _, trivial⟩
 
 theorem common_ranking_settles_nonvacuous :
@@ -72,8 +80,8 @@ theorem exists_market : ∃ M : Market 3 3, Complete M := ⟨threeMarket, fun _ 
 /-- A market records more than the rankings: with one man and one woman the pair can be acceptable or
 not. -/
 theorem market_not_unique : ¬ Subsingleton (Market 1 1) := fun h => by
-  have : (⟨fun _ => 1, fun _ => 1, fun _ _ => True⟩ : Market 1 1) =
-      ⟨fun _ => 1, fun _ => 1, fun _ _ => False⟩ := h.elim _ _
+  have : (⟨fun _ => 1, fun _ => 1, fun _ _ => True, le_rfl, le_rfl⟩ : Market 1 1) =
+      ⟨fun _ => 1, fun _ => 1, fun _ _ => False, le_rfl, le_rfl⟩ := h.elim _ _
   exact (congrArg (fun M : Market 1 1 => M.ok 0 0) this).mp trivial
 
 theorem exists_priority : ∃ P : Priority 1 2, P (0, 1) < P (0, 0) := ⟨waitOrder, by decide⟩
@@ -213,7 +221,7 @@ theorem wait_not_isWordMarket : ¬ IsWordMarket {⟨2, 1⟩} waitMarket waitOrde
 
 /-- A man without an acceptable woman does not matter. -/
 theorem lonely_isWordMarket :
-    IsWordMarket ∅ ⟨fun _ => 1, fun _ => 1, fun _ _ => False⟩ waitOrder :=
+    IsWordMarket ∅ ⟨fun _ => 1, fun _ => 1, fun _ _ => False, le_rfl, by decide⟩ waitOrder :=
   fun _ ⟨_, h⟩ => h.elim
 
 /-! ## Counting profiles and writing down markets -/

@@ -267,7 +267,7 @@ theorem false_of_three_core [Fintype A] (C : Cyc A B) {core : A → Finset B} (h
       have h3 := C.blk_m n y hy
       omega
     exact ⟨h1, lt_of_le_of_ne (hmax n fun h => h.2 h1) fun e => hg (C.pr_inj _ _ _ _ e).1⟩
-  -- a core woman has at most one better woman
+  -- for a man other than `C.a k`, at most one woman outranks any given core woman in his preferences
   have hsecond : ∀ g, g ≠ C.a k → ∀ v c c', v ∈ core g → C.pm g c < C.pm g v → C.pm g c' < C.pm g v →
       c = c' := by
     intro g hg v c c' hv h1 h2

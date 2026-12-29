@@ -25,6 +25,8 @@ namespace PriorityOrdersThatForceStableMatching
 
 /-- The market. -/
 def threeMarket : Market 3 3 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![0, 2, 1], ![0, 2, 1], by decide, by decide⟩,
     ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩,
     ⟨![0, 1, 2], ![0, 1, 2], by decide, by decide⟩]
@@ -74,6 +76,8 @@ theorem three_entersCycle : EntersCycle threeMarket threeOrder (fun _ => none) 6
 
 /-- The market. -/
 def exAMarket : Market 3 4 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩,
     ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩,
     ⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩]
@@ -126,6 +130,8 @@ theorem exA_entersCycle : EntersCycle exAMarket exAOrder (fun _ => none) 7 :=
 
 /-- The market. -/
 def exBMarket : Market 4 4 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![3, 2, 1, 0], ![3, 2, 1, 0], by decide, by decide⟩,
     ⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩,
     ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩,
@@ -185,6 +191,8 @@ theorem exB_entersCycle : EntersCycle exBMarket exBOrder (fun _ => none) 12 :=
 
 /-- The market. -/
 def exCMarket : Market 4 5 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![0, 2, 3, 1, 4], ![0, 3, 1, 2, 4], by decide, by decide⟩,
     ⟨![3, 1, 2, 0, 4], ![3, 1, 2, 0, 4], by decide, by decide⟩,
     ⟨![0, 2, 1, 3, 4], ![0, 2, 1, 3, 4], by decide, by decide⟩,
@@ -239,6 +247,8 @@ theorem exC_entersCycle : EntersCycle exCMarket exCOrder (fun _ => none) 6 :=
 
 /-- The market. -/
 def exDMarket : Market 3 4 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![0, 2, 1, 3], ![0, 2, 1, 3], by decide, by decide⟩,
     ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩,
     ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩]
@@ -289,6 +299,8 @@ theorem exD_entersCycle : EntersCycle exDMarket exDOrder (fun _ => none) 6 :=
 
 /-- The market. -/
 def exEMarket : Market 4 4 where
+  men_pos := by decide
+  women_pos := by decide
   mrank := ![⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩,
     ⟨![2, 1, 3, 0], ![3, 1, 0, 2], by decide, by decide⟩,
     ⟨![0, 2, 1, 3], ![0, 2, 1, 3], by decide, by decide⟩,

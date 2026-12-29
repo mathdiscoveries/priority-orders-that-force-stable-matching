@@ -1,80 +1,77 @@
 {
   "schema_version": 2,
-  "sources_sha256": "14628c11300fb18821557ffcd56aed7da95713b8109999d8ad9fda0de1009db1",
   "discipline": "econ-finance",
+  "sources_sha256": "e9ead964cb62a13cc0c3df5035eacb458b066f8a6e935ecf4fb9ec9693f6a807",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
-    "axiom_reports": 356,
-    "specification_definitions": 25,
+    "axiom_reports": 365,
     "compared_theorems": 14,
-    "supporting": 342,
-    "note": "Verify.lean queries 356 distinct theorem names, the 14 compared theorems and 342 other theorems including 65 in Sanity. The packet has 25 source-level model declarations. The comparator reports 29 definition entries including the Market constructor and three projections. The broader trusted definition surface has 296 entries. Definitions and generated helpers do not each have a standalone axiom query."
+    "supporting": 351,
+    "note": "PriorityOrdersThatForceStableMatching/Verify.lean runs #print axioms on 365 declarations: the 14 library theorems that prove the statements compared in Challenge.lean and 351 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
       "id": "C1",
-      "claim_id": "C1",
       "is_main": true,
       "informal_statement": "Men and women re-match repeatedly: the first pair on a fixed priority list who prefer each other to their current situation forms, leaving old partners single. Abeledo and Rothblum (1995) showed this always stops if the list follows every man's preferences. We determine exactly which orders of each man's pairs guarantee stopping, for all market sizes. If people may refuse partners and each side has at least 4 members, only preference order works.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.settlement_classification",
-      "lean_statement_sha256": "8c6b5e434a0f3bba694d9774d23fd267b18243dc7b37fc93886e4c9f41549cf5",
+      "lean_statement_sha256": "dde99e15bb00f662bc1e716def7114698549363f6c4274a3d59fadbdaff32ab4",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The conjunction contains all three universal classifications. With arbitrary acceptability at minimum size four or more, full identity is equivalent to a guarantee. C12 supplies the credited sufficient condition independently."
+      "justification": "Exact match: settlement_classification is the conjunction of Theorem I (complete markets, for all p, q ≥ 1 and all profiles σ), Theorem II (arbitrary acceptability predicates, for all p, q ≥ 1 and all profiles σ), and Theorem III (nonempty sets S of words of length ≥ 1 over arbitrary markets). The final sentence of C1 is precisely Part (2a) of the conjunction (4 ≤ min p q with refusals allowed forces ∀ m, σ m = 1). No cited theorem is taken as a premise."
     },
     {
       "id": "C2",
-      "claim_id": "C2",
-      "is_main": false,
+      "is_main": true,
       "informal_statement": "**(A) min(p,q) ≥ 4.** Put h = min(p−1, q). The following are equivalent: 1. σ settles without refusals from the empty matching; 2. σ settles without refusals from every start; 3. every σ_m begins with 0, 1, …, h−1 in this order. The remaining q − h letters may come in any order, which may differ from man to man. **(B) min(p,q) = 3.** The following are equivalent: 1. σ settles without refusals from the empty matching; 2. σ settles without refusals from every start; 3. either every head is 01 or 10, or exactly one head is 12 and all the other heads are 01. The letters after the head may come in any order. **(C) min(p,q) ≤ 2.** Every profile settles without refusals from every start.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
-      "lean_statement_sha256": "050ed351355f8d399cf2900db756f94331d63cc93b4c97655a13c57da580c76c",
+      "lean_statement_sha256": "de8f34ba1d7f91d494b7fedd2577212314c5ee313f73f98ad64fd4dbee96cc3d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable",
-      "justification": "Completeness applies to both starts. Below min(p−1,q) each position is fixed in the large case. At minimum three the alternatives allow independent 01 or 10 heads or one 12 with 01 elsewhere. At most two needs no profile condition."
+      "witness_coverage": "required",
+      "justification": "Exact match: settlement_without_refusals quantifies over all p, q ≥ 1 and σ : Fin p → Equiv.Perm (Fin q) under Complete (E = M × W), proving the exact TFAE for (A) 4 ≤ min p q with prefix length min (p - 1) q (no ℕ underflow since p ≥ 4), the exact TFAE for (B) min p q = 3 via Head 0 1 / 1 0 or a unique Head 1 2 with all others Head 0 1, and unconditional SettlesFromEvery Complete σ for (C) min p q ≤ 2. Nonvacuity of outer binders is witnessed by Sanity.settlement_without_refusals_nonvacuous.",
+      "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.settlement_without_refusals_nonvacuous"
     },
     {
       "id": "C3",
-      "claim_id": "C3",
-      "is_main": false,
+      "is_main": true,
       "informal_statement": "**(A′) min(p,q) ≥ 4.** The following are equivalent: 1. σ settles with refusals from the empty matching; 2. σ settles with refusals from every start; 3. every σ_m is the identity. **(B′) min(p,q) = 3.** The following are equivalent: 1. σ settles with refusals from the empty matching; 2. σ settles with refusals from every start; 3. every σ_m is almost increasing, and either all delays are at most 1, or exactly one man has a positive delay. **(C′) min(p,q) ≤ 2.** Every profile settles with refusals from every start.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.settlement_with_refusals",
-      "lean_statement_sha256": "8c2d1df46576a9068f1d1b84e3276693bfa442321be6c4d9f10a5d1f7a3fb66a",
+      "lean_statement_sha256": "9e9379d27c95cebe29e4f7a761ce1cc283b5c53c33ebecff8d605135c7a1b658",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable",
-      "justification": "The market predicate admits every acceptable set. The three cases require identity, almost increase together with the stated delay disjunction, or no condition, respectively. Unique existence counts men with positive delay."
+      "witness_coverage": "required",
+      "justification": "Exact match: settlement_with_refusals quantifies over all p, q ≥ 1 and σ : Fin p → Equiv.Perm (Fin q) under R = fun _ => True (arbitrary acceptability predicate ok), proving the exact TFAE for (A') 4 ≤ min p q (∀ m, σ m = 1), (B') min p q = 3 (∀ m, AlmostIncreasing (σ m) and either ∀ m, DelayLeOne (σ m) or ∃! m, DelayPos (σ m)), and unconditional SettlesFromEvery (fun _ => True) σ for (C') min p q ≤ 2. Nonvacuity of outer binders is witnessed by Sanity.settlement_with_refusals_nonvacuous.",
+      "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.settlement_with_refusals_nonvacuous"
     },
     {
       "id": "C4",
-      "claim_id": "C4",
-      "is_main": false,
+      "is_main": true,
       "informal_statement": "Let Σ be a nonempty set of words of length ≥ 1 (lengths may differ). Call a market with order P a *Σ-market* if the short type of every man with a nonempty list belongs to Σ. The numbers of men and women are arbitrary. The following are equivalent: 1. in every Σ-market the run from the empty matching settles; 2. in every Σ-market every run, from every starting matching, settles; 3. every word in Σ is an identity, or every word in Σ has length at most 2.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.settlement_short_lists",
       "lean_statement_sha256": "bab587c5ad34073063ae2d5aa6c9480221c398cd143d4bebf885e02eb4c36d59",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The set may have mixed lengths and be infinite. The size quantifiers occur inside both guarantees. Only men with nonempty lists need a word. Each alternative applies to the whole set.",
+      "justification": "Exact match: settlement_short_lists quantifies over any nonempty S : Set ((L : ℕ) × Equiv.Perm (Fin L)) with 1 ≤ s.1 for all s ∈ S, and proves the exact TFAE between settling from empty for all IsWordMarket S M P, settling from every valid matching for all IsWordMarket S M P, and (∀ s ∈ S, s.2 = 1) ∨ (∀ s ∈ S, s.1 ≤ 2). IsWordMarket constrains only men with a nonempty acceptable list, and Market p q enforces 1 ≤ p, 1 ≤ q. Nonvacuity of outer binders is witnessed by Sanity.settlement_short_lists_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_nonvacuous"
     },
     {
       "id": "C5",
-      "claim_id": "C5",
-      "is_main": false,
+      "is_main": true,
       "informal_statement": "For every word s of length at least 3 and every word t that is not an identity (s = t is allowed) there are a market and a priority list such that the word of every man on his acceptable women is s or t and the run from the empty matching cycles forever.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.short_lists_cycle",
       "lean_statement_sha256": "619b2a41e65642517760d4ec2a18f3f84693b66ae97b4bd8273b21651a6efdc6",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The words need not differ. Every man realizes one of the two short types, and a cycle from empty entails a step, ruling out empty sides.",
+      "justification": "Exact match: for any words s, t with 3 ≤ s.1 and t.2 ≠ 1 (allowing s = t), short_lists_cycle produces p, q, M : Market p q, and P : Priority p q such that every man m : Fin p satisfies HasWord M P m s ∨ HasWord M P m t and CyclesForever M P (fun _ => none) holds. Nonvacuity of outer binders is witnessed by Sanity.short_lists_cycle_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.short_lists_cycle_nonvacuous"
     },
     {
       "id": "C6",
-      "claim_id": "C6",
       "is_main": false,
       "informal_statement": "The run is deterministic. It *settles* if it reaches a stable matching. Otherwise it eventually repeats a matching and cycles forever.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.run_settles_or_cycles",
@@ -82,49 +79,45 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "An unstable matching has a unique successor, every step preserves validity and settlement is equivalent to the absence of an infinite eventually periodic run. Stability precludes a step by definition.",
+      "justification": "Exact match: for every M : Market p q and P : Priority p q, run_settles_or_cycles proves uniqueness of the next matching from any unstable matching (∃! ν, Step M P μ ν), preservation of IsMatching under Step, and the dichotomy Settles M P μ₀ ↔ ¬ CyclesForever M P μ₀ for every valid matching μ₀. Nonvacuity of outer binders is witnessed by Sanity.run_settles_or_cycles_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.run_settles_or_cycles_nonvacuous"
     },
     {
       "id": "C7",
-      "claim_id": "C7",
       "is_main": false,
       "informal_statement": "If it fails, then there exist a market and an order P of the kind described for which the run from the empty matching cycles forever. This does not say that every such market cycles.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.unsettled_profile_cycles",
-      "lean_statement_sha256": "b601cd6021092736346a17361cebd7066a3d93894b8c99a5559aff0b7bd83f23",
+      "lean_statement_sha256": "d6a30106cb002129b629bf1ebbf8f61317667ef78160f26eea4afb5301197b71",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Negating the empty-start guarantee gives existence of a compatible cycling instance for the same market predicate and profile. C2 and C3 identify failure and C5 covers word sets. C13 explains why cycling need not occur on every instance.",
+      "justification": "Exact match: for all p, q ≥ 1, any market class R : Market p q → Prop, and any profile σ : Fin p → Equiv.Perm (Fin q), unsettled_profile_cycles proves ¬ SettlesFromEmpty R σ ↔ ∃ M P, R M ∧ HasType M P σ ∧ CyclesForever M P (fun _ => none), matching the existential failure semantics without asserting that every market in R cycles. Nonvacuity of outer binders is witnessed by Sanity.unsettled_profile_cycles_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.unsettled_profile_cycles_nonvacuous"
     },
     {
       "id": "C8",
-      "claim_id": "C8",
       "is_main": false,
       "informal_statement": "If p ≥ q, or min(p,q) ≤ 2, the conditions of Theorems I and II are the same. If 3 ≤ p < q, the condition of Theorem II is strictly stronger. For p = 4, q = 5, the type 01243 is harmless for every man without refusals, but with refusals a single man of type 01243 allows a cycle. For (p,q) = (3,4) there are, up to permuting the men, 26 settling profiles without refusals and 6 with refusals.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.refusals_matter",
-      "lean_statement_sha256": "bd506c150370021b7e9326f8923e613bfb508e8fd6cd3bf422d074b1214720b1",
+      "lean_statement_sha256": "e22f8d118657b37f9b328edeb1fc183092ff81dafddc5c4b6999111fe4555f7a",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The equivalence covers both starts. Strict inclusion for empty starts transfers by C2 and C3. The two 4 by 5 implications cover mixtures with identity and any occurrence of 01243 respectively. C7 supplies cycling. The multiset counts are 26 and 6."
+      "justification": "Exact match: refusals_matter proves all four assertions of Consequence 1: equivalence of settling with and without refusals (from empty and from every start) for p, q ≥ 1 with q ≤ p ∨ min p q ≤ 2; strict inclusion for 3 ≤ p < q; for (4, 5), settling from every start without refusals for profiles over {01234, 01243} (the full set of words starting with 012) versus failure to settle from empty with refusals whenever any man has 01243; and for (3, 4), countUpToMen equals 26 without refusals and 6 with refusals."
     },
     {
       "id": "C9",
-      "claim_id": "C9",
       "is_main": false,
       "informal_statement": "For n ≥ 4 a profile settles (from the empty matching, or equivalently from every start) if and only if every σ_m is the identity. For n = 3 the settling profiles are, up to permuting the men, exactly (012,012,012), (012,012,102), (012,102,102), (102,102,102) and (012,012,120). For n ≤ 2 every profile settles.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.square_markets",
-      "lean_statement_sha256": "15bcc60fbec1717715be751e790c80f5e6d5a57524dd49bc05541f9c2dec0df1",
+      "lean_statement_sha256": "316d8f9ab44618fc7349f4aad89deba89c40013f5952011a5b8fbcbc1622ce36",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The middle case permutes the men and tests precisely the five displayed triples. The other two cases cover all squares of side at least four and at most two."
+      "justification": "Exact match: square_markets proves the complete square-market classification without refusals: TFAE with ∀ m, σ m = 1 for n ≥ 4; TFAE with matching one of the exact five listed triples up to a permutation π : Equiv.Perm (Fin 3) of the men for n = 3; and unconditional SettlesFromEvery Complete σ for 1 ≤ n ≤ 2."
     },
     {
       "id": "C10",
-      "claim_id": "C10",
       "is_main": false,
       "informal_statement": "Without refusals the number of settling profiles in (S_q)^M is ((q−h)!)^p when min(p,q) ≥ 4, it is 11·((q−2)!)³ when p = 3 ≤ q, and 2^p + p when q = 3 ≤ p. With refusals it is 1 when min(p,q) ≥ 4 and 2^p + p(q−2) when min(p,q) = 3; in the last case there are p + q − 1 settling profiles up to permuting the men.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
@@ -132,11 +125,10 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "All five labeled formulas hold in their indicated ranges with the additional multiset count p + q − 1. Both complete formulas for the 3 by 3 overlap give 11."
+      "justification": "Exact match: settling_profile_counts proves all five counting formulas and the up-to-men count: ((q - min (p - 1) q)!) ^ p for 4 ≤ min p q without refusals, 11 * ((q - 2)!) ^ 3 for p = 3 ≤ q without refusals, 2 ^ p + p for q = 3 ≤ p without refusals, 1 for 4 ≤ min p q with refusals, and 2 ^ p + p * (q - 2) together with countUpToMen = p + q - 1 for min p q = 3 with refusals. All sets are subsets of finite types so Set.ncard is exact, and all natural subtractions are guarded against underflow."
     },
     {
       "id": "C11",
-      "claim_id": "C11",
       "is_main": false,
       "informal_statement": "If every man has at most two acceptable women, every run settles, for every order P. If one man has three acceptable women and all other men have two, there can be a cycle from the empty matching, even if P lists the three pairs of that one man in his own preference order.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.list_length_two_limit",
@@ -144,24 +136,22 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The bound of two applies to every initial matching. The example requires exactly three acceptable women for the distinguished man in preference order, exactly two for each other man and cycling from empty."
+      "justification": "Exact match: list_length_two_limit proves both parts of Consequence 4: every run from any valid matching settles under any priority P when {w | M.ok m w}.ncard ≤ 2 for every man m, and there exist a market M, priority P, and man a with {w | M.ok a w}.ncard = 3, {w | M.ok m w}.ncard = 2 for all m ≠ a, P (a, ·) strictly matching M.mrank a on a's acceptable women, and CyclesForever M P (fun _ => none)."
     },
     {
       "id": "C12",
-      "claim_id": "C12",
       "is_main": false,
       "informal_statement": "That every run settles from every start when P is consistent with all men's preferences (all σ_m are the identity) is a theorem of Abeledo and Rothblum (Paths to marriage stability, Discrete Applied Mathematics 63 (1995), 1–12).",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.preference_order_settles",
-      "lean_statement_sha256": "5c1ff32680eb0bdee1d8d83a3be559645724b64b98b80b918ecc49f443c7d381",
+      "lean_statement_sha256": "2049cb4c9eb79ea863dd30bd2ac12de2e14744fd77c2aabac97a7f61ffec34c1",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Agreement on acceptable pairs suffices for all matching starts. Full identity implies this hypothesis. The mathematical assertion is proved internally. Its attribution is historical.",
+      "justification": "Exact match: preference_order_settles proves from scratch (without taking Abeledo and Rothblum (1995) as an assumption) that for every M : Market p q (with arbitrary acceptability predicate M.ok), every P : Priority p q satisfying HasType M P (fun _ => 1), and every valid matching μ₀, Settles M P μ₀ holds. Nonvacuity of outer binders is witnessed by Sanity.preference_order_settles_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.preference_order_settles_nonvacuous"
     },
     {
       "id": "C13",
-      "claim_id": "C13",
       "is_main": false,
       "informal_statement": "If all women rank the men in the same way, every run settles from every start, whatever P is.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.common_ranking_settles",
@@ -169,12 +159,11 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Equality of the full ranking permutations of all women suffices with arbitrary priority and acceptability for every matching start.",
+      "justification": "Exact match: common_ranking_settles proves that for every M : Market p q (with arbitrary M.ok) and every P : Priority p q, if ∀ w w', M.wrank w = M.wrank w', then Settles M P μ₀ holds for every valid matching μ₀. Nonvacuity of outer binders is witnessed by Sanity.common_ranking_settles_nonvacuous.",
       "nonvacuous_witness": "PriorityOrdersThatForceStableMatching.Sanity.common_ranking_settles_nonvacuous"
     },
     {
       "id": "C14",
-      "claim_id": "C14",
       "is_main": false,
       "informal_statement": "No refusals, p = 3, q = 4, profile (0123, 0123, 1302). Men's lists, best first: 1023, 2103, 0132. Women's rank vectors: 012, 102, 120, 210. P: 111120000222. From the empty matching the run enters a cycle of length 7.\"\n\n\"No refusals, p = q = 4, profile (1023, 0123, 0123, 0123). Men's lists: 3210, 0132, 1203, 0312. Women's rank vectors: 0312, 1230, 2031, 2103. P: 2131133232000012. Cycle of length 12.\"\n\n\"No refusals, p = 4, q = 5, profile (01324, 01234, 01234, 01234). Men's lists: 03124, 31204, 02134, 20134. Women's rank vectors: 3210, 1302, 0312, 3012, 1320. P: 11110300322032231302. Cycle of length 6.\"\n\n\"With refusals, p = 3, q = 4, profile (0123, 0123, 0132), which settles without refusals. Woman 3 refuses all men. Man 0 ranks 0, 2, 1, 3, man 1 ranks 2, 0, 1, 3, man 2 ranks 0, 3, 1, 2 (best first). Rank vectors of women 0, 1, 2: 102, 021, 120. The acceptable pairs (man, woman) are listed by P in the order (2,0), (1,2), (2,2), (1,0), (0,0), (0,2), (2,1), (1,1), (0,1); the three pairs with woman 3 are inserted so that the types are as stated. The run from the empty matching enters a cycle of length 6.\"\n\n\"Short lists, p = q = 4, short types (012, 10, 10, 10). Men's lists, best first: 213, 31, 02, 10. Women's rank vectors: 1230, 3012, 1203, 0123. P, on the acceptable pairs: 100022133. Cycle of length 9.",
       "lean_theorem": "PriorityOrdersThatForceStableMatching.concrete_cycles",
@@ -182,318 +171,266 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "All five data sets occur in order. The final two orders specify all acceptable pairs. The fourth profile also settles under completeness. Distinct states within one period force the displayed lengths 7, 12, 6, 6 and 9."
-    }
-  ],
-  "domain_model_checks": [
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Market",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Sotomayor, Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis, Cambridge University Press (1990), chapter 2, for the marriage model. See Definitions, “Market”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For natural sizes p and q, each man has a permutation ranking the women and each woman has a permutation ranking the men. A separate predicate records acceptable pairs. Either size can be zero."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Priority",
-      "discipline": "econ-finance",
-      "canonical_reference": "Liu, Ruan, Mania, Jordan, Bandit Learning in Decentralized Matching Markets, Journal of Machine Learning Research 22 (2021), discussion of Theorem 15, for ordering blocking pairs. See Definitions, “Dynamics”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A bijection assigns every pair a distinct position and fills all p times q positions."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Complete",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Sotomayor, Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis, Cambridge University Press (1990), chapter 2, for the marriage model. See Definitions, “Market”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Every man and every woman form an acceptable pair with each other."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.IsMatching",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Sotomayor, Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis, Cambridge University Press (1990), chapter 2, for the marriage model. See Definitions, “Market”, paragraph on matchings.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The assignment gives each man an optional partner. Every assigned pair must be acceptable and two men assigned the same woman must coincide."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Blocks",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Sotomayor, Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis, Cambridge University Press (1990), chapter 2, for the marriage model. See Definitions, “Market”, paragraph on blocking.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The pair must be acceptable. Each rank must improve strictly on the rank of every current partner on that side. An empty set of partners makes that comparison vacuous. The predicate has no separate validity requirement on the assignment."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.IsStable",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Sotomayor, Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis, Cambridge University Press (1990), chapter 2, for the marriage model. See Definitions, “Market”, paragraph on stability.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The assignment must be a matching, and no pair may block it."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Step",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Vande Vate, Random Paths to Stability in Two-Sided Matching, Econometrica 58 (1990), for resolving a blocking pair. Liu, Ruan, Mania, Jordan, Bandit Learning in Decentralized Matching Markets, Journal of Machine Learning Research 22 (2021), discussion of Theorem 15, for ordering blocking pairs. See Definitions, “Dynamics”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Among all blocking pairs, one with least priority position is chosen. The man receives that woman, every other man assigned to her becomes single and the remaining assignments stay unchanged. The relation itself does not require a valid input matching."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Settles",
-      "discipline": "econ-finance",
-      "canonical_reference": "Roth and Vande Vate, Random Paths to Stability in Two-Sided Matching, Econometrica 58 (1990), for resolving a blocking pair. See Definitions, “Dynamics”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A stable matching is reachable from the input assignment by zero or more steps in a finite sequence."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.EntersCycle",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Dynamics” and “Concrete cycles, for calibration”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A sequence starts at the given assignment and takes a step at every transition. It repeats after T steps from some index N onward, with T positive and the T states beginning at N pairwise distinct. N need not be the earliest such index."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.CyclesForever",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Dynamics”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Some natural period T satisfies EntersCycle for this market, order and starting assignment."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.letters",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Words”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The list records the natural values of the permutation in index order, including an empty list at length zero."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.HasType",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Order types and profiles”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For each man, take the women at the ranks in his word, using his inverse ranking. Their pair positions must increase strictly. This includes all women and imposes no comparisons across men."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.SettlesFromEmpty",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Settling”, empty start.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For every market satisfying R and every order realizing the profile, settlement holds from the assignment leaving all men single."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.SettlesFromEvery",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Settling”, every start.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Settlement is required for every market satisfying R, every order realizing the profile and every initial assignment that is a matching there."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.Head",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Head and delay”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "At each available index equal to zero or one, the letter must equal a or b respectively. For a one-letter word there is no second test. For an empty word both tests are vacuous."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.AlmostIncreasing",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Head and delay”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For any two positions in increasing order whose letters are both nonzero, the letters must be strictly increasing."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.DelayLeOne",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Head and delay”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Each occurrence of zero has index at most one. This is vacuous for the empty word and does not require the other letters to be increasing."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.DelayPos",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Head and delay”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "There exists a position strictly after index zero carrying the letter zero. The empty word fails this test."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.HasWord",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Theorem III, opening definitions.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "An injection from the word positions lists exactly the acceptable women in increasing priority order for this man. Comparisons of the letters agree in both directions with comparisons of his ranks on that list."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.IsWordMarket",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Theorem III, opening definitions.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Each man with at least one acceptable woman has a short word in S. Men without acceptable women impose no condition. The predicate places no independent size or nonemptiness condition on S."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.countUpToMen",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Consequences 1 and 3, counts up to permuting the men.",
-      "restrictions": [],
-      "stated_in": [
-        "theorem"
-      ],
-      "fidelity": "exact",
-      "notes": "Each profile in A yields a multiset of its words, with one entry per man. The number counted is the cardinality of this finite image, preserving multiplicities within each multiset."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.profileWords",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See Definitions, “Order types and profiles” and “Concrete cycles, for calibration”.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The output lists each man’s word as a list of natural numbers, in order of the men’s indices."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.menLists",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See “Concrete cycles, for calibration”, full preference lists.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For each man, the inverse ranking lists all women by increasing rank. No acceptability filter is applied."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.womenVectors",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See “Concrete cycles, for calibration”, rank vector convention.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "In each woman’s row the entry indexed by a man is the natural value of her rank for him."
-    },
-    {
-      "decl": "PriorityOrdersThatForceStableMatching.menSequence",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work. See “Concrete cycles, for calibration”, priority convention.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "At each priority position the list records the man in the pair returned by the inverse order map."
+      "justification": "Exact match: concrete_cycles is the five-way conjunction witnessing each of the five calibrated cycling markets from the empty matching with exact data verified via profileWords, menLists, womenVectors, menSequence, acceptability predicates, priority ordering, HasWord short types, SettlesFromEmpty Complete σ (for the fourth example), and EntersCycle with exact minimal periods 7, 12, 6, 6, and 9 respectively."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "PriorityOrdersThatForceStableMatching.countUpToMen",
       "kind": "junk_value_api",
-      "justification": "The profile space is finite since both the index type and the permutation type are finite. Its subset has finite multiset image even though arbitrary multisets can have unbounded size."
+      "justification": "Set.ncard is applied to the image of a subset A of the finite type Fin p → Equiv.Perm (Fin q) under σ ↦ (Finset.univ : Finset (Fin p)).val.map σ. Because Fin p → Equiv.Perm (Fin q) is finite for all p, q : ℕ, the image is always finite and Set.ncard always returns exact finite cardinality rather than the infinite-set default 0."
     },
     {
       "declaration": "PriorityOrdersThatForceStableMatching.list_length_two_limit",
       "kind": "junk_value_api",
-      "justification": "Each set of acceptable women is a subset of Fin q. Its natural cardinality counts its elements in the universal bound and in both equalities for the cycling instance."
+      "justification": "Set.ncard is applied only to sets {w : Fin q | M.ok m w}, which are subsets of the finite type Fin q and therefore always finite; Set.ncard never returns the infinite-set default 0."
     },
     {
       "declaration": "PriorityOrdersThatForceStableMatching.settlement_classification",
       "kind": "nat_truncating_sub",
-      "justification": "The prefix in the complete-market part occurs under 4 ≤ min p q. Thus p ≥ 4 and subtracting one yields the ordinary predecessor."
+      "justification": "Natural subtraction p - 1 in min (p - 1) q occurs solely under the hypothesis 4 ≤ min p q, which implies p ≥ 4, so p - 1 ≥ 3 never underflows."
     },
     {
       "declaration": "PriorityOrdersThatForceStableMatching.settlement_without_refusals",
       "kind": "nat_truncating_sub",
-      "justification": "In the first branch p and q are each at least four. Subtracting one from p cannot truncate, and the minimum with q bounds the prefix by the word length."
+      "justification": "Natural subtraction p - 1 in min (p - 1) q occurs solely under the hypothesis 4 ≤ min p q, which implies p ≥ 4, so p - 1 ≥ 3 never underflows."
     },
     {
       "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
       "kind": "junk_value_api",
-      "justification": "All five sets of profiles lie in finite function spaces on Fin p or Fin 3 with finite permutation values. The count modulo men also has finite image."
+      "justification": "Every set whose Set.ncard is taken is a subset of the finite type Fin p → Equiv.Perm (Fin q) (or, via countUpToMen, its finite image), so every counted set is finite and Set.ncard never returns the infinite-set default 0."
     },
     {
       "declaration": "PriorityOrdersThatForceStableMatching.settling_profile_counts",
       "kind": "nat_truncating_sub",
-      "justification": "In the first branch p ≥ 4 and min (p − 1) q ≤ q. Every occurrence of q − 2 has q ≥ 3 and p + q − 1 occurs where both sizes are at least three. A zero-length tail contributes 0! = 1."
+      "justification": "Every natural subtraction is guarded against underflow: in q - min (p - 1) q, 4 ≤ min p q gives p ≥ 4 and min (p - 1) q ≤ q; in q - 2 in the second conjunct, 3 ≤ q; and in q - 2 and p + q - 1 in the fifth conjunct, min p q = 3 gives p ≥ 3, q ≥ 3, and p + q ≥ 6."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0
+  "domain_model_checks": [
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Market",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gale and Shapley, \"College Admissions and the Stability of Marriage\", The American Mathematical Monthly 69 (1962), 9–15, and Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Market) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure for a two-sided market with men Fin p and women Fin q carrying fields mrank : Fin p → Equiv.Perm (Fin q), wrank : Fin q → Equiv.Perm (Fin p), ok : Fin p → Fin q → Prop, men_pos : 1 ≤ p, and women_pos : 1 ≤ q; the structure itself enforces 1 ≤ p and 1 ≤ q and imposes no restriction on ok."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Priority",
+      "discipline": "econ-finance",
+      "canonical_reference": "Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Dynamics) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Abbreviation defining Priority p q as Fin p × Fin q ≃ Fin (p * q), representing a strict total order on Fin p × Fin q where smaller values come earlier; the definition assumes no lower bounds on p or q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Complete",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gale and Shapley, \"College Admissions and the Stability of Marriage\", The American Mathematical Monthly 69 (1962), 9–15, and Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Market) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q stating that M.ok m w holds for all m : Fin p and w : Fin q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.IsMatching",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gale and Shapley, \"College Admissions and the Stability of Marriage\", The American Mathematical Monthly 69 (1962), 9–15, and Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Market) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q and μ : Fin p → Option (Fin q) stating that μ m = some w implies M.ok m w for all m, w, and μ m = some w together with μ m' = some w implies m = m'."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Blocks",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gale and Shapley, \"College Admissions and the Stability of Marriage\", The American Mathematical Monthly 69 (1962), 9–15, and Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Market) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, μ : Fin p → Option (Fin q), m : Fin p, and w : Fin q stating that M.ok m w holds, M.mrank m w < M.mrank m w' whenever μ m = some w', and M.wrank w m < M.wrank w m' whenever μ m' = some w (irreflexivity of < excludes pairs with μ m = some w; the definition assumes nothing about μ)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.IsStable",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gale and Shapley, \"College Admissions and the Stability of Marriage\", The American Mathematical Monthly 69 (1962), 9–15, and Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Market) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q and μ : Fin p → Option (Fin q) stating that IsMatching M μ holds and ¬ Blocks M μ m w holds for all m : Fin p and w : Fin q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Step",
+      "discipline": "econ-finance",
+      "canonical_reference": "Abeledo and Rothblum, \"Paths to marriage stability\", Discrete Applied Mathematics 63 (1995), 1–12; stated in the Definitions (Dynamics) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Relation on μ, ν : Fin p → Option (Fin q) for M : Market p q and P : Priority p q stating that there exist m : Fin p and w : Fin q with Blocks M μ m w, P (m, w) ≤ P (m', w') for all m', w' with Blocks M μ m' w', and ν = fun k => if k = m then some w else if μ k = some w then none else μ k (the definition assumes nothing about μ)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Settles",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Dynamics) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, P : Priority p q, and μ₀ : Fin p → Option (Fin q) stating that there exists ν : Fin p → Option (Fin q) with Relation.ReflTransGen (Step M P) μ₀ ν and IsStable M ν (the definition assumes nothing about μ₀)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.EntersCycle",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Dynamics) and Concrete cycles sections of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, P : Priority p q, μ₀ : Fin p → Option (Fin q), and T : ℕ stating that there exist run : ℕ → Fin p → Option (Fin q) and N : ℕ with run 0 = μ₀, Step M P (run n) (run (n + 1)) for all n, 0 < T, run (n + T) = run n for all n ≥ N, and run (N + i) ≠ run (N + j) for all i < j < T (the definition assumes nothing about μ₀)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.CyclesForever",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Dynamics) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, P : Priority p q, and μ₀ : Fin p → Option (Fin q) stating that there exists T : ℕ satisfying EntersCycle M P μ₀ T (the definition assumes nothing about μ₀)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.letters",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Words) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Function mapping s : Equiv.Perm (Fin q) to List.ofFn fun i => (s i).val; the definition assumes no lower bound on q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.HasType",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Order types and profiles) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, P : Priority p q, and σ : Fin p → Equiv.Perm (Fin q) stating that for every m : Fin p, the function i ↦ P (m, (M.mrank m).symm (σ m i)) on Fin q is strictly monotone."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.SettlesFromEmpty",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Settling) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on R : Market p q → Prop and σ : Fin p → Equiv.Perm (Fin q) stating that Settles M P (fun _ => none) holds for every M : Market p q with R M and every P : Priority p q with HasType M P σ; the definition assumes no lower bounds on p or q (it is vacuously true when p = 0 or q = 0 because Market p q is empty; settlement_without_refusals, settlement_with_refusals, settlement_classification, unsettled_profile_cycles, and refusals_matter explicitly assume 1 ≤ p and 1 ≤ q)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.SettlesFromEvery",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Settling) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on R : Market p q → Prop and σ : Fin p → Equiv.Perm (Fin q) stating that Settles M P μ₀ holds for every M : Market p q with R M, every P : Priority p q with HasType M P σ, and every μ₀ : Fin p → Option (Fin q) with IsMatching M μ₀; the definition assumes no lower bounds on p or q (it is vacuously true when p = 0 or q = 0 because Market p q is empty; settlement_without_refusals, settlement_with_refusals, settlement_classification, and refusals_matter explicitly assume 1 ≤ p and 1 ≤ q)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.Head",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Head and delay) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on s : Equiv.Perm (Fin q) and a, b : ℕ stating that for every i : Fin q, i.val = 0 implies (s i).val = a and i.val = 1 implies (s i).val = b; the definition assumes no lower bound on q (both implications hold vacuously for q = 0, and the second holds vacuously for q = 1; settlement_without_refusals and settlement_classification assume min p q = 3)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.AlmostIncreasing",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Head and delay) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on s : Equiv.Perm (Fin q) stating that for all i, j : Fin q with i < j, (s i).val ≠ 0, and (s j).val ≠ 0, we have s i < s j; the definition assumes no lower bound on q (settlement_with_refusals and settlement_classification assume min p q = 3)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.DelayLeOne",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Head and delay) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on s : Equiv.Perm (Fin q) stating that for every i : Fin q with (s i).val = 0, i.val ≤ 1; the definition assumes no lower bound on q (it holds vacuously for q = 0; settlement_with_refusals and settlement_classification assume min p q = 3)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.DelayPos",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Definitions (Head and delay) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on s : Equiv.Perm (Fin q) stating that there exists i : Fin q with (s i).val = 0 and 0 < i.val; the definition assumes no lower bound on q (it is false for q = 0; settlement_with_refusals and settlement_classification assume min p q = 3)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.HasWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Theorem III (lists of bounded length) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on M : Market p q, P : Priority p q, m : Fin p, and s : (L : ℕ) × Equiv.Perm (Fin L) stating that there exists an embedding f : Fin s.1 ↪ Fin q with (∀ w, M.ok m w ↔ w ∈ Set.range f), StrictMono (fun i => P (m, f i)), and (∀ i j, s.2 i < s.2 j ↔ M.mrank m (f i) < M.mrank m (f j)); the definition assumes no lower bound on s.1 (settlement_short_lists assumes 1 ≤ s.1 for s ∈ S, and short_lists_cycle assumes 3 ≤ s.1)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.IsWordMarket",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Theorem III (lists of bounded length) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on S : Set ((L : ℕ) × Equiv.Perm (Fin L)), M : Market p q, and P : Priority p q stating that for every m : Fin p, if there exists w : Fin q with M.ok m w then there exists s ∈ S with HasWord M P m s; the definition assumes nothing about S (settlement_short_lists and settlement_classification assume S.Nonempty and ∀ s ∈ S, 1 ≤ s.1)."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.countUpToMen",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Consequences (When refusals matter; Counting) section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Noncomputable function mapping A : Set (Fin p → Equiv.Perm (Fin q)) to Set.ncard of its image under σ ↦ (Finset.univ : Finset (Fin p)).val.map σ; because Fin p → Equiv.Perm (Fin q) is finite for all p, q : ℕ, the image is always finite and Set.ncard always equals its exact finite cardinality rather than the infinite-set default 0, and the definition assumes no lower bounds on p or q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.profileWords",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Consequences (Square markets without refusals) and Concrete cycles sections of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Function mapping σ : Fin p → Equiv.Perm (Fin q) to List.ofFn fun m => letters (σ m); the definition assumes no lower bounds on p or q."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.menLists",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Concrete cycles section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Function mapping M : Market p q to List.ofFn fun m => List.ofFn fun i => ((M.mrank m).symm i).val."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.womenVectors",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Concrete cycles section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Function mapping M : Market p q to List.ofFn fun w => List.ofFn fun m => (M.wrank w m).val."
+    },
+    {
+      "decl": "PriorityOrdersThatForceStableMatching.menSequence",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work; stated in the Concrete cycles section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Function mapping P : Priority p q to List.ofFn fun n => (P.symm n).1.val; the definition assumes no lower bounds on p or q."
+    }
+  ]
 }

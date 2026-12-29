@@ -196,8 +196,8 @@ theorem ncard_settles_refusals {p q : ℕ} (h : min p q = 3) :
 theorem refusals_irrelevant {p q : ℕ} (h : q ≤ p ∨ min p q ≤ 2) (σ : Fin p → Equiv.Perm (Fin q)) :
     (SettlesFromEmpty (fun _ => True) σ ↔ SettlesFromEmpty Complete σ) ∧
       (SettlesFromEvery (fun _ => True) σ ↔ SettlesFromEvery Complete σ) := by
-  obtain ⟨a1, b1, c1⟩ := settlement_without_refusals p q σ
-  obtain ⟨a2, b2, c2⟩ := settlement_with_refusals p q σ
+  obtain ⟨a1, b1, c1⟩ := General.settlement_without_refusals p q σ
+  obtain ⟨a2, b2, c2⟩ := General.settlement_with_refusals p q σ
   rcases Nat.lt_or_ge (min p q) 3 with h2 | h2
   · have h3 := c1 (by omega)
     have h4 := c2 (by omega)
@@ -243,7 +243,7 @@ theorem ncard_settles_three_men {q : ℕ} (hq : 3 ≤ q) :
       {σ | (fun m => headClass (σ m)) ∈ L} := by
     ext σ
     have h2 : SettlesFromEmpty Complete σ ↔ _ :=
-      ((settlement_without_refusals 3 q σ).2.1 (min_eq_left hq)).out 1 3
+      ((General.settlement_without_refusals 3 q σ).2.1 (min_eq_left hq)).out 1 3
     simp only [Set.mem_ofPred_eq, h2, L, Finset.mem_filter, Finset.mem_univ, true_and,
       (headClass_eq hq _).1, (headClass_eq hq _).2.1, (headClass_eq hq _).2.2]
   rw [h1, ncard_classes 3 headClass (Nat.factorial (q - 2)) L, hL]
@@ -307,7 +307,7 @@ theorem settling_profile_counts :
   · rw [← ncard_prefix, ← ncard_forall]
     congr 1
     ext σ
-    exact ((settlement_without_refusals p q σ).1 h).out 1 3
+    exact ((General.settlement_without_refusals p q σ).1 h).out 1 3
   · have h1 : min p 3 = 3 := min_eq_right hp
     have h2 := (ncard_settles_refusals h1).1
     simp only [(refusals_irrelevant (.inl hp) _).1] at h2
@@ -315,7 +315,7 @@ theorem settling_profile_counts :
   · have h1 : {σ : Fin p → Equiv.Perm (Fin q) | SettlesFromEmpty (fun _ => True) σ} = {1} := by
       ext σ
       have h2 : SettlesFromEmpty (fun _ => True) σ ↔ ∀ m, σ m = 1 :=
-        ((settlement_with_refusals p q σ).1 h).out 1 3
+        ((General.settlement_with_refusals p q σ).1 h).out 1 3
       rw [Set.mem_ofPred_eq, h2, Set.mem_singleton_iff]
       exact ⟨fun h => funext h, fun h m => congrFun h m⟩
     rw [h1, Set.ncard_singleton]
@@ -324,7 +324,7 @@ theorem settling_profile_counts :
 empty matching or equivalently from every start, exactly when every word is the identity. For `n = 3` the
 settling profiles are, up to permuting the men, the five listed ones. For `n ≤ 2` every profile settles
 from every start. -/
-theorem square_markets :
+theorem General.square_markets :
     (∀ n : ℕ, 4 ≤ n → ∀ σ : Fin n → Equiv.Perm (Fin n),
       List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ, ∀ m, σ m = 1]) ∧
     (∀ σ : Fin 3 → Equiv.Perm (Fin 3),
@@ -335,15 +335,15 @@ theorem square_markets :
             [[0, 1, 2], [0, 1, 2], [1, 2, 0]]]]) ∧
     ∀ n : ℕ, n ≤ 2 → ∀ σ : Fin n → Equiv.Perm (Fin n), SettlesFromEvery Complete σ := by
   refine ⟨fun n hn σ => ?_, fun σ => ?_, fun n hn σ => ?_⟩
-  · have h1 := (settlement_without_refusals n n σ).1 (by omega)
+  · have h1 := (General.settlement_without_refusals n n σ).1 (by omega)
     have h2 : (∀ m i, i.val < min (n - 1) n → (σ m i).val = i.val) ↔ ∀ m, σ m = 1 :=
       ⟨fun h m => one_of_prefix fun i hi => h m i (by omega), fun h m i _ => by rw [h m]; rfl⟩
     rwa [h2] at h1
-  · have h1 := (settlement_without_refusals 3 3 σ).2.1 rfl
+  · have h1 := (General.settlement_without_refusals 3 3 σ).2.1 rfl
     have h2 : ((∀ m, Head (σ m) 0 1 ∨ Head (σ m) 1 0) ∨
         ∃ m, Head (σ m) 1 2 ∧ ∀ m', m' ≠ m → Head (σ m') 0 1) ↔ _ := square_three σ
     rwa [h2] at h1
-  · exact (settlement_without_refusals n n σ).2.2 (by omega)
+  · exact (General.settlement_without_refusals n n σ).2.2 (by omega)
 
 /-! ## When refusals matter -/
 
@@ -411,7 +411,7 @@ theorem count_three_four :
   have h := (count_comp (v := goodWord) hinj (goodTriples : Set (Fin 3 → Fin 6))
     {σ : Fin 3 → Equiv.Perm (Fin 4) | SettlesFromEmpty Complete σ} fun σ => by
       have h1 : SettlesFromEmpty Complete σ ↔ _ :=
-        ((settlement_without_refusals 3 4 σ).2.1 rfl).out 1 3
+        ((General.settlement_without_refusals 3 4 σ).2.1 rfl).out 1 3
       rw [Set.mem_ofPred_eq, h1]
       constructor
       · intro h2
@@ -436,7 +436,7 @@ conversely. For four men and five women, profiles made of the words `01234` and 
 start without refusals, but with refusals allowed no profile in which some man has the word `01243` settles
 from the empty matching. For three men and four women there are, up to permuting the men, `26` settling
 profiles without refusals and `6` with refusals. -/
-theorem refusals_matter :
+theorem General.refusals_matter :
     (∀ p q : ℕ, q ≤ p ∨ min p q ≤ 2 → ∀ σ : Fin p → Equiv.Perm (Fin q),
       (SettlesFromEmpty (fun _ => True) σ ↔ SettlesFromEmpty Complete σ) ∧
       (SettlesFromEvery (fun _ => True) σ ↔ SettlesFromEvery Complete σ)) ∧
@@ -473,5 +473,45 @@ theorem refusals_matter :
     rw [one_of_settles le_rfl (by omega) hS m] at hm
     exact absurd hm (by decide)
   · exact (ncard_settles_refusals (p := 3) (q := 4) rfl).2
+
+/-- **When refusals matter.** For positive `p` and `q`, if `p ≥ q` or `min p q ≤ 2`, the same profiles settle with and without
+refusals. If `3 ≤ p < q`, every profile that settles with refusals settles without them, but not
+conversely. For four men and five women, profiles made of the words `01234` and `01243` settle from every
+start without refusals, but with refusals allowed no profile in which some man has the word `01243` settles
+from the empty matching. For three men and four women there are, up to permuting the men, `26` settling
+profiles without refusals and `6` with refusals. -/
+theorem refusals_matter :
+    (∀ p q : ℕ, 1 ≤ p → 1 ≤ q → q ≤ p ∨ min p q ≤ 2 → ∀ σ : Fin p → Equiv.Perm (Fin q),
+      (SettlesFromEmpty (fun _ => True) σ ↔ SettlesFromEmpty Complete σ) ∧
+      (SettlesFromEvery (fun _ => True) σ ↔ SettlesFromEvery Complete σ)) ∧
+    (∀ p q : ℕ, 3 ≤ p → p < q →
+      (∀ σ : Fin p → Equiv.Perm (Fin q),
+        SettlesFromEmpty (fun _ => True) σ → SettlesFromEmpty Complete σ) ∧
+      ∃ σ : Fin p → Equiv.Perm (Fin q),
+        SettlesFromEmpty Complete σ ∧ ¬ SettlesFromEmpty (fun _ => True) σ) ∧
+    (∀ σ : Fin 4 → Equiv.Perm (Fin 5),
+      (∀ m, letters (σ m) = [0, 1, 2, 3, 4] ∨ letters (σ m) = [0, 1, 2, 4, 3]) →
+        SettlesFromEvery Complete σ) ∧
+    (∀ σ : Fin 4 → Equiv.Perm (Fin 5),
+      (∃ m, letters (σ m) = [0, 1, 2, 4, 3]) → ¬ SettlesFromEmpty (fun _ => True) σ) ∧
+    countUpToMen {σ : Fin 3 → Equiv.Perm (Fin 4) | SettlesFromEmpty Complete σ} = 26 ∧
+    countUpToMen {σ : Fin 3 → Equiv.Perm (Fin 4) | SettlesFromEmpty (fun _ => True) σ} = 6 :=
+  ⟨fun p q _ _ => General.refusals_matter.1 p q, General.refusals_matter.2⟩
+
+/-- **Square markets without refusals**, with `n` men and `n` women. For `n ≥ 4` a profile settles, from the
+empty matching or equivalently from every start, exactly when every word is the identity. For `n = 3` the
+settling profiles are, up to permuting the men, the five listed ones. For `1 ≤ n ≤ 2` every profile settles
+from every start. -/
+theorem square_markets :
+    (∀ n : ℕ, 4 ≤ n → ∀ σ : Fin n → Equiv.Perm (Fin n),
+      List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ, ∀ m, σ m = 1]) ∧
+    (∀ σ : Fin 3 → Equiv.Perm (Fin 3),
+      List.TFAE [SettlesFromEmpty Complete σ, SettlesFromEvery Complete σ,
+        ∃ π : Equiv.Perm (Fin 3), profileWords (fun m => σ (π m)) ∈
+          [[[0, 1, 2], [0, 1, 2], [0, 1, 2]], [[0, 1, 2], [0, 1, 2], [1, 0, 2]],
+            [[0, 1, 2], [1, 0, 2], [1, 0, 2]], [[1, 0, 2], [1, 0, 2], [1, 0, 2]],
+            [[0, 1, 2], [0, 1, 2], [1, 2, 0]]]]) ∧
+    ∀ n : ℕ, 1 ≤ n → n ≤ 2 → ∀ σ : Fin n → Equiv.Perm (Fin n), SettlesFromEvery Complete σ :=
+  ⟨General.square_markets.1, General.square_markets.2.1, fun n _ => General.square_markets.2.2 n⟩
 
 end PriorityOrdersThatForceStableMatching

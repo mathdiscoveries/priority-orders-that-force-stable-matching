@@ -10,7 +10,7 @@ The precise statement is Theorems I, II and III below, taken together. "Guarante
 
 ## Definitions
 
-**Market.** M is a set of p ≥ 1 men and W a disjoint set of q ≥ 1 women. Every agent has a strict total ranking of the whole opposite side (rank 0 = best). A set E ⊆ M × W of *acceptable* pairs is given; pairs outside E can never be formed. (This is the usual model with unacceptable partners: (m,w) ∉ E if one of the two refuses the other. Since women may refuse any men, every E can arise.) Being single is worse than any acceptable partner. The market has *no refusals* if E = M × W.
+**Market.** M is a set of p ≥ 1 men and W a disjoint set of q ≥ 1 women. So both sides are nonempty throughout: where the text speaks of every number of men and women, of all market sizes or of arbitrary numbers of men and women, positive numbers are meant. Every agent has a strict total ranking of the whole opposite side (rank 0 = best). A set E ⊆ M × W of *acceptable* pairs is given; pairs outside E can never be formed. (This is the usual model with unacceptable partners: (m,w) ∉ E if one of the two refuses the other. Since women may refuse any men, every E can arise.) Being single is worse than any acceptable partner. The market has *no refusals* if E = M × W.
 
 A *matching* is a set of pairwise disjoint pairs of E, possibly empty or partial. A pair (m,w) ∈ E *blocks* a matching μ if m and w are not matched to each other in μ and each strictly prefers the other to their situation in μ (their partner, or being single). A matching without a blocking pair is *stable*.
 
@@ -24,7 +24,7 @@ A *matching* is a set of pairwise disjoint pairs of E, possibly empty or partial
  - σ *settles without refusals* from the empty matching (from every start) if, in every market with E = M × W, for all rankings and every P with within-man order types σ, the run from the empty matching (from every starting matching) settles.
  - σ *settles with refusals* from the empty matching (from every start) if the same holds for all rankings, every set E and every P with within-man order types σ.
 
-**Head and delay.** For q ≥ 2 the *head* of σ_m is the word formed by its first two letters. A word is *almost increasing* if its nonzero letters appear in increasing order; its *delay* is then the number of letters before 0. The almost increasing words of length 4 are 0123, 1023, 1203, 1230, with delays 0, 1, 2, 3.
+**Head and delay.** For q ≥ 2 the *head* of σ_m is the ordered pair of its first two letters, written one after the other. The letters keep their values, so the head of 120 is 12, and a head need not be a word of length two in the sense above. A word is *almost increasing* if its nonzero letters appear in increasing order; for such a word of length at least 1, which therefore contains the letter 0, its *delay* is the number of letters before 0. The almost increasing words of length 4 are 0123, 1023, 1203, 1230, with delays 0, 1, 2, 3.
 
 ## Theorem I (no refusals)
 
@@ -67,7 +67,7 @@ In a market with acceptable set E, the *list* of a man m is the set of his accep
 
 More precisely, for every word s of length at least 3 and every word t that is not an identity (s = t is allowed) there is a market in which every man's short type is s or t and whose run from the empty matching cycles.
 
-**The quantifiers in full.** In each theorem, if the stated condition holds, then every run of every market of the kind described reaches a stable matching. If it fails, then there exist a market and an order P of the kind described for which the run from the empty matching cycles forever. This does not say that every such market cycles.
+**The quantifiers in full.** In each theorem, if the stated condition holds, then every run of every market of the kind described reaches a stable matching. For failure there are two different assertions. Fix p, q, a class R of markets of this size and a profile σ. Consider the guarantee that every market in R with every order P of profile σ settles from the empty matching. If it fails, then there exist a market and an order P of the kind described for which the run from the empty matching cycles forever. This does not say that every such market cycles. Conversely, one such cycle disproves the guarantee. For min(p,q) ≥ 3, Theorems I and II identify failure of their respective profile tests with failure of this guarantee for markets without refusals and for arbitrary markets, respectively. In III, failure of condition 3 gives a word s in Σ of length at least 3 and a nonidentity word t in Σ, possibly s itself. The sharper form above gives a Σ-market and an order whose run from the empty matching cycles forever.
 
 ## Consequences
 

@@ -34,7 +34,7 @@ A theorem named `Cyc.false_of_…` says that no such object with the stated prop
 | Step in `proof.md` | Lean | Status |
 |---|---|---|
 | Lemma 4 | `Cyc.last_pair` (`LastPair.lean`) | Proved. |
-| Corollary 5 | `Cyc.false_of_id` (`LastPair.lean`), `preference_order_settles` (`Sufficiency.lean`) | Proved. |
+| Corollary 5 | `Cyc.false_of_id` (`LastPair.lean`), `acceptable_order_settles` (`Sufficiency.lean`) | Proved for preference order on acceptable pairs. The compared `preference_order_settles` specializes this to the identity profile on all pairs. |
 
 ## Section 4: three men
 
@@ -70,7 +70,7 @@ A theorem named `Cyc.false_of_…` says that no such object with the stated prop
 | Admissible types, core and outer women | `Cyc.Core` (`FreeTail.lean`) | Replaced by the properties that are used: there are `p - 1` core women, their pairs come first, an outer woman is the favourite or worse than all core women, and the list has two women in preference order if the worse one is a core woman and the better one is not the favourite. |
 | (O) | `Cyc.Core.outer`, `Cyc.Core.outer_free` (`FreeTail.lean`) | Proved. |
 | There are steps that are not slides | inside `Cyc.Core.last_pair` (`FreeTail.lean`) | Proved. |
-| (H) | `Cyc.Core.high` (`FreeTail.lean`) | Proved, for every outer woman whom a man who moves holds. A woman held at some time by a man who moves is formed again in the cycle, and the Lean theorem has no exception for the favourite. |
+| (H) | `Cyc.Core.high` (`FreeTail.lean`) | Proved, for every outer woman whom a man who moves holds. The pair of a moving man and a woman he holds at some time is formed again in the cycle, and the Lean theorem has no exception for the favourite. |
 | Lemma 11 | `Cyc.Core.last_pair` (`FreeTail.lean`) | Proved. |
 | Theorem 12 | `Cyc.false_of_three_core` (`MoreWomen.lean`), `settlesFromEvery_of_heads` (`Sufficiency.lean`) | Proved. If some man never moves, at most two men are left and Proposition 3 applies. |
 | Theorem 13 | `Cyc.Core.false_of_incr` (`FreeTail.lean`), `Cyc.false_of_top` (`MoreWomen.lean`), `settlesFromEvery_of_prefix` (`Sufficiency.lean`) | Replaced. There is no induction on `p` and no use of Theorem 12, because all idle men are deleted at once. The theorem holds for all `p ≤ q`. |
@@ -95,7 +95,7 @@ All reductions use one simulation theorem, `Embeds.not_settles` (`Simulation.lea
 |---|---|---|
 | Lemma 19, the 51 markets | `cert_001`, …, `cert_555` (`Cert33A.lean`, `Cert33B.lean`, `Cert33C.lean`), `not_settles_rows33` (`ThreeByThree.lean`) | Proved. The kernel checks each table of a run with `decide +kernel`. |
 | Lemma 19, all unlisted profiles | `unlisted33_rows`, `not_settles_33` (`ThreeByThree.lean`) | Proved. `Unlisted33` describes the unlisted profiles: some word lists 2 before 1, or one word lists 2 before 0 and the word of another man lists 1 before 0. |
-| Lemma 20 | `cert34_00`, `cert34_01`, `cert34_10`, `cert34_11` (`Cert4.lean`), `not_settles_34` (`NecessityThree.lean`) | Proved. Lean checks the run for each of the four profiles, where the written proof follows one run and exchanges women that are never used. |
+| Lemma 20 | `cert34_00`, `cert34_01`, `cert34_10`, `cert34_11` (`Cert4.lean`), `not_settles_34` (`NecessityThree.lean`) | Proved. Lean checks the run for each of the four profiles, where the written proof follows one run and exchanges the two women whom the man concerned never takes in this run. |
 | Lemma 21 | `cert44_0`, …, `cert44_5` (`Cert4.lean`), `not_settles_rows44` (`NecessityFour.lean`) | Proved. |
 | Remark after Lemma 21 on other certificates | none | Not formalized. It reports a computation with eleven markets that the written proof does not use. Lean does not prove that four, or seven, fixed choices are enough for all the profiles. That all these profiles do not settle is proved by `not_settles_33` and `not_settles_44`. |
 | Remark after Lemma 21 on the valid sets of `1302` | `valid_sets_1302` (`Remarks.lean`), `square_markets` (`Counting.lean`) | Replaced. Lean proves less than the remark. `valid_sets_1302` says: if a set of three letters is valid for `1302`, its pattern is `102` or `120`; if it is valid for `0123` or for `0132`, its pattern is `012`. It does not say which sets are valid for `1302`, nor which of the two patterns belongs to which set. The bounds are enough for the reason given in the remark, because by `square_markets` the profiles `(012, 012, 102)` and `(012, 012, 120)` settle without refusals. That the certificate of Lemma 20 cannot be obtained by Lemma 15 is not stated as a theorem, and no other step uses the remark. |
@@ -137,6 +137,7 @@ All reductions use one simulation theorem, `Embeds.not_settles` (`Simulation.lea
 | Theorem I | `settlement_without_refusals` (`Classification.lean`) | Proved. |
 | Theorem II | `settlement_with_refusals` (`Classification.lean`) | Proved. |
 | Theorem III | `settles_of_isWordMarket` (`Sufficiency.lean`), `settlement_short_lists` (`Classification.lean`) | Proved. |
+| Failure of a guarantee | `unsettled_profile_cycles` (`Dynamics.lean`), `short_lists_cycle` (`Classification.lean`) | Proved for a fixed profile at positive sizes. For Theorem III, a word of length at least three and a nonidentity word in the set give the cycling market. |
 | Consequence 1 | `heads_iff_words` (`Classification.lean`), `refusals_irrelevant`, `swapLast_profile`, `refusals_matter` (`Counting.lean`) | Proved. |
 | Consequence 2 | `square_three`, `square_markets` (`Counting.lean`) | Proved. |
 | Consequence 3 | `ncard_prefix`, `ncard_classes`, `ncard_head`, `settles_iff_delays` (`Delays.lean`), `ncard_delays`, `ncard_delay_multisets`, `settling_profile_counts` (`Counting.lean`) | Proved. An almost increasing word is given by its delay, so the profiles in (B') are counted as vectors of delays. |

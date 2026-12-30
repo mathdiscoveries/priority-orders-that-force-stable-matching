@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Which priority orders force stable matching: exact classification, with and without refusals"
+title: "Priority orders that force stable matching"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

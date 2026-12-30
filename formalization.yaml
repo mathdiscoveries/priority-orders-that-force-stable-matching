@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Which priority orders force stable matching: exact classification, with and without refusals'
+  name: "Priority orders that force stable matching"
   description: p >= 1 men and q >= 1 women with strict rankings re-match by a fixed priority list of all pairs.
     At each step the first pair on the list whose members accept each other and both prefer each other
     to their current situation forms, and their old partners become single. The profile of the list gives,
@@ -27,7 +27,7 @@ classification:
   - 91B68
   - 05C70
 sources:
-- title: 'Which priority orders force stable matching'
+- title: "Priority orders that force stable matching"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25669849"

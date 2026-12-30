@@ -1,4 +1,4 @@
-# Which priority orders force stable matching: exact classification, with and without refusals (Lean 4)
+# Priority orders that force stable matching (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

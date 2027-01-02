@@ -140,7 +140,7 @@ All reductions use one simulation theorem, `Embeds.not_settles` (`Simulation.lea
 | Failure of a guarantee | `unsettled_profile_cycles` (`Dynamics.lean`), `short_lists_cycle` (`Classification.lean`) | Proved for a fixed profile at positive sizes. For Theorem III, a word of length at least three and a nonidentity word in the set give the cycling market. |
 | Consequence 1 | `heads_iff_words` (`Classification.lean`), `refusals_irrelevant`, `swapLast_profile`, `refusals_matter` (`Counting.lean`) | Proved. |
 | Consequence 2 | `square_three`, `square_markets` (`Counting.lean`) | Proved. |
-| Consequence 3 | `ncard_prefix`, `ncard_classes`, `ncard_head`, `settles_iff_delays` (`Delays.lean`), `ncard_delays`, `ncard_delay_multisets`, `settling_profile_counts` (`Counting.lean`) | Proved. An almost increasing word is given by its delay, so the profiles in (B') are counted as vectors of delays. |
+| Consequence 3 | `ncard_prefix`, `ncard_classes`, `ncard_head`, `settles_iff_delays` (`Delays.lean`), `one_of_prefix` (`Classification.lean`), `ncard_delays`, `ncard_delay_multisets`, `settling_profile_counts` (`Counting.lean`) | Proved. `ncard_prefix` counts the words that begin with `0` through `h - 1`, and `one_of_prefix` says that a word of length `q` that begins with `0` through `q - 2` is the identity, which is the case `p ≥ q`. An almost increasing word is given by its delay, so the profiles in (B') are counted as vectors of delays. |
 | Consequence 3, the number 26 | `count_three_four` (`Counting.lean`) | Replaced. The kernel counts the multisets of three words among the six words of length 4 with a good head, instead of using the formula `C(2t+2, 3) + t C(t+1, 2)`. |
 | Consequence 4 | `list_length_two_limit` (`Classification.lean`) | Proved. |
 

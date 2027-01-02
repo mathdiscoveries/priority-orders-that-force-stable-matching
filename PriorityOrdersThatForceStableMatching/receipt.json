@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "PriorityOrdersThatForceStableMatching/Verify.lean",
-  "declarations_verified": 365,
-  "axioms_stdout_sha256": "cc7440429675bf68e9db90ba22d9ad08ae122b9d21167190bf2e29271d15c6ea",
+  "print_axioms_statements": 365,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -113,6 +112,1942 @@
     },
     "errors": []
   },
+  "target": "PriorityOrdersThatForceStableMatching",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "PriorityOrdersThatForceStableMatching/Sanity.lean",
+  "source_files": 35,
+  "sources_sha256": "e9ead964cb62a13cc0c3df5035eacb458b066f8a6e935ecf4fb9ec9693f6a807",
+  "per_file_sha256": {
+    "PriorityOrdersThatForceStableMatching.lean": "cd46e92b2b3939a3847ed716436205258e008e5ab9f0e058cd8dd1ce9499ee5d",
+    "PriorityOrdersThatForceStableMatching/Cert33A.lean": "bc24ea7b09506fae1d7515896539ecd541a970121d2d85dc9dcfb5630198c4b6",
+    "PriorityOrdersThatForceStableMatching/Cert33B.lean": "6dfe1176c9a3630a95e29752f199f3740798820e602aab5e9bebd3cd48688880",
+    "PriorityOrdersThatForceStableMatching/Cert33C.lean": "514e1efe9e3737eeefd33fc16dabe10ef4ebe90efb9db1d9b0a64eb38e7b29bc",
+    "PriorityOrdersThatForceStableMatching/Cert4.lean": "276372fbc1350f5b5877fbd6e12b73bda9dd269125c7831b9b3958193535923b",
+    "PriorityOrdersThatForceStableMatching/CertShort.lean": "48e82cce9e7bb0503dd976b15a5ca2267af44376c84ae7c542ad29c7812b19df",
+    "PriorityOrdersThatForceStableMatching/Certificates.lean": "889d5335eae54e7ec583f7d9ffc514ad46707a12179aceea964b201757e2fca9",
+    "PriorityOrdersThatForceStableMatching/Classification.lean": "7fe0ff9228e3adcf97371d76f2e08db0125797ab4087ae430b2f35280236f8e9",
+    "PriorityOrdersThatForceStableMatching/Counting.lean": "6d3bbab059fa2d114a9b60bfa63cac15e9d00fd9be76df0fa281d1c920692806",
+    "PriorityOrdersThatForceStableMatching/Cyc.lean": "a1fae65795e142565a8179b964d7826782360478300eca5df7b40003c1ad2825",
+    "PriorityOrdersThatForceStableMatching/Cycles.lean": "12e62838ee9b81cd05a0df5adccd50b378cf11ab1ac1b54a1d4ae468c8a17d9b",
+    "PriorityOrdersThatForceStableMatching/Defs.lean": "70928babefd73fbbb9a2bc79da8aeb1a0454d501194382ab8b49d2b30cf44452",
+    "PriorityOrdersThatForceStableMatching/Delays.lean": "6ac1e9738e61dfa3289e6f53b6968f18a4cbc5bf58678bebb7ab74dcc811d083",
+    "PriorityOrdersThatForceStableMatching/Dynamics.lean": "184c62d1cda292dd76d991f34543c7a94a98b843b80255e06bca0f5cf4114f38",
+    "PriorityOrdersThatForceStableMatching/Enlarge.lean": "7fa1aed7c5bd278ce57e5500ef30c2d362221d66bf5f2029fc8534f8208ef147",
+    "PriorityOrdersThatForceStableMatching/Examples.lean": "0bdc47799f726d076fa0e6569b0b1c9cb7005b8be9821ba0a58a15b93be70e1c",
+    "PriorityOrdersThatForceStableMatching/FreeTail.lean": "a479a1e753d920193e6ab968d1889b90ac05ee3068c9e0ff62623a8796b4d485",
+    "PriorityOrdersThatForceStableMatching/LastPair.lean": "84ae4af53661d1b82f45086e4b4c164caed4becb037a904df07b32b491628941",
+    "PriorityOrdersThatForceStableMatching/Main.lean": "a02f6e15a149f2fb4c85f5d91c5385e6f369b27e2f60d1acfd6166c5a4aa24b5",
+    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": "f4f946a809afda9eab45e1bb2070ad840061e503c417316daf364cf3183ad3fd",
+    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": "088e3be1077cfecd49c318da77218eb9925de4538e16d613ca09f962340adb94",
+    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": "9dd72d81bceb809627b9eb26911190b3efef0d285a4cf5cc5303dbae4a77aff7",
+    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": "5c93e34c08776c5f0b836d07cf9619b9471e39992f574c3d187900298fb1bfab",
+    "PriorityOrdersThatForceStableMatching/Reductions.lean": "a873cb97936031d94b9aa7f37120329be427c823491cfb23cd924e2035c91d93",
+    "PriorityOrdersThatForceStableMatching/Remarks.lean": "f628270bf7845fe25bf1b73c6ea93fbc681ee0ba73baad60a136fff643fc4ab3",
+    "PriorityOrdersThatForceStableMatching/Runs.lean": "f4d733a24e9c39eac5116b2650d04cfc992d6492e059d171268a2fbbd6d73301",
+    "PriorityOrdersThatForceStableMatching/Sanity.lean": "dbd3c215de101cc17156b2ab438dafb7e81dad494f32f2f99fa4b4a04bf1ce0a",
+    "PriorityOrdersThatForceStableMatching/ShortLists.lean": "97122b99d06ffe404f910908288dedcdbc90ddf680707a5f3f191777dfb80e01",
+    "PriorityOrdersThatForceStableMatching/Simulation.lean": "667dcb482153fe7154e61454b90d1799b4554b975c5dc9d76bfe430a1bfeca02",
+    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": "1e0067276dbb0501a752633c042a53b501e25c5f92ed18ecfacfa72084b2dfea",
+    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": "e6b496f474fe45c1ae6a13bb300cc1e99eec83cfb0bd52f387be6de25cf3eaed",
+    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": "06f7cc590f7f7f9085ba88f7a09f03e2ca60dd958a62043607887dee2040d02b",
+    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": "6c7ef70587c5691d57023eb9666de49dec84206dcffa941923c7b0b9143620b0",
+    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": "5bbdb589382efe50c6bc62165ae21d4cf3d47e4d9b3c35a6beebaa5fccba14b0",
+    "PriorityOrdersThatForceStableMatching/Verify.lean": "41d4edf1163cc4a0b03091e0565bff6735f2848e0d2faed45a042bdca16a4498"
+  },
+  "inputs_sha256": {
+    "PriorityOrdersThatForceStableMatching/Verify.lean": "41d4edf1163cc4a0b03091e0565bff6735f2848e0d2faed45a042bdca16a4498",
+    "PriorityOrdersThatForceStableMatching.lean": "cd46e92b2b3939a3847ed716436205258e008e5ab9f0e058cd8dd1ce9499ee5d",
+    "PriorityOrdersThatForceStableMatching/Cert33A.lean": "bc24ea7b09506fae1d7515896539ecd541a970121d2d85dc9dcfb5630198c4b6",
+    "PriorityOrdersThatForceStableMatching/Cert33B.lean": "6dfe1176c9a3630a95e29752f199f3740798820e602aab5e9bebd3cd48688880",
+    "PriorityOrdersThatForceStableMatching/Cert33C.lean": "514e1efe9e3737eeefd33fc16dabe10ef4ebe90efb9db1d9b0a64eb38e7b29bc",
+    "PriorityOrdersThatForceStableMatching/Cert4.lean": "276372fbc1350f5b5877fbd6e12b73bda9dd269125c7831b9b3958193535923b",
+    "PriorityOrdersThatForceStableMatching/CertShort.lean": "48e82cce9e7bb0503dd976b15a5ca2267af44376c84ae7c542ad29c7812b19df",
+    "PriorityOrdersThatForceStableMatching/Certificates.lean": "889d5335eae54e7ec583f7d9ffc514ad46707a12179aceea964b201757e2fca9",
+    "PriorityOrdersThatForceStableMatching/Classification.lean": "7fe0ff9228e3adcf97371d76f2e08db0125797ab4087ae430b2f35280236f8e9",
+    "PriorityOrdersThatForceStableMatching/Counting.lean": "6d3bbab059fa2d114a9b60bfa63cac15e9d00fd9be76df0fa281d1c920692806",
+    "PriorityOrdersThatForceStableMatching/Cyc.lean": "a1fae65795e142565a8179b964d7826782360478300eca5df7b40003c1ad2825",
+    "PriorityOrdersThatForceStableMatching/Cycles.lean": "12e62838ee9b81cd05a0df5adccd50b378cf11ab1ac1b54a1d4ae468c8a17d9b",
+    "PriorityOrdersThatForceStableMatching/Defs.lean": "70928babefd73fbbb9a2bc79da8aeb1a0454d501194382ab8b49d2b30cf44452",
+    "PriorityOrdersThatForceStableMatching/Delays.lean": "6ac1e9738e61dfa3289e6f53b6968f18a4cbc5bf58678bebb7ab74dcc811d083",
+    "PriorityOrdersThatForceStableMatching/Dynamics.lean": "184c62d1cda292dd76d991f34543c7a94a98b843b80255e06bca0f5cf4114f38",
+    "PriorityOrdersThatForceStableMatching/Enlarge.lean": "7fa1aed7c5bd278ce57e5500ef30c2d362221d66bf5f2029fc8534f8208ef147",
+    "PriorityOrdersThatForceStableMatching/Examples.lean": "0bdc47799f726d076fa0e6569b0b1c9cb7005b8be9821ba0a58a15b93be70e1c",
+    "PriorityOrdersThatForceStableMatching/FreeTail.lean": "a479a1e753d920193e6ab968d1889b90ac05ee3068c9e0ff62623a8796b4d485",
+    "PriorityOrdersThatForceStableMatching/LastPair.lean": "84ae4af53661d1b82f45086e4b4c164caed4becb037a904df07b32b491628941",
+    "PriorityOrdersThatForceStableMatching/Main.lean": "a02f6e15a149f2fb4c85f5d91c5385e6f369b27e2f60d1acfd6166c5a4aa24b5",
+    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": "f4f946a809afda9eab45e1bb2070ad840061e503c417316daf364cf3183ad3fd",
+    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": "088e3be1077cfecd49c318da77218eb9925de4538e16d613ca09f962340adb94",
+    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": "9dd72d81bceb809627b9eb26911190b3efef0d285a4cf5cc5303dbae4a77aff7",
+    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": "5c93e34c08776c5f0b836d07cf9619b9471e39992f574c3d187900298fb1bfab",
+    "PriorityOrdersThatForceStableMatching/Reductions.lean": "a873cb97936031d94b9aa7f37120329be427c823491cfb23cd924e2035c91d93",
+    "PriorityOrdersThatForceStableMatching/Remarks.lean": "f628270bf7845fe25bf1b73c6ea93fbc681ee0ba73baad60a136fff643fc4ab3",
+    "PriorityOrdersThatForceStableMatching/Runs.lean": "f4d733a24e9c39eac5116b2650d04cfc992d6492e059d171268a2fbbd6d73301",
+    "PriorityOrdersThatForceStableMatching/Sanity.lean": "dbd3c215de101cc17156b2ab438dafb7e81dad494f32f2f99fa4b4a04bf1ce0a",
+    "PriorityOrdersThatForceStableMatching/ShortLists.lean": "97122b99d06ffe404f910908288dedcdbc90ddf680707a5f3f191777dfb80e01",
+    "PriorityOrdersThatForceStableMatching/Simulation.lean": "667dcb482153fe7154e61454b90d1799b4554b975c5dc9d76bfe430a1bfeca02",
+    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": "1e0067276dbb0501a752633c042a53b501e25c5f92ed18ecfacfa72084b2dfea",
+    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": "e6b496f474fe45c1ae6a13bb300cc1e99eec83cfb0bd52f387be6de25cf3eaed",
+    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": "06f7cc590f7f7f9085ba88f7a09f03e2ca60dd958a62043607887dee2040d02b",
+    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": "6c7ef70587c5691d57023eb9666de49dec84206dcffa941923c7b0b9143620b0",
+    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": "5bbdb589382efe50c6bc62165ae21d4cf3d47e4d9b3c35a6beebaa5fccba14b0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "e37f188ab94c9b0fb9da700d93e09f239c8070c5c3f8c0c53c4b77e7642206ff"
+  },
+  "per_file_code_signatures": {
+    "PriorityOrdersThatForceStableMatching.lean": {
+      "code_sha256": "e4e1ebc0f6b0b1e131f3f68e44bed457caf49ef99f38311033efadece4994a5a",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cert33A.lean": {
+      "code_sha256": "8beed9b64a42987276589f1eb8b694f9c0ff29deb3a6f15a45012329796024ed",
+      "code_lines": 220,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cert33B.lean": {
+      "code_sha256": "4a3bc2e9f1e53ac73f815877df1aa52c18ae61059338dd2d80d2f3abd3454bc1",
+      "code_lines": 222,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cert33C.lean": {
+      "code_sha256": "b86d7fdd32503ebe1f7115f372a9867c42a2e3ba6f21b668c650b16c361149b9",
+      "code_lines": 229,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cert4.lean": {
+      "code_sha256": "6eb68d23ab1fea5735bf56ee00b55ee29b99fc3b207473bd9975f3d4d096a557",
+      "code_lines": 199,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/CertShort.lean": {
+      "code_sha256": "f5a613c9e9b6464bb4876e106b990530f5a0758071cf0c67001866e0157a0502",
+      "code_lines": 128,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Certificates.lean": {
+      "code_sha256": "725663ecb6d9d7d8ca9bdda05ab194525ed497bbd87c5a8d9be655c1ee3a68ea",
+      "code_lines": 46,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Classification.lean": {
+      "code_sha256": "8f7b3d2ab503b821d532efca4bb4d1e1bf3c56881babb09a5a1786e17db81333",
+      "code_lines": 304,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Counting.lean": {
+      "code_sha256": "12090aae100d2192db7bd1fd4ecd4c48cac5e508b912d0f0a868e948e146f290",
+      "code_lines": 434,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cyc.lean": {
+      "code_sha256": "7634ed871c5448c45dca9df160840b186533aa1dace849d31ae69a9357d0ae3e",
+      "code_lines": 303,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "mod_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Cycles.lean": {
+      "code_sha256": "e326e3aab75e7f80e221adf45383c659573168522d2fff6ceb24e025c5b56983",
+      "code_lines": 260,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Defs.lean": {
+      "code_sha256": "b43e36ed5ceb25877b12836797b23c850c44b82629e90225d6de1276f2b1bfcc",
+      "code_lines": 68,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Delays.lean": {
+      "code_sha256": "7814121f1a2e4bf671d709ceab44cae82376aaba498b56ee8e63b677a2aab1c4",
+      "code_lines": 195,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Dynamics.lean": {
+      "code_sha256": "9e9e54326e109fbb4ec71e84c05d6189d75dab72d3a628dcad65bda585e69dfe",
+      "code_lines": 164,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Enlarge.lean": {
+      "code_sha256": "35b0451c2018e59f262dd6cdb72fdcfa727a878c837cd45b71e473b42c4b5bff",
+      "code_lines": 218,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Examples.lean": {
+      "code_sha256": "f63a7413ea90ec1bfa5361c167885d18eaa45ec3cbf249141c1670c145a05d84",
+      "code_lines": 78,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/FreeTail.lean": {
+      "code_sha256": "c80cf3ecad6430555e0524783f2e16969e21e4ebc4f6460f57c4f75d436b12d6",
+      "code_lines": 252,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/LastPair.lean": {
+      "code_sha256": "12a3e0967006188f40613be802d232be6c7b5cca12771089966cbcdcb531f057",
+      "code_lines": 64,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Main.lean": {
+      "code_sha256": "d8b6fb845ae46d5cf769a974cedf5b6ff0faf1e964d953e694ed7a72ae7c3798",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": {
+      "code_sha256": "bbc142b01fd5b1597d000e2206a0a14ae93569f5f17a3599f4fb295765888722",
+      "code_lines": 409,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": {
+      "code_sha256": "b8c8c363a85785c94d9549bccb112e66f9145e041e82ac6101a2766816ca0d25",
+      "code_lines": 270,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": {
+      "code_sha256": "e0a8aa4a7d5ebce2598fb13e98de6b95318906eff89117d386ae3f99f7f46199",
+      "code_lines": 214,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": {
+      "code_sha256": "e87ef747b7612f2598665fbf9a86e5ced71db8976197d6ded27448961bf2efe6",
+      "code_lines": 346,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Reductions.lean": {
+      "code_sha256": "e6fc65e9562996fd7da1f9f0be0e43fe8403e9af01559ef7ff55c047e69f7f14",
+      "code_lines": 149,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Remarks.lean": {
+      "code_sha256": "c7d01958cb6b0cf34fb6a1eeb4b8bf4f50d0987c78309049f8d0f208f1ae9c53",
+      "code_lines": 108,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Runs.lean": {
+      "code_sha256": "ca48da658ee22cbe87ef0af4fca986024699ae83ddecf40f312d757487e93204",
+      "code_lines": 73,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Sanity.lean": {
+      "code_sha256": "9b8906596598acf9948356d06700deba0ea5164d189b19e117fa4680acff86bd",
+      "code_lines": 145,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/ShortLists.lean": {
+      "code_sha256": "7c9d4bad92b1a176e52bf28698596cf2abc7a9423926f6460210947c65bcc776",
+      "code_lines": 110,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Simulation.lean": {
+      "code_sha256": "bb10c9b77bce2a45fcef7cb6f4409d517b1fc3cddc4967961ce28c9a09c9bda9",
+      "code_lines": 262,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": {
+      "code_sha256": "db2e8ce252eb8e3480660818af0ea61335fcc1dfb324c0c6d4c44d6d464fa1a0",
+      "code_lines": 279,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": {
+      "code_sha256": "c69e7ebd1a1490500da946953c0fb22b9f46ae37fa6432dbec1a55d4437d855d",
+      "code_lines": 118,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": {
+      "code_sha256": "724f3822da0ed4996870b6fca857eac36473abb8c380cfe264286188cc4421e4",
+      "code_lines": 243,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": {
+      "code_sha256": "de72a27a47cc1fa00afd3c7b7b56414bfcdaeaaaba5f8762c14b177834709174",
+      "code_lines": 337,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": {
+      "code_sha256": "3bddff9ba15e3eda96dd2d44ad81aff8e13ab9bf123dce314a35de98baa8aa92",
+      "code_lines": 99,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "PriorityOrdersThatForceStableMatching/Verify.lean": {
+      "code_sha256": "1e99d32c4c44ae3d2dec59e53a2113f940ab2ea32ec30c1ee242771d1a2d43f6",
+      "code_lines": 367,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "e37f188ab94c9b0fb9da700d93e09f239c8070c5c3f8c0c53c4b77e7642206ff",
+    "lakefile.toml": "e1fae7c01aeb3adc26174884eb49a265e2ed2bd783d9086ab4e2a4fddb3500e6"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "PriorityOrdersThatForceStableMatching.Sanity.not_delayPos_identity",
+      "PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord_ne",
+      "PriorityOrdersThatForceStableMatching.Sanity.preference_order_settles_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.refusing_woman_not_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.exD_not_settles_empty",
+      "PriorityOrdersThatForceStableMatching.Sanity.lonely_isWordMarket",
+      "PriorityOrdersThatForceStableMatching.Sanity.common_ranking_settles_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_type_identity",
+      "PriorityOrdersThatForceStableMatching.Sanity.favourite_isStable",
+      "PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped",
+      "PriorityOrdersThatForceStableMatching.Sanity.shared_not_isMatching",
+      "PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_every",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_step",
+      "PriorityOrdersThatForceStableMatching.Sanity.not_head_1302",
+      "PriorityOrdersThatForceStableMatching.Sanity.market_not_unique",
+      "PriorityOrdersThatForceStableMatching.Sanity.abandoned_step",
+      "PriorityOrdersThatForceStableMatching.Sanity.head_1302",
+      "PriorityOrdersThatForceStableMatching.Sanity.exists_priority",
+      "PriorityOrdersThatForceStableMatching.Sanity.priority_no_ties",
+      "PriorityOrdersThatForceStableMatching.Sanity.three_complete",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_entersCycle",
+      "PriorityOrdersThatForceStableMatching.Sanity.not_delayLeOne_1302",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_isWordMarket",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence_ne",
+      "PriorityOrdersThatForceStableMatching.Sanity.three_cyclesForever",
+      "PriorityOrdersThatForceStableMatching.Sanity.settlement_without_refusals_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.delayPos_1023",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_cyclesForever",
+      "PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_application",
+      "PriorityOrdersThatForceStableMatching.Sanity.exD_not_complete",
+      "PriorityOrdersThatForceStableMatching.Sanity.not_almostIncreasing_1302",
+      "PriorityOrdersThatForceStableMatching.Sanity.delayLeOne_1023",
+      "PriorityOrdersThatForceStableMatching.Sanity.matched_not_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_word_identity",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_run_settles",
+      "PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_empty",
+      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_every",
+      "PriorityOrdersThatForceStableMatching.Sanity.short_lists_cycle_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_word",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords_ne",
+      "PriorityOrdersThatForceStableMatching.Sanity.almostIncreasing_1023",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors_ne",
+      "PriorityOrdersThatForceStableMatching.Sanity.run_settles_or_cycles_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.single_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.worse_not_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_cycle_seven",
+      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_empty",
+      "PriorityOrdersThatForceStableMatching.Sanity.partial_isMatching",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_isWordMarket",
+      "PriorityOrdersThatForceStableMatching.Sanity.empty_not_isStable",
+      "PriorityOrdersThatForceStableMatching.Sanity.refused_not_isMatching",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_step",
+      "PriorityOrdersThatForceStableMatching.Sanity.wait_type",
+      "PriorityOrdersThatForceStableMatching.Sanity.refused_not_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.exists_market",
+      "PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.unsettled_profile_cycles_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.settlement_with_refusals_nonvacuous",
+      "PriorityOrdersThatForceStableMatching.Sanity.better_blocks",
+      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles",
+      "PriorityOrdersThatForceStableMatching.Sanity.exA_menLists",
+      "PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord",
+      "PriorityOrdersThatForceStableMatching.Sanity.exC_menLists_ne_ranks",
+      "PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped_ne"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 28,
+    "negative_tests": 29,
+    "errors": []
+  },
+  "declarations_verified": 365,
+  "axioms_stdout_sha256": "cc7440429675bf68e9db90ba22d9ad08ae122b9d21167190bf2e29271d15c6ea",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2099,1939 +4034,5 @@
         "PriorityOrdersThatForceStableMatching.Sanity.worse_not_blocks"
       ]
     }
-  },
-  "target": "PriorityOrdersThatForceStableMatching",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "PriorityOrdersThatForceStableMatching/Sanity.lean",
-  "source_files": 35,
-  "sources_sha256": "e9ead964cb62a13cc0c3df5035eacb458b066f8a6e935ecf4fb9ec9693f6a807",
-  "per_file_sha256": {
-    "PriorityOrdersThatForceStableMatching.lean": "cd46e92b2b3939a3847ed716436205258e008e5ab9f0e058cd8dd1ce9499ee5d",
-    "PriorityOrdersThatForceStableMatching/Cert33A.lean": "bc24ea7b09506fae1d7515896539ecd541a970121d2d85dc9dcfb5630198c4b6",
-    "PriorityOrdersThatForceStableMatching/Cert33B.lean": "6dfe1176c9a3630a95e29752f199f3740798820e602aab5e9bebd3cd48688880",
-    "PriorityOrdersThatForceStableMatching/Cert33C.lean": "514e1efe9e3737eeefd33fc16dabe10ef4ebe90efb9db1d9b0a64eb38e7b29bc",
-    "PriorityOrdersThatForceStableMatching/Cert4.lean": "276372fbc1350f5b5877fbd6e12b73bda9dd269125c7831b9b3958193535923b",
-    "PriorityOrdersThatForceStableMatching/CertShort.lean": "48e82cce9e7bb0503dd976b15a5ca2267af44376c84ae7c542ad29c7812b19df",
-    "PriorityOrdersThatForceStableMatching/Certificates.lean": "889d5335eae54e7ec583f7d9ffc514ad46707a12179aceea964b201757e2fca9",
-    "PriorityOrdersThatForceStableMatching/Classification.lean": "7fe0ff9228e3adcf97371d76f2e08db0125797ab4087ae430b2f35280236f8e9",
-    "PriorityOrdersThatForceStableMatching/Counting.lean": "6d3bbab059fa2d114a9b60bfa63cac15e9d00fd9be76df0fa281d1c920692806",
-    "PriorityOrdersThatForceStableMatching/Cyc.lean": "a1fae65795e142565a8179b964d7826782360478300eca5df7b40003c1ad2825",
-    "PriorityOrdersThatForceStableMatching/Cycles.lean": "12e62838ee9b81cd05a0df5adccd50b378cf11ab1ac1b54a1d4ae468c8a17d9b",
-    "PriorityOrdersThatForceStableMatching/Defs.lean": "70928babefd73fbbb9a2bc79da8aeb1a0454d501194382ab8b49d2b30cf44452",
-    "PriorityOrdersThatForceStableMatching/Delays.lean": "6ac1e9738e61dfa3289e6f53b6968f18a4cbc5bf58678bebb7ab74dcc811d083",
-    "PriorityOrdersThatForceStableMatching/Dynamics.lean": "184c62d1cda292dd76d991f34543c7a94a98b843b80255e06bca0f5cf4114f38",
-    "PriorityOrdersThatForceStableMatching/Enlarge.lean": "7fa1aed7c5bd278ce57e5500ef30c2d362221d66bf5f2029fc8534f8208ef147",
-    "PriorityOrdersThatForceStableMatching/Examples.lean": "0bdc47799f726d076fa0e6569b0b1c9cb7005b8be9821ba0a58a15b93be70e1c",
-    "PriorityOrdersThatForceStableMatching/FreeTail.lean": "a479a1e753d920193e6ab968d1889b90ac05ee3068c9e0ff62623a8796b4d485",
-    "PriorityOrdersThatForceStableMatching/LastPair.lean": "84ae4af53661d1b82f45086e4b4c164caed4becb037a904df07b32b491628941",
-    "PriorityOrdersThatForceStableMatching/Main.lean": "a02f6e15a149f2fb4c85f5d91c5385e6f369b27e2f60d1acfd6166c5a4aa24b5",
-    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": "f4f946a809afda9eab45e1bb2070ad840061e503c417316daf364cf3183ad3fd",
-    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": "088e3be1077cfecd49c318da77218eb9925de4538e16d613ca09f962340adb94",
-    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": "9dd72d81bceb809627b9eb26911190b3efef0d285a4cf5cc5303dbae4a77aff7",
-    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": "5c93e34c08776c5f0b836d07cf9619b9471e39992f574c3d187900298fb1bfab",
-    "PriorityOrdersThatForceStableMatching/Reductions.lean": "a873cb97936031d94b9aa7f37120329be427c823491cfb23cd924e2035c91d93",
-    "PriorityOrdersThatForceStableMatching/Remarks.lean": "f628270bf7845fe25bf1b73c6ea93fbc681ee0ba73baad60a136fff643fc4ab3",
-    "PriorityOrdersThatForceStableMatching/Runs.lean": "f4d733a24e9c39eac5116b2650d04cfc992d6492e059d171268a2fbbd6d73301",
-    "PriorityOrdersThatForceStableMatching/Sanity.lean": "dbd3c215de101cc17156b2ab438dafb7e81dad494f32f2f99fa4b4a04bf1ce0a",
-    "PriorityOrdersThatForceStableMatching/ShortLists.lean": "97122b99d06ffe404f910908288dedcdbc90ddf680707a5f3f191777dfb80e01",
-    "PriorityOrdersThatForceStableMatching/Simulation.lean": "667dcb482153fe7154e61454b90d1799b4554b975c5dc9d76bfe430a1bfeca02",
-    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": "1e0067276dbb0501a752633c042a53b501e25c5f92ed18ecfacfa72084b2dfea",
-    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": "e6b496f474fe45c1ae6a13bb300cc1e99eec83cfb0bd52f387be6de25cf3eaed",
-    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": "06f7cc590f7f7f9085ba88f7a09f03e2ca60dd958a62043607887dee2040d02b",
-    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": "6c7ef70587c5691d57023eb9666de49dec84206dcffa941923c7b0b9143620b0",
-    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": "5bbdb589382efe50c6bc62165ae21d4cf3d47e4d9b3c35a6beebaa5fccba14b0",
-    "PriorityOrdersThatForceStableMatching/Verify.lean": "41d4edf1163cc4a0b03091e0565bff6735f2848e0d2faed45a042bdca16a4498"
-  },
-  "inputs_sha256": {
-    "PriorityOrdersThatForceStableMatching/Verify.lean": "41d4edf1163cc4a0b03091e0565bff6735f2848e0d2faed45a042bdca16a4498",
-    "PriorityOrdersThatForceStableMatching.lean": "cd46e92b2b3939a3847ed716436205258e008e5ab9f0e058cd8dd1ce9499ee5d",
-    "PriorityOrdersThatForceStableMatching/Cert33A.lean": "bc24ea7b09506fae1d7515896539ecd541a970121d2d85dc9dcfb5630198c4b6",
-    "PriorityOrdersThatForceStableMatching/Cert33B.lean": "6dfe1176c9a3630a95e29752f199f3740798820e602aab5e9bebd3cd48688880",
-    "PriorityOrdersThatForceStableMatching/Cert33C.lean": "514e1efe9e3737eeefd33fc16dabe10ef4ebe90efb9db1d9b0a64eb38e7b29bc",
-    "PriorityOrdersThatForceStableMatching/Cert4.lean": "276372fbc1350f5b5877fbd6e12b73bda9dd269125c7831b9b3958193535923b",
-    "PriorityOrdersThatForceStableMatching/CertShort.lean": "48e82cce9e7bb0503dd976b15a5ca2267af44376c84ae7c542ad29c7812b19df",
-    "PriorityOrdersThatForceStableMatching/Certificates.lean": "889d5335eae54e7ec583f7d9ffc514ad46707a12179aceea964b201757e2fca9",
-    "PriorityOrdersThatForceStableMatching/Classification.lean": "7fe0ff9228e3adcf97371d76f2e08db0125797ab4087ae430b2f35280236f8e9",
-    "PriorityOrdersThatForceStableMatching/Counting.lean": "6d3bbab059fa2d114a9b60bfa63cac15e9d00fd9be76df0fa281d1c920692806",
-    "PriorityOrdersThatForceStableMatching/Cyc.lean": "a1fae65795e142565a8179b964d7826782360478300eca5df7b40003c1ad2825",
-    "PriorityOrdersThatForceStableMatching/Cycles.lean": "12e62838ee9b81cd05a0df5adccd50b378cf11ab1ac1b54a1d4ae468c8a17d9b",
-    "PriorityOrdersThatForceStableMatching/Defs.lean": "70928babefd73fbbb9a2bc79da8aeb1a0454d501194382ab8b49d2b30cf44452",
-    "PriorityOrdersThatForceStableMatching/Delays.lean": "6ac1e9738e61dfa3289e6f53b6968f18a4cbc5bf58678bebb7ab74dcc811d083",
-    "PriorityOrdersThatForceStableMatching/Dynamics.lean": "184c62d1cda292dd76d991f34543c7a94a98b843b80255e06bca0f5cf4114f38",
-    "PriorityOrdersThatForceStableMatching/Enlarge.lean": "7fa1aed7c5bd278ce57e5500ef30c2d362221d66bf5f2029fc8534f8208ef147",
-    "PriorityOrdersThatForceStableMatching/Examples.lean": "0bdc47799f726d076fa0e6569b0b1c9cb7005b8be9821ba0a58a15b93be70e1c",
-    "PriorityOrdersThatForceStableMatching/FreeTail.lean": "a479a1e753d920193e6ab968d1889b90ac05ee3068c9e0ff62623a8796b4d485",
-    "PriorityOrdersThatForceStableMatching/LastPair.lean": "84ae4af53661d1b82f45086e4b4c164caed4becb037a904df07b32b491628941",
-    "PriorityOrdersThatForceStableMatching/Main.lean": "a02f6e15a149f2fb4c85f5d91c5385e6f369b27e2f60d1acfd6166c5a4aa24b5",
-    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": "f4f946a809afda9eab45e1bb2070ad840061e503c417316daf364cf3183ad3fd",
-    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": "088e3be1077cfecd49c318da77218eb9925de4538e16d613ca09f962340adb94",
-    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": "9dd72d81bceb809627b9eb26911190b3efef0d285a4cf5cc5303dbae4a77aff7",
-    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": "5c93e34c08776c5f0b836d07cf9619b9471e39992f574c3d187900298fb1bfab",
-    "PriorityOrdersThatForceStableMatching/Reductions.lean": "a873cb97936031d94b9aa7f37120329be427c823491cfb23cd924e2035c91d93",
-    "PriorityOrdersThatForceStableMatching/Remarks.lean": "f628270bf7845fe25bf1b73c6ea93fbc681ee0ba73baad60a136fff643fc4ab3",
-    "PriorityOrdersThatForceStableMatching/Runs.lean": "f4d733a24e9c39eac5116b2650d04cfc992d6492e059d171268a2fbbd6d73301",
-    "PriorityOrdersThatForceStableMatching/Sanity.lean": "dbd3c215de101cc17156b2ab438dafb7e81dad494f32f2f99fa4b4a04bf1ce0a",
-    "PriorityOrdersThatForceStableMatching/ShortLists.lean": "97122b99d06ffe404f910908288dedcdbc90ddf680707a5f3f191777dfb80e01",
-    "PriorityOrdersThatForceStableMatching/Simulation.lean": "667dcb482153fe7154e61454b90d1799b4554b975c5dc9d76bfe430a1bfeca02",
-    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": "1e0067276dbb0501a752633c042a53b501e25c5f92ed18ecfacfa72084b2dfea",
-    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": "e6b496f474fe45c1ae6a13bb300cc1e99eec83cfb0bd52f387be6de25cf3eaed",
-    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": "06f7cc590f7f7f9085ba88f7a09f03e2ca60dd958a62043607887dee2040d02b",
-    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": "6c7ef70587c5691d57023eb9666de49dec84206dcffa941923c7b0b9143620b0",
-    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": "5bbdb589382efe50c6bc62165ae21d4cf3d47e4d9b3c35a6beebaa5fccba14b0",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "e37f188ab94c9b0fb9da700d93e09f239c8070c5c3f8c0c53c4b77e7642206ff"
-  },
-  "per_file_code_signatures": {
-    "PriorityOrdersThatForceStableMatching.lean": {
-      "code_sha256": "e4e1ebc0f6b0b1e131f3f68e44bed457caf49ef99f38311033efadece4994a5a",
-      "code_lines": 3,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cert33A.lean": {
-      "code_sha256": "8beed9b64a42987276589f1eb8b694f9c0ff29deb3a6f15a45012329796024ed",
-      "code_lines": 220,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cert33B.lean": {
-      "code_sha256": "4a3bc2e9f1e53ac73f815877df1aa52c18ae61059338dd2d80d2f3abd3454bc1",
-      "code_lines": 222,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cert33C.lean": {
-      "code_sha256": "b86d7fdd32503ebe1f7115f372a9867c42a2e3ba6f21b668c650b16c361149b9",
-      "code_lines": 229,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cert4.lean": {
-      "code_sha256": "6eb68d23ab1fea5735bf56ee00b55ee29b99fc3b207473bd9975f3d4d096a557",
-      "code_lines": 199,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/CertShort.lean": {
-      "code_sha256": "f5a613c9e9b6464bb4876e106b990530f5a0758071cf0c67001866e0157a0502",
-      "code_lines": 128,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Certificates.lean": {
-      "code_sha256": "725663ecb6d9d7d8ca9bdda05ab194525ed497bbd87c5a8d9be655c1ee3a68ea",
-      "code_lines": 46,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Classification.lean": {
-      "code_sha256": "8f7b3d2ab503b821d532efca4bb4d1e1bf3c56881babb09a5a1786e17db81333",
-      "code_lines": 304,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          254,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Counting.lean": {
-      "code_sha256": "12090aae100d2192db7bd1fd4ecd4c48cac5e508b912d0f0a868e948e146f290",
-      "code_lines": 434,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "mod_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "decl_doc"
-        ],
-        [
-          297,
-          false,
-          "mod_doc"
-        ],
-        [
-          297,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          324,
-          false,
-          "decl_doc"
-        ],
-        [
-          333,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          405,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cyc.lean": {
-      "code_sha256": "7634ed871c5448c45dca9df160840b186533aa1dace849d31ae69a9357d0ae3e",
-      "code_lines": 303,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          117,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          211,
-          false,
-          "decl_doc"
-        ],
-        [
-          237,
-          false,
-          "mod_doc"
-        ],
-        [
-          237,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          293,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Cycles.lean": {
-      "code_sha256": "e326e3aab75e7f80e221adf45383c659573168522d2fff6ceb24e025c5b56983",
-      "code_lines": 260,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "mod_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "mod_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "mod_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Defs.lean": {
-      "code_sha256": "b43e36ed5ceb25877b12836797b23c850c44b82629e90225d6de1276f2b1bfcc",
-      "code_lines": 68,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "mod_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "mod_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Delays.lean": {
-      "code_sha256": "7814121f1a2e4bf671d709ceab44cae82376aaba498b56ee8e63b677a2aab1c4",
-      "code_lines": 195,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "mod_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Dynamics.lean": {
-      "code_sha256": "9e9e54326e109fbb4ec71e84c05d6189d75dab72d3a628dcad65bda585e69dfe",
-      "code_lines": 164,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Enlarge.lean": {
-      "code_sha256": "35b0451c2018e59f262dd6cdb72fdcfa727a878c837cd45b71e473b42c4b5bff",
-      "code_lines": 218,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Examples.lean": {
-      "code_sha256": "f63a7413ea90ec1bfa5361c167885d18eaa45ec3cbf249141c1670c145a05d84",
-      "code_lines": 78,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/FreeTail.lean": {
-      "code_sha256": "c80cf3ecad6430555e0524783f2e16969e21e4ebc4f6460f57c4f75d436b12d6",
-      "code_lines": 252,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/LastPair.lean": {
-      "code_sha256": "12a3e0967006188f40613be802d232be6c7b5cca12771089966cbcdcb531f057",
-      "code_lines": 64,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Main.lean": {
-      "code_sha256": "d8b6fb845ae46d5cf769a974cedf5b6ff0faf1e964d953e694ed7a72ae7c3798",
-      "code_lines": 3,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/MoreWomen.lean": {
-      "code_sha256": "bbc142b01fd5b1597d000e2206a0a14ae93569f5f17a3599f4fb295765888722",
-      "code_lines": 409,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/NecessityFour.lean": {
-      "code_sha256": "b8c8c363a85785c94d9549bccb112e66f9145e041e82ac6101a2766816ca0d25",
-      "code_lines": 270,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/NecessityShort.lean": {
-      "code_sha256": "e0a8aa4a7d5ebce2598fb13e98de6b95318906eff89117d386ae3f99f7f46199",
-      "code_lines": 214,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/NecessityThree.lean": {
-      "code_sha256": "e87ef747b7612f2598665fbf9a86e5ced71db8976197d6ded27448961bf2efe6",
-      "code_lines": 346,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          200,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Reductions.lean": {
-      "code_sha256": "e6fc65e9562996fd7da1f9f0be0e43fe8403e9af01559ef7ff55c047e69f7f14",
-      "code_lines": 149,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Remarks.lean": {
-      "code_sha256": "c7d01958cb6b0cf34fb6a1eeb4b8bf4f50d0987c78309049f8d0f208f1ae9c53",
-      "code_lines": 108,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Runs.lean": {
-      "code_sha256": "ca48da658ee22cbe87ef0af4fca986024699ae83ddecf40f312d757487e93204",
-      "code_lines": 73,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Sanity.lean": {
-      "code_sha256": "9b8906596598acf9948356d06700deba0ea5164d189b19e117fa4680acff86bd",
-      "code_lines": 145,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "mod_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "mod_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "mod_doc"
-        ],
-        [
-          106,
-          false,
-          "mod_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/ShortLists.lean": {
-      "code_sha256": "7c9d4bad92b1a176e52bf28698596cf2abc7a9423926f6460210947c65bcc776",
-      "code_lines": 110,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Simulation.lean": {
-      "code_sha256": "bb10c9b77bce2a45fcef7cb6f4409d517b1fc3cddc4967961ce28c9a09c9bda9",
-      "code_lines": 262,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Sufficiency.lean": {
-      "code_sha256": "db2e8ce252eb8e3480660818af0ea61335fcc1dfb324c0c6d4c44d6d464fa1a0",
-      "code_lines": 279,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "mod_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          274,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/ThreeByThree.lean": {
-      "code_sha256": "c69e7ebd1a1490500da946953c0fb22b9f46ae37fa6432dbec1a55d4437d855d",
-      "code_lines": 118,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/ThreeMen.lean": {
-      "code_sha256": "724f3822da0ed4996870b6fca857eac36473abb8c380cfe264286188cc4421e4",
-      "code_lines": 243,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/ThreeWomen.lean": {
-      "code_sha256": "de72a27a47cc1fa00afd3c7b7b56414bfcdaeaaaba5f8762c14b177834709174",
-      "code_lines": 337,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          332,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/TwoAgents.lean": {
-      "code_sha256": "3bddff9ba15e3eda96dd2d44ad81aff8e13ab9bf123dce314a35de98baa8aa92",
-      "code_lines": 99,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "PriorityOrdersThatForceStableMatching/Verify.lean": {
-      "code_sha256": "1e99d32c4c44ae3d2dec59e53a2113f940ab2ea32ec30c1ee242771d1a2d43f6",
-      "code_lines": 367,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "e37f188ab94c9b0fb9da700d93e09f239c8070c5c3f8c0c53c4b77e7642206ff",
-    "lakefile.toml": "e1fae7c01aeb3adc26174884eb49a265e2ed2bd783d9086ab4e2a4fddb3500e6"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "PriorityOrdersThatForceStableMatching.Sanity.not_delayPos_identity",
-      "PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord_ne",
-      "PriorityOrdersThatForceStableMatching.Sanity.preference_order_settles_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.refusing_woman_not_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.exD_not_settles_empty",
-      "PriorityOrdersThatForceStableMatching.Sanity.lonely_isWordMarket",
-      "PriorityOrdersThatForceStableMatching.Sanity.common_ranking_settles_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_type_identity",
-      "PriorityOrdersThatForceStableMatching.Sanity.favourite_isStable",
-      "PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped",
-      "PriorityOrdersThatForceStableMatching.Sanity.shared_not_isMatching",
-      "PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_every",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_step",
-      "PriorityOrdersThatForceStableMatching.Sanity.not_head_1302",
-      "PriorityOrdersThatForceStableMatching.Sanity.market_not_unique",
-      "PriorityOrdersThatForceStableMatching.Sanity.abandoned_step",
-      "PriorityOrdersThatForceStableMatching.Sanity.head_1302",
-      "PriorityOrdersThatForceStableMatching.Sanity.exists_priority",
-      "PriorityOrdersThatForceStableMatching.Sanity.priority_no_ties",
-      "PriorityOrdersThatForceStableMatching.Sanity.three_complete",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_entersCycle",
-      "PriorityOrdersThatForceStableMatching.Sanity.not_delayLeOne_1302",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_isWordMarket",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_menSequence_ne",
-      "PriorityOrdersThatForceStableMatching.Sanity.three_cyclesForever",
-      "PriorityOrdersThatForceStableMatching.Sanity.settlement_without_refusals_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.delayPos_1023",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_cyclesForever",
-      "PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_application",
-      "PriorityOrdersThatForceStableMatching.Sanity.exD_not_complete",
-      "PriorityOrdersThatForceStableMatching.Sanity.not_almostIncreasing_1302",
-      "PriorityOrdersThatForceStableMatching.Sanity.delayLeOne_1023",
-      "PriorityOrdersThatForceStableMatching.Sanity.matched_not_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_word_identity",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_run_settles",
-      "PriorityOrdersThatForceStableMatching.Sanity.one_one_settles_empty",
-      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_every",
-      "PriorityOrdersThatForceStableMatching.Sanity.short_lists_cycle_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_word",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_profileWords_ne",
-      "PriorityOrdersThatForceStableMatching.Sanity.almostIncreasing_1023",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_womenVectors_ne",
-      "PriorityOrdersThatForceStableMatching.Sanity.run_settles_or_cycles_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.single_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.worse_not_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_cycle_seven",
-      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles_empty",
-      "PriorityOrdersThatForceStableMatching.Sanity.partial_isMatching",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_isWordMarket",
-      "PriorityOrdersThatForceStableMatching.Sanity.empty_not_isStable",
-      "PriorityOrdersThatForceStableMatching.Sanity.refused_not_isMatching",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_not_step",
-      "PriorityOrdersThatForceStableMatching.Sanity.wait_type",
-      "PriorityOrdersThatForceStableMatching.Sanity.refused_not_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.exists_market",
-      "PriorityOrdersThatForceStableMatching.Sanity.settlement_short_lists_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.unsettled_profile_cycles_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.settlement_with_refusals_nonvacuous",
-      "PriorityOrdersThatForceStableMatching.Sanity.better_blocks",
-      "PriorityOrdersThatForceStableMatching.Sanity.three_not_settles",
-      "PriorityOrdersThatForceStableMatching.Sanity.exA_menLists",
-      "PriorityOrdersThatForceStableMatching.Sanity.letters_swapWord",
-      "PriorityOrdersThatForceStableMatching.Sanity.exC_menLists_ne_ranks",
-      "PriorityOrdersThatForceStableMatching.Sanity.countUpToMen_swapped_ne"
-    ],
-    "nonvacuous_witnesses": 8,
-    "positive_tests": 28,
-    "negative_tests": 29,
-    "errors": []
   }
 }
